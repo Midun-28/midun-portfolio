@@ -7,48 +7,54 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
+        emeraldLuxe: {
+          950: '#042018',
+          900: '#062C22',
+          850: '#07382B',
+          800: '#084031', // Main Signature Emerald Majlis Green
+          700: '#0C5440',
+          600: '#136A52',
+          500: '#1C8265',
+          100: '#DCE9E3',
+        },
+        cream: {
           50: '#FFFFFF',
-          100: '#F8F8F5',
-          150: '#F3F3EE',
-          200: '#ECECE5',
-          300: '#E2E2DA',
-          400: '#C8CABF',
+          100: '#FFFBF5',
+          150: '#FDF3E7', // Warm Peach/Ivory Canvas from screenshots 2 & 4
+          200: '#F7E9D7',
+          300: '#EAD8C3',
+          400: '#D4BFA8',
         },
-        olive: {
-          50: '#F4F5EF',
-          100: '#E6E9DC',
-          200: '#D0D5BC',
-          300: '#AEB68F',
-          400: '#8E9768',
-          500: '#788154', // Primary editorial sage/olive green from template
-          600: '#646C44',
-          700: '#4F5636',
-          800: '#3D422A',
-          900: '#2A2E1E',
+        apricot: {
+          100: '#FFF1DB',
+          200: '#FFE0B5',
+          300: '#F9CC8D',
+          400: '#F2B86B', // Warm Champagne/Apricot Sheen Accent
+          500: '#E59D47',
+          600: '#C97E2B',
+          700: '#A15F1A',
         },
-        ink: {
-          950: '#141513',
-          900: '#1F201D',
-          800: '#2D2F2A',
-          700: '#454740',
-          600: '#5D6057',
-          500: '#7A7C73',
-          400: '#9A9C92',
+        charcoal: {
+          900: '#181A18',
+          800: '#272926',
+          700: '#45433E',
+          600: '#645F57',
+          500: '#857F75',
         }
       },
       fontFamily: {
-        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-        display: ['"Cinzel"', '"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         tamil: ['"Noto Serif Tamil"', 'serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        'editorial-sm': '0 4px 20px rgba(31, 32, 29, 0.05)',
-        'editorial-md': '0 12px 35px rgba(31, 32, 29, 0.08)',
-        'editorial-lg': '0 24px 60px rgba(31, 32, 29, 0.11)',
-        'olive-sm': '0 8px 24px rgba(120, 129, 84, 0.22)',
+        'luxe-sm': '0 6px 24px rgba(6, 44, 34, 0.07)',
+        'luxe-md': '0 14px 40px rgba(6, 44, 34, 0.12)',
+        'luxe-lg': '0 24px 64px rgba(4, 32, 24, 0.25)',
+        'gold-glow': '0 8px 28px rgba(242, 184, 107, 0.42)',
+        'gold-soft': '0 4px 18px rgba(229, 157, 71, 0.28)',
       },
     },
   },

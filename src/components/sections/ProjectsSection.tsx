@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { projectsData } from '../../data/portfolioData';
 import { Project } from '../../types/portfolio';
-import { SectionHeading } from '../common/SectionHeading';
-import { EditorialCard } from '../common/EditorialCard';
 import { ProjectModal } from './ProjectModal';
-import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpRight,
+  Github,
+  ExternalLink,
+} from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -18,76 +22,85 @@ export const ProjectsSection: React.FC = () => {
       ? projectsData
       : projectsData.filter((p) => p.category === activeFilter);
 
-  // Architectural process columns matching Slide 8 ("PLAN / DESIGN / START")
-  const engineeringProcess = [
-    {
-      step: 'PLAN',
-      desc: 'Analyze real-world bottlenecks across student campuses, alumni networks, and local hiring ecosystems.',
-    },
-    {
-      step: 'DESIGN',
-      desc: 'Structure clean relational schemas, intuitive workflows, and uncluttered human-centric interfaces.',
-    },
-    {
-      step: 'BUILD',
-      desc: 'Engineer production-ready codebases in Python, Django, React, TypeScript, and Generative AI pipelines.',
-    },
-  ];
+  const cycleFilter = (dir: 'prev' | 'next') => {
+    const currentIdx = categories.indexOf(activeFilter);
+    const nextIdx =
+      dir === 'next'
+        ? (currentIdx + 1) % categories.length
+        : (currentIdx - 1 + categories.length) % categories.length;
+    setActiveFilter(categories[nextIdx]);
+  };
 
   return (
     <section
       id="projects"
-      className="relative py-24 bg-canvas-100 border-b border-canvas-300"
+      className="relative py-24 bg-emerald-satin text-white overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          number="04"
-          eyebrow="PORTFOLIO SHOWCASE"
-          title="ONE OF OUR LATEST PROJECTS"
-          subtitle="Full-stack web platforms and intelligent applications built to resolve practical institutional and community challenges."
-        />
+      {/* Subtle Ambient Gold Bokeh Lights matching Screenshot 3 */}
+      <div className="absolute top-28 right-1/4 w-2 h-2 rounded-full bg-apricot-300/70 pointer-events-none" />
+      <div className="absolute top-36 right-[23%] w-4 h-4 rounded-full bg-apricot-300/20 pointer-events-none" />
+      <div
+        className="absolute top-0 left-1/3 w-[560px] h-[360px] rounded-full blur-[130px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.12) 0%, transparent 70%)' }}
+      />
 
-        {/* 3-Column Architectural Process Strip (Directly inspired by Slide 8) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          {engineeringProcess.map((col, idx) => (
-            <div
-              key={col.step}
-              className="bg-canvas-50 border border-canvas-300 p-6 flex items-start gap-4 shadow-editorial-sm"
-            >
-              <span className="font-mono text-xs font-bold px-2 py-1 bg-olive-500 text-white shrink-0">
-                0{idx + 1}
-              </span>
-              <div>
-                <h3 className="font-serif text-base font-bold tracking-[0.18em] text-ink-900 uppercase">
-                  {col.step}
-                </h3>
-                <p className="font-sans text-xs text-ink-500 mt-1.5 leading-relaxed">
-                  {col.desc}
-                </p>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* ============================================================== */}
+        {/* HEADER MATCHING SCREENSHOT 3 ("Majlis Flavours")               */}
+        {/* ============================================================== */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/15 mb-10">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-sans font-semibold tracking-[0.22em] text-apricot-300 uppercase mb-2">
+              DISCOVER MY DIGITAL CREATIONS
+            </p>
+            <h2 className="font-serif font-normal text-4xl sm:text-5xl text-white leading-[1.1] mb-4">
+              Signature Projects
+            </h2>
+            <p className="font-sans text-sm sm:text-base text-emeraldLuxe-100/90 font-light leading-relaxed">
+              From multilingual AI campus assistants and institutional alumni ecosystems to
+              hyperlocal workforce platforms engineered with clean full-stack architecture.
+            </p>
+          </div>
+
+          {/* Right Square Carousel/Filter Controls matching Screenshot 3 */}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 mr-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveFilter(cat)}
+                  className={`px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all ${
+                    activeFilter === cat
+                      ? 'btn-gold-sheen text-emeraldLuxe-950'
+                      : 'bg-white/10 text-white/85 hover:bg-white/20'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActiveFilter(cat)}
-              className={`px-5 py-2 font-sans text-xs tracking-[0.2em] uppercase transition-all border ${
-                activeFilter === cat
-                  ? 'bg-olive-500 border-olive-500 text-white font-semibold shadow-olive-sm'
-                  : 'bg-canvas-50 border-canvas-300 text-ink-700 hover:border-olive-500 hover:text-olive-700'
-              }`}
+              onClick={() => cycleFilter('prev')}
+              className="w-10 h-10 rounded-lg bg-white text-emeraldLuxe-950 hover:bg-cream-150 flex items-center justify-center shadow-sm transition-colors"
+              aria-label="Previous filter"
             >
-              {cat}
+              <ChevronLeft size={18} />
             </button>
-          ))}
+            <button
+              onClick={() => cycleFilter('next')}
+              className="w-10 h-10 rounded-lg btn-gold-sheen text-white flex items-center justify-center transition-all"
+              aria-label="Next filter"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
-        {/* Editorial Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* ============================================================== */}
+        {/* PROJECT SHOWCASE CARDS MATCHING SCREENSHOT 3 CARDS             */}
+        {/* ============================================================== */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -95,111 +108,98 @@ export const ProjectsSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: index * 0.1 }}
-              className="flex"
+              className="group bg-white rounded-2xl overflow-hidden shadow-luxe-lg flex flex-col justify-between cursor-pointer card-gloss-shine hover:-translate-y-1 transition-all duration-300"
             >
-              <EditorialCard
-                accentPosition="left"
-                className="flex flex-col justify-between overflow-hidden group/card w-full h-full cursor-pointer pl-1.5"
-              >
-                <div>
-                  {/* Image Header with Angled Olive Tag */}
-                  <div
-                    onClick={() => setSelectedProject(project)}
-                    className="relative w-full h-52 bg-canvas-200 overflow-hidden"
-                  >
-                    <img
-                      src={project.thumbnail}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-ink-950/15 group-hover/card:bg-olive-900/30 transition-colors" />
+              <div>
+                {/* Upper Dark Emerald Frame around Thumbnail (Screenshot 3 style) */}
+                <div
+                  onClick={() => setSelectedProject(project)}
+                  className="relative h-60 bg-emeraldLuxe-900 overflow-hidden"
+                >
+                  <img
+                    src={project.thumbnail}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-emeraldLuxe-950/60 via-transparent to-black/20" />
 
-                    <div className="absolute top-3 left-3 px-3 py-1 bg-canvas-50/95 border border-canvas-300 text-olive-700 font-mono text-[10px] tracking-[0.18em] uppercase font-semibold">
-                      {project.category}
-                    </div>
-
-                    {project.date && (
-                      <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-olive-600/95 text-white font-mono text-[10px] tracking-wider">
-                        {project.date}
-                      </div>
-                    )}
+                  {/* Frosted Apricot-Gold Pill Tag (Exact match to "Majlis Special" pill in Screenshot 3!) */}
+                  <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg btn-gold-sheen text-white font-sans font-semibold text-xs tracking-wide">
+                    {project.category}
                   </div>
 
-                  {/* Content Body */}
-                  <div className="p-6" onClick={() => setSelectedProject(project)}>
-                    <h3 className="font-serif text-lg sm:text-xl font-bold text-ink-900 uppercase tracking-wide group-hover/card:text-olive-700 transition-colors line-clamp-1 mb-2">
-                      {project.title}
-                    </h3>
-
-                    <p className="font-sans text-xs sm:text-sm text-ink-500 leading-relaxed line-clamp-2 mb-5">
-                      {project.tagline}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-0.5 bg-canvas-150 border border-canvas-300 text-ink-700 font-mono text-[11px]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono text-ink-400">
-                          +{project.technologies.length - 4} more
-                        </span>
-                      )}
+                  {project.date && (
+                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-emeraldLuxe-950/80 backdrop-blur-sm border border-apricot-300/35 text-apricot-200 font-mono text-[10px]">
+                      {project.date}
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                {/* Card Footer */}
-                <div className="px-6 pb-5 pt-4 border-t border-canvas-300 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2 bg-canvas-100 border border-canvas-300 text-ink-600 hover:border-olive-500 hover:text-olive-700 transition-colors"
-                        title="GitHub Repository"
-                      >
-                        <Github size={15} />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-2 bg-canvas-100 border border-canvas-300 text-ink-600 hover:border-olive-500 hover:text-olive-700 transition-colors"
-                        title="Live Demonstration"
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                    )}
-                  </div>
+                {/* Clean White Lower Card Body matching Screenshot 3 */}
+                <div className="p-6 pb-4" onClick={() => setSelectedProject(project)}>
+                  <h3 className="font-serif text-2xl font-normal text-charcoal-900 group-hover:text-emeraldLuxe-800 transition-colors line-clamp-1 mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-charcoal-600 leading-relaxed line-clamp-2 mb-4">
+                    {project.tagline}
+                  </p>
 
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="flex items-center gap-1.5 font-sans text-xs font-bold tracking-[0.18em] text-olive-600 hover:text-olive-800 uppercase group/btn"
-                  >
-                    <span>View Case</span>
-                    <ArrowUpRight
-                      size={14}
-                      className="transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform"
-                    />
-                  </button>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md bg-cream-150 border border-cream-200 text-emeraldLuxe-800 font-sans text-[11px] font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </EditorialCard>
+              </div>
+
+              {/* Card Bottom Bar */}
+              <div className="px-6 py-4 border-t border-cream-200 flex items-center justify-between bg-cream-100/50">
+                <div className="flex items-center gap-2">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-2 rounded-lg bg-white border border-cream-300 text-emeraldLuxe-800 hover:bg-emeraldLuxe-800 hover:text-white transition-colors"
+                      title="GitHub Repository"
+                    >
+                      <Github size={15} />
+                    </a>
+                  )}
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="p-2 rounded-lg bg-white border border-cream-300 text-emeraldLuxe-800 hover:bg-emeraldLuxe-800 hover:text-white transition-colors"
+                      title="Live Demonstration"
+                    >
+                      <ExternalLink size={15} />
+                    </a>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setSelectedProject(project)}
+                  className="flex items-center gap-1.5 font-sans text-xs font-bold text-apricot-600 hover:text-emeraldLuxe-800 uppercase tracking-wider"
+                >
+                  <span>Explore</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Project Modal */}
+      {/* Interactive Detail Modal */}
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );

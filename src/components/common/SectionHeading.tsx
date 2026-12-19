@@ -1,9 +1,7 @@
 import React from 'react';
-import { MonogramBadge } from './MonogramBadge';
 
 interface SectionHeadingProps {
   eyebrow?: string;
-  number?: string;
   title: string;
   subtitle?: string;
   align?: 'center' | 'left';
@@ -13,7 +11,6 @@ interface SectionHeadingProps {
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
   eyebrow,
-  number,
   title,
   subtitle,
   align = 'center',
@@ -24,46 +21,44 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   const isLight = tone === 'light';
 
   return (
-    <div className={`mb-12 sm:mb-14 ${isCenter ? 'text-center' : 'text-left'} ${className}`}>
-      {(eyebrow || number) && (
-        <div
-          className={`inline-flex items-center gap-2.5 text-[11px] font-sans font-semibold tracking-[0.26em] uppercase mb-3 ${
-            isLight ? 'text-olive-100' : 'text-olive-600'
+    <div className={`mb-10 sm:mb-12 ${isCenter ? 'text-center' : 'text-left'} ${className}`}>
+      {eyebrow && (
+        <p
+          className={`text-[11px] sm:text-xs font-sans font-semibold tracking-[0.22em] uppercase mb-2.5 ${
+            isLight ? 'text-apricot-300' : 'text-apricot-600'
           }`}
         >
-          {number && (
-            <span className="font-mono text-[10px] px-1.5 py-0.5 border border-current opacity-80">
-              {number}
-            </span>
-          )}
-          {eyebrow && <span>{eyebrow}</span>}
-        </div>
+          {eyebrow}
+        </p>
       )}
 
+      {/* Slim Title-Case High-Contrast Serif matching Screenshots 2, 3, 4 */}
       <h2
-        className={`text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-[0.06em] uppercase leading-tight ${
-          isLight ? 'text-white' : 'text-ink-900'
+        className={`text-4xl sm:text-5xl font-serif font-normal tracking-tight leading-[1.1] ${
+          isLight ? 'text-white' : 'text-charcoal-900'
         }`}
       >
         {title}
       </h2>
 
-      {/* Template Signature Divider: thin rule with [M] monogram */}
-      <MonogramBadge
-        withRule
-        tone={isLight ? 'light' : 'olive'}
-        className={`my-4 max-w-[200px] ${isCenter ? 'mx-auto' : ''}`}
-      />
-
       {subtitle && (
         <p
-          className={`font-sans text-sm sm:text-base max-w-2xl font-normal leading-relaxed ${
-            isLight ? 'text-olive-100/90' : 'text-ink-600'
+          className={`font-sans text-sm sm:text-base max-w-2xl font-normal leading-relaxed mt-3.5 ${
+            isLight ? 'text-emeraldLuxe-100/90' : 'text-charcoal-600'
           } ${isCenter ? 'mx-auto' : ''}`}
         >
           {subtitle}
         </p>
       )}
+
+      {/* Subtle warm underline divider */}
+      <div
+        className={`mt-5 h-[1px] w-28 ${
+          isLight
+            ? 'bg-gradient-to-r from-apricot-400/70 to-transparent'
+            : 'bg-gradient-to-r from-apricot-400/80 to-transparent'
+        } ${isCenter ? 'mx-auto via-apricot-400/80 !bg-gradient-to-r from-transparent to-transparent' : ''}`}
+      />
     </div>
   );
 };

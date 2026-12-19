@@ -328,11 +328,10 @@ export const timelineData: TimelineItem[] = [
  * Navigation items
  */
 export const navLinks = [
-  { label: "Overview", href: "#home" },
-  { label: "Contents", href: "#contents" },
+  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
   { label: "History", href: "#experience" },
   { label: "My Roots", href: "#roots" },
   { label: "Contact", href: "#contact" },

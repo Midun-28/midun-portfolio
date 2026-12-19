@@ -3,7 +3,7 @@ import React from 'react';
 interface MonogramBadgeProps {
   letter?: string;
   size?: 'sm' | 'md';
-  tone?: 'dark' | 'light' | 'olive';
+  tone?: 'dark' | 'light' | 'emerald';
   withRule?: boolean;
   className?: string;
 }
@@ -11,21 +11,21 @@ interface MonogramBadgeProps {
 export const MonogramBadge: React.FC<MonogramBadgeProps> = ({
   letter = 'M',
   size = 'sm',
-  tone = 'dark',
+  tone = 'emerald',
   withRule = false,
   className = '',
 }) => {
-  const dimensions = size === 'sm' ? 'w-7 h-7 text-xs' : 'w-9 h-9 text-sm';
+  const dimensions = size === 'sm' ? 'w-8 h-8 text-sm' : 'w-10 h-10 text-base';
   const colors =
     tone === 'light'
-      ? 'border-white/70 text-white bg-white/10'
-      : tone === 'olive'
-      ? 'border-olive-500 text-olive-600 bg-olive-50'
-      : 'border-ink-800/40 text-ink-900 bg-canvas-50';
+      ? 'border-apricot-300/60 text-apricot-200 bg-white/10'
+      : tone === 'emerald'
+      ? 'border-apricot-400/50 text-apricot-200 bg-emeraldLuxe-800 shadow-gold-soft'
+      : 'border-emeraldLuxe-800/30 text-emeraldLuxe-800 bg-cream-50';
 
   const badge = (
     <span
-      className={`inline-flex items-center justify-center border font-serif font-bold tracking-tight select-none shrink-0 ${dimensions} ${colors} ${
+      className={`inline-flex items-center justify-center rounded-xl border font-serif italic font-semibold tracking-tight select-none shrink-0 ${dimensions} ${colors} ${
         !withRule ? className : ''
       }`}
     >
@@ -37,10 +37,8 @@ export const MonogramBadge: React.FC<MonogramBadgeProps> = ({
 
   const lineColor =
     tone === 'light'
-      ? 'bg-white/30'
-      : tone === 'olive'
-      ? 'bg-olive-400/50'
-      : 'bg-canvas-400/80';
+      ? 'bg-gradient-to-r from-transparent via-apricot-300/50 to-transparent'
+      : 'bg-gradient-to-r from-transparent via-apricot-400/60 to-transparent';
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>

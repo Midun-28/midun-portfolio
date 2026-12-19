@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { personalInfo } from '../../data/portfolioData';
-import { MonogramBadge } from '../common/MonogramBadge';
+import { personalInfo, projectsData } from '../../data/portfolioData';
 import {
   Github,
   Linkedin,
@@ -9,269 +8,200 @@ import {
   Twitter,
   FileDown,
   ArrowUpRight,
-  MapPin,
-  Plus,
-  Minus,
+  ChevronRight,
 } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
-  const { name, role, tagline, profileImage, socials, resumeUrl, location, institution, degreePeriod, cgpa } =
-    personalInfo;
+  const { name, role, profileImage, socials, resumeUrl } = personalInfo;
 
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-24 pb-16 sm:pt-28 sm:pb-20 flex flex-col justify-center bg-plaster-texture overflow-hidden"
+      className="relative min-h-screen pt-24 pb-0 flex flex-col justify-between bg-emerald-satin text-white overflow-hidden"
     >
-      {/* Subtle architectural corner markers & grid accents */}
-      <div className="absolute inset-0 bg-architectural-grid opacity-55 pointer-events-none" />
-
-      {/* Top Left / Right Olive Slanted Architectural Accent (Inspired by Slide 11 & 12) */}
+      {/* Ambient Lantern Warm Spotlight & Subtle Shineness Overlay (Matching Screenshot 1) */}
       <div
-        className="hidden lg:block absolute top-0 right-0 w-[34%] h-[420px] bg-olive-500/12 pointer-events-none"
-        style={{ clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0 100%)' }}
+        className="absolute top-0 right-1/4 w-[640px] h-[520px] rounded-full blur-[140px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.18) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full blur-[130px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(19,106,82,0.45) 0%, transparent 70%)' }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        {/* Top Metadata Rule (Matches Slide 6 "FIRST ... 2021" + Monogram Bar) */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex items-center justify-between gap-4 mb-8 sm:mb-10"
-        >
-          <span className="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-ink-500 uppercase">
-            PORTFOLIO • EDITION {new Date().getFullYear()}
-          </span>
-          <MonogramBadge letter="M" withRule tone="olive" className="hidden sm:flex flex-1 max-w-md mx-auto" />
-          <span className="font-mono text-[10px] sm:text-xs tracking-[0.26em] text-ink-500 uppercase">
-            B.E. CSE • {degreePeriod}
-          </span>
-        </motion.div>
+      {/* Subtle Floating Golden Luminous Dots matching Screenshot 1 */}
+      <div className="absolute top-32 left-20 w-2 h-2 rounded-full bg-apricot-300/60 blur-[0.5px] pointer-events-none" />
+      <div className="absolute top-44 left-32 w-5 h-5 rounded-full bg-apricot-300/20 pointer-events-none" />
+      <div className="absolute top-56 right-1/3 w-3 h-3 rounded-full bg-apricot-300/35 blur-[1px] pointer-events-none" />
 
-        {/* Main Spread Inspired by Slide 6 ("LEADER") & Slide 3 Split Geometry */}
-        <div className="relative bg-canvas-50 border border-canvas-300 shadow-editorial-lg overflow-hidden">
-          {/* Top solid olive architectural bar */}
-          <div className="h-2 bg-olive-500 w-full" />
+      {/* Background Giant Subtle Monogram Watermark (Just like the translucent emblem in Screenshot 1) */}
+      <div className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none select-none overflow-hidden">
+        <span className="font-serif italic font-bold text-[340px] text-white/[0.03] leading-none">
+          m
+        </span>
+      </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* LEFT CONTENT COLUMN (7 Cols) */}
-            <div className="lg:col-span-7 p-7 sm:p-10 lg:p-14 flex flex-col justify-between relative">
-              {/* Top tiny icon markers inspired by Slide 6 (+/- circle markers) */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-olive-50 border border-olive-200 text-olive-700 font-mono text-[10px] tracking-[0.22em] uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-olive-500" />
-                  <span>Full Stack & AI Engineer</span>
-                </div>
-                <div className="hidden sm:flex items-center gap-1.5 text-ink-400">
-                  <span className="w-5 h-5 rounded-full border border-ink-300 flex items-center justify-center">
-                    <Plus size={10} />
-                  </span>
-                  <span className="w-5 h-5 rounded-full border border-ink-300 flex items-center justify-center">
-                    <Minus size={10} />
-                  </span>
-                </div>
-              </div>
-
-              {/* Bold Editorial Typography Heading */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-              >
-                <p className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.34em] text-olive-600 uppercase mb-2">
-                  DEVELOPER • ARCHITECT • INNOVATOR
-                </p>
-
-                <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.12em] text-ink-900 uppercase leading-[1.02]">
-                  {name}
-                </h1>
-
-                {/* Subtle olive rule + Script Signature SVG */}
-                <div className="flex items-center gap-4 my-5">
-                  <div className="h-[2px] w-16 bg-olive-500" />
-                  <svg
-                    className="h-7 w-auto text-ink-700/75"
-                    viewBox="0 0 180 42"
-                    fill="none"
-                    aria-label="Midun D signature"
-                  >
-                    <path
-                      d="M8 32C14 14 22 6 24 22C26 32 30 10 38 12C43 13 41 28 47 28C53 28 57 18 62 20C66 22 66 28 73 27C80 26 83 12 88 10C92 8 87 28 94 27C100 26 105 18 112 20C118 22 117 28 125 25C133 22 142 15 154 18C163 20 169 19 175 15"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-
-                <p className="font-sans text-sm sm:text-base font-medium text-ink-700 mb-2">
-                  {role}
-                </p>
-                <p className="font-sans text-sm text-ink-500 leading-relaxed max-w-xl">
-                  {tagline} Currently pursuing Computer Science Engineering at{' '}
-                  <span className="text-ink-800 font-medium">{institution}</span>, blending crisp
-                  architectural structure with full-stack engineering and applied Generative AI.
-                </p>
-              </motion.div>
-
-              {/* Editorial Key Metrics Strip */}
-              <div className="grid grid-cols-3 gap-4 my-7 py-4 border-y border-canvas-300">
-                <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-400 uppercase">
-                    Academic CGPA
-                  </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-ink-900">
-                    {cgpa}
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-400 uppercase">
-                    Hackathon
-                  </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-olive-600">
-                    Top 40
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-ink-400 uppercase">
-                    Location
-                  </span>
-                  <span className="font-serif text-base sm:text-lg font-bold text-ink-900 flex items-center gap-1 mt-0.5">
-                    <MapPin size={14} className="text-olive-600 shrink-0" />
-                    <span className="truncate">Coimbatore</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Action Buttons & Social Row */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25 }}
-                className="flex flex-wrap items-center justify-between gap-4"
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="#projects"
-                    className="px-6 py-3 bg-olive-500 hover:bg-olive-600 text-white font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-all flex items-center gap-2 shadow-olive-sm"
-                  >
-                    <span>Explore Projects</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-
-                  <a
-                    href={resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download="Midun_D_Resume.pdf"
-                    className="px-5 py-3 border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-white font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-all flex items-center gap-2"
-                  >
-                    <FileDown size={15} />
-                    <span>Resume</span>
-                  </a>
-
-                  <a
-                    href="#contact"
-                    className="px-4 py-3 border border-canvas-300 bg-canvas-100 hover:border-olive-500 text-ink-700 hover:text-olive-700 font-sans font-semibold text-xs tracking-[0.18em] uppercase transition-all flex items-center gap-1.5"
-                  >
-                    <Mail size={14} />
-                    <span>Contact</span>
-                  </a>
-                </div>
-
-                {/* Minimal Social Links */}
-                <div className="flex items-center gap-2">
-                  <a
-                    href={socials.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 border border-canvas-300 bg-canvas-100 hover:border-olive-500 hover:bg-olive-500 hover:text-white text-ink-700 flex items-center justify-center transition-colors"
-                    aria-label="GitHub Profile"
-                    title="GitHub"
-                  >
-                    <Github size={16} />
-                  </a>
-                  <a
-                    href={socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 border border-canvas-300 bg-canvas-100 hover:border-olive-500 hover:bg-olive-500 hover:text-white text-ink-700 flex items-center justify-center transition-colors"
-                    aria-label="LinkedIn Profile"
-                    title="LinkedIn"
-                  >
-                    <Linkedin size={16} />
-                  </a>
-                  <a
-                    href={socials.email}
-                    className="w-9 h-9 border border-canvas-300 bg-canvas-100 hover:border-olive-500 hover:bg-olive-500 hover:text-white text-ink-700 flex items-center justify-center transition-colors"
-                    aria-label="Email Direct"
-                    title="Email"
-                  >
-                    <Mail size={16} />
-                  </a>
-                  {socials.twitter && (
-                    <a
-                      href={socials.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 border border-canvas-300 bg-canvas-100 hover:border-olive-500 hover:bg-olive-500 hover:text-white text-ink-700 flex items-center justify-center transition-colors"
-                      aria-label="Twitter Profile"
-                      title="X / Twitter"
-                    >
-                      <Twitter size={16} />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
+      {/* Main Hero Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          {/* LEFT BOTTOM LUXURY SERIF HERO BLOCK (Matching "Arabic But With A Twist") */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75 }}
+            className="lg:col-span-6 pb-8 lg:pb-16 pt-6"
+          >
+            {/* Subtle Monogram Mark beside Name */}
+            <div className="flex items-center gap-3 mb-4">
+              <span className="font-serif italic text-2xl font-bold text-apricot-300 leading-none">
+                m
+              </span>
+              <span className="h-[1px] w-10 bg-apricot-400/50" />
+              <span className="font-sans text-[11px] font-medium tracking-[0.22em] text-apricot-200 uppercase">
+                Dr. N.G.P Institute of Technology
+              </span>
             </div>
 
-            {/* RIGHT PORTRAIT COLUMN WITH DIAGONAL OLIVE PANEL (5 Cols) */}
-            <div className="lg:col-span-5 relative bg-canvas-150 min-h-[380px] sm:min-h-[440px] lg:min-h-full flex items-end justify-center overflow-hidden border-t lg:border-t-0 lg:border-l border-canvas-300">
-              {/* Diagonal Olive Architectural Slab (Matches Slide 3, 11, 20) */}
-              <div
-                className="absolute inset-0 bg-olive-500/85 pointer-events-none"
-                style={{ clipPath: 'polygon(18% 0, 100% 0, 100% 100%, 0% 100%)' }}
-              />
-              {/* Subtle lighter diagonal inner plane */}
-              <div
-                className="absolute inset-0 bg-olive-600/35 pointer-events-none"
-                style={{ clipPath: 'polygon(52% 0, 100% 0, 100% 100%, 24% 100%)' }}
-              />
+            {/* Slim High-Contrast Title-Case Serif Headline */}
+            <h1 className="font-serif font-normal text-5xl sm:text-6xl md:text-7xl leading-[1.06] tracking-tight text-white mb-5">
+              {name},
+              <br />
+              Code With A Purpose
+            </h1>
 
-              {/* Background architectural vertical watermark word */}
-              <div className="absolute top-6 right-5 font-serif text-xs tracking-[0.3em] text-white/80 uppercase pointer-events-none">
-                {location}
-              </div>
+            <p className="font-sans text-sm sm:text-base text-emeraldLuxe-100/95 font-light max-w-lg leading-relaxed">
+              {role}. Crafting intuitive web platforms and intelligent digital experiences.
+            </p>
 
-              {/* Clean Cutout Portrait rising naturally */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                className="relative z-10 w-full flex justify-center pt-10 px-4"
+            {/* Thin Luminous Gold Horizon Rule (Screenshot 1 signature line) */}
+            <div className="my-6 h-[1.5px] w-full max-w-md bg-gradient-to-r from-apricot-300 via-apricot-400/60 to-transparent" />
+
+            {/* Action Buttons with Glossy Specular Sheen */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-7">
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Midun_D_Resume.pdf"
+                className="px-6 py-3 rounded-lg btn-gold-sheen text-emeraldLuxe-950 font-sans font-bold text-xs tracking-[0.16em] uppercase flex items-center gap-2"
+              >
+                <FileDown size={15} />
+                <span>Resume</span>
+              </a>
+
+              <a
+                href="#projects"
+                className="px-6 py-3 rounded-lg glass-emerald-panel text-white hover:border-apricot-300 font-sans font-semibold text-xs tracking-[0.16em] uppercase transition-all flex items-center gap-2"
+              >
+                <span>Explore Projects</span>
+                <ArrowUpRight size={15} className="text-apricot-300" />
+              </a>
+            </div>
+
+            {/* Social Strip */}
+            <div className="flex items-center gap-2.5">
+              <a
+                href={socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg glass-emerald-panel text-apricot-200 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="GitHub Profile"
+              >
+                <Github size={16} />
+              </a>
+              <a
+                href={socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg glass-emerald-panel text-apricot-200 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin size={16} />
+              </a>
+              <a
+                href={socials.email}
+                className="w-9 h-9 rounded-lg glass-emerald-panel text-apricot-200 hover:text-white flex items-center justify-center transition-colors"
+                aria-label="Email Direct"
+              >
+                <Mail size={16} />
+              </a>
+              {socials.twitter && (
+                <a
+                  href={socials.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-lg glass-emerald-panel text-apricot-200 hover:text-white flex items-center justify-center transition-colors"
+                  aria-label="Twitter Profile"
+                >
+                  <Twitter size={16} />
+                </a>
+              )}
+            </div>
+          </motion.div>
+
+          {/* RIGHT CENTER PORTRAIT CUTOUT */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.1 }}
+            className="lg:col-span-6 relative flex justify-center lg:justify-end items-end"
+          >
+            {/* Warm Champagne Backlight Glow behind portrait */}
+            <div
+              className="absolute bottom-12 w-80 h-80 rounded-full blur-3xl pointer-events-none"
+              style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.22) 0%, transparent 70%)' }}
+            />
+
+            <img
+              src={profileImage}
+              alt={name}
+              className="relative z-10 h-[360px] sm:h-[430px] lg:h-[490px] w-auto object-contain object-bottom drop-shadow-[0_18px_38px_rgba(0,0,0,0.6)]"
+            />
+          </motion.div>
+        </div>
+      </div>
+
+      {/* ===================================================================== */}
+      {/* FLOATING SIGNATURE PANEL AT BOTTOM RIGHT (Matching "Signature Flavours" Box) */}
+      {/* ===================================================================== */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 -mt-4 lg:-mt-16">
+        <div className="lg:ml-auto lg:max-w-2xl glass-emerald-panel rounded-t-2xl p-5 sm:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-serif font-normal text-xl sm:text-2xl text-white">
+              Signature Innovations
+            </h2>
+            {/* Pagination Dots like Screenshot 1 */}
+            <div className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-apricot-300" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {projectsData.map((proj) => (
+              <a
+                key={proj.id}
+                href="#projects"
+                className="group relative rounded-xl overflow-hidden border border-apricot-300/35 bg-emeraldLuxe-950/70 p-2 flex items-center gap-2.5 hover:border-apricot-300 transition-all"
               >
                 <img
-                  src={profileImage}
-                  alt={name}
-                  className="h-[340px] sm:h-[400px] lg:h-[440px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(31,32,29,0.35)]"
+                  src={proj.thumbnail}
+                  alt={proj.title}
+                  className="w-12 h-12 rounded-lg object-cover shrink-0 border border-apricot-300/40"
                 />
-              </motion.div>
-
-              {/* Floating Editorial Caption Strip */}
-              <div className="absolute bottom-4 left-4 right-4 z-20 bg-canvas-50/95 backdrop-blur-sm border border-canvas-300 px-4 py-3 flex items-center justify-between shadow-editorial-sm">
-                <div>
-                  <span className="block font-mono text-[9px] tracking-[0.22em] text-olive-600 uppercase">
-                    STATUS • ACTIVE
-                  </span>
-                  <span className="font-serif text-xs sm:text-sm font-bold text-ink-900">
-                    Open to Software & AI Opportunities
+                <div className="min-w-0 flex-1">
+                  <p className="font-serif text-sm font-medium text-white truncate group-hover:text-apricot-200">
+                    {proj.title}
+                  </p>
+                  <span className="text-[10px] font-sans text-apricot-300 flex items-center gap-0.5">
+                    <span>{proj.category}</span>
+                    <ChevronRight size={10} />
                   </span>
                 </div>
-                <span className="w-2.5 h-2.5 rounded-full bg-olive-500 animate-pulse shrink-0" />
-              </div>
-            </div>
+              </a>
+            ))}
           </div>
         </div>
       </div>
