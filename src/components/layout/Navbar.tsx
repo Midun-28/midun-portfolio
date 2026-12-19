@@ -1,23 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { personalInfo, navLinks } from '../../data/portfolioData';
-import { Menu, X, FileDown, Sparkles, ChevronRight } from 'lucide-react';
+import { MonogramBadge } from '../common/MonogramBadge';
+import { Menu, X, FileDown, ArrowUpRight } from 'lucide-react';
 
-interface NavbarProps {
-  onReplayIntro?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 30);
 
-      // Determine active section based on scroll position
-      const sections = navLinks.map(link => link.href.replace('#', ''));
-      const scrollPosition = window.scrollY + 200;
+      const sections = navLinks.map((link) => link.href.replace('#', ''));
+      const scrollPosition = window.scrollY + 180;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -45,14 +41,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-heritage-950/90 backdrop-blur-md border-b border-gold-500/20 py-3 shadow-[0_4px_25px_rgba(3,5,9,0.8)]'
-          : 'bg-transparent py-5'
+          ? 'bg-canvas-100/95 backdrop-blur-md border-b border-canvas-300 py-3 shadow-editorial-sm'
+          : 'bg-canvas-100/80 backdrop-blur-sm border-b border-canvas-300/60 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          
-          {/* Brand Logo: Midun D with Tamil emblem */}
+          {/* Brand Logo: [M] Monogram + Midun D */}
           <a
             href="#home"
             onClick={(e) => {
@@ -61,26 +56,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
             }}
             className="flex items-center gap-3 group"
           >
-            {/* Golden Temple Chariot/Kalasam Emblem */}
-            <div className="w-10 h-10 rounded-lg bg-heritage-900 border border-gold-500/50 flex items-center justify-center relative overflow-hidden group-hover:border-gold-400 group-hover:shadow-[0_0_15px_rgba(212,175,55,0.4)] transition-all">
-              <span className="font-serif text-lg font-black text-gold-400">M</span>
-              <div className="absolute -bottom-1 w-full h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent"></div>
-            </div>
-
+            <MonogramBadge
+              letter="M"
+              size="md"
+              tone="olive"
+              className="group-hover:bg-olive-500 group-hover:text-white transition-colors"
+            />
             <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-wider text-slate-100 group-hover:text-gold-300 transition-colors">
-                  MIDUN D
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
-              </div>
-              <span className="text-[10px] font-mono tracking-widest text-gold-antique/70 uppercase">
-                ENGINEER • INNOVATOR
+              <span className="font-serif text-base sm:text-lg font-bold tracking-[0.14em] text-ink-900 uppercase leading-none">
+                {personalInfo.name}
+              </span>
+              <span className="text-[9px] font-mono tracking-[0.24em] text-olive-600 uppercase mt-1">
+                ENGINEER • FULL STACK & AI
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links (Porikkalam aesthetic with gold dot indicators) */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
@@ -92,46 +84,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`relative px-3.5 py-1.5 rounded-md font-sans text-xs tracking-wider uppercase transition-all duration-200 flex items-center gap-1.5 ${
+                  className={`relative px-3 py-1.5 font-sans text-[11px] tracking-[0.18em] uppercase transition-colors ${
                     isActive
-                      ? 'text-gold-300 font-semibold'
-                      : 'text-slate-300 hover:text-gold-200 hover:bg-gold-500/5'
+                      ? 'text-olive-700 font-semibold'
+                      : 'text-ink-600 hover:text-ink-950'
                   }`}
                 >
                   <span>{link.label}</span>
-                  {/* Subtle Porikkalam Gold Dot Indicator */}
                   {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400 shadow-[0_0_8px_rgba(212,175,55,0.9)] animate-pulse" />
-                  )}
-                  {/* Active bottom border accent */}
-                  {isActive && (
-                    <div className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+                    <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-olive-500" />
                   )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Header Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            {onReplayIntro && (
-              <button
-                onClick={onReplayIntro}
-                className="p-2 rounded-full text-slate-400 hover:text-gold-300 hover:bg-heritage-800/80 transition-colors border border-transparent hover:border-gold-500/30"
-                title="Replay Cinematic Intro"
-              >
-                <Sparkles size={16} />
-              </button>
-            )}
-
+          {/* Header Actions */}
+          <div className="hidden sm:flex items-center gap-2.5">
             <a
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               download="Midun_D_Resume.pdf"
-              className="px-4 py-1.5 rounded-full border border-gold-500/40 text-gold-300 hover:text-white hover:border-gold-400 hover:bg-gold-500/10 font-serif text-xs tracking-wider uppercase transition-all flex items-center gap-1.5"
+              className="px-4 py-2 border border-ink-800/30 bg-canvas-50 text-ink-900 hover:border-olive-500 hover:text-olive-700 font-sans font-semibold text-[11px] tracking-[0.18em] uppercase transition-all flex items-center gap-1.5"
             >
-              <FileDown size={14} className="text-gold-400" />
+              <FileDown size={14} className="text-olive-600" />
               <span>Resume</span>
             </a>
 
@@ -141,40 +118,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                 e.preventDefault();
                 handleNavClick('#contact');
               }}
-              className="relative px-5 py-2 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 text-heritage-950 font-serif font-bold text-xs tracking-widest uppercase hover:shadow-[0_0_20px_rgba(212,175,55,0.6)] hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2"
+              className="px-5 py-2 bg-olive-500 hover:bg-olive-600 text-white font-sans font-semibold text-[11px] tracking-[0.2em] uppercase transition-all flex items-center gap-1.5 shadow-olive-sm"
             >
-              <span>CONNECT</span>
-              <ChevronRight size={14} />
+              <span>Connect</span>
+              <ArrowUpRight size={14} />
             </a>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            {onReplayIntro && (
-              <button
-                onClick={onReplayIntro}
-                className="p-2 text-slate-400 hover:text-gold-300"
-                title="Replay Intro"
-              >
-                <Sparkles size={18} />
-              </button>
-            )}
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-heritage-900 border border-gold-500/30 text-gold-400 hover:text-gold-200 transition-colors"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 border border-canvas-300 bg-canvas-50 text-ink-900 hover:border-olive-500 lg:hidden transition-colors"
+            aria-label="Toggle Navigation Menu"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-heritage-950/95 backdrop-blur-xl border-b border-gold-500/30 px-6 py-6 transition-all duration-300">
-          <div className="flex flex-col gap-2">
+        <div className="lg:hidden bg-canvas-50 border-t border-canvas-300 px-6 py-5 shadow-editorial-lg">
+          <div className="flex flex-col gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
@@ -185,30 +150,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                     e.preventDefault();
                     handleNavClick(link.href);
                   }}
-                  className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm tracking-wider uppercase transition-colors ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 text-xs tracking-[0.18em] uppercase transition-colors ${
                     isActive
-                      ? 'bg-gold-500/15 border border-gold-500/40 text-gold-300 font-bold'
-                      : 'text-slate-300 hover:bg-heritage-900 hover:text-gold-200'
+                      ? 'bg-olive-50 border-l-2 border-olive-500 text-olive-700 font-semibold'
+                      : 'text-ink-700 hover:bg-canvas-150'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold-400/70" />
-                    <span>{link.label}</span>
-                  </div>
-                  <span className="font-tamil text-xs text-gold-antique/60">{link.tamil}</span>
+                  <span>{link.label}</span>
+                  <span className="text-[10px] font-mono text-olive-500">→</span>
                 </a>
               );
             })}
 
-            <div className="mt-4 pt-4 border-t border-gold-500/20 flex flex-col gap-3">
+            <div className="mt-4 pt-4 border-t border-canvas-300 grid grid-cols-2 gap-3">
               <a
                 href={personalInfo.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Midun_D_Resume.pdf"
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-gold-400/50 text-gold-300 font-serif text-xs tracking-widest uppercase hover:bg-gold-500/10 transition-colors"
+                className="flex items-center justify-center gap-2 px-4 py-2.5 border border-ink-800/30 text-ink-900 font-sans font-semibold text-xs tracking-[0.15em] uppercase"
               >
-                <FileDown size={16} />
+                <FileDown size={15} className="text-olive-600" />
                 <span>Resume</span>
               </a>
 
@@ -218,10 +180,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro }) => {
                   e.preventDefault();
                   handleNavClick('#contact');
                 }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-heritage-950 font-serif font-bold text-xs tracking-widest uppercase shadow-gold-sm"
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-olive-500 text-white font-sans font-semibold text-xs tracking-[0.15em] uppercase"
               >
-                <span>GET IN TOUCH</span>
-                <ChevronRight size={16} />
+                <span>Connect</span>
+                <ArrowUpRight size={15} />
               </a>
             </div>
           </div>

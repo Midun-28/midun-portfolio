@@ -3,6 +3,7 @@ import { PersonalInfo, Project, SkillCategory, TimelineItem } from '../types/por
 /**
  * ============================================================================
  * MIDUN D - CENTRAL PORTFOLIO CONFIGURATION DATA FILE
+ * All authentic data curated from Midun's resume and previous portfolio.
  * ============================================================================
  */
 
@@ -11,17 +12,51 @@ export const personalInfo: PersonalInfo = {
   tamilName: "மிதுன் தா",
   role: "Computer Science Engineering Student | Full Stack & AI Enthusiast",
   tagline: "Building intuitive, high-performance web applications and intelligent digital experiences.",
-  
-  // Midun's transparent cutout portrait photo
+  careerObjective:
+    "Motivated and enthusiastic Computer Science Engineering student with foundational knowledge in Python, Java, and automation. Interested in Generative AI and software development, seeking opportunities to apply technical skills, learn continuously, and contribute to building innovative technology solutions.",
+
+  // Transparent cutout portrait & natural portrait photos
   profileImage: "/media/midun_cutout.png",
-  
-  // Midun's authentic resume PDF
+  editorialPortrait: "/media/midun_profile.jpg",
+
+  // Authentic resume PDF
   resumeUrl: "/media/Midun_D_Resume.pdf",
-  
+
   email: "mmidun866@gmail.com",
   phone: "+91 63831 48977",
   location: "Coimbatore, Tamil Nadu",
-  
+  institution: "Dr. N.G.P Institute of Technology",
+  degreePeriod: "2024 – 2028",
+  cgpa: "7.7",
+
+  languages: [
+    { language: "English", proficiency: "Fluent" },
+    { language: "Tamil", proficiency: "Native / Fluent" }
+  ],
+
+  areasOfInterest: [
+    "Generative Artificial Intelligence (Gen AI)",
+    "Full Stack Web Development",
+    "Python Programming",
+    "Java Development",
+    "Automation & AI Applications",
+    "AI Video Creation"
+  ],
+
+  extracurriculars: [
+    "Active football player",
+    "Active volunteer in the National Service Scheme (NSS)",
+    "Active member of Road Safety Awareness campaigns"
+  ],
+
+  // Competency overview meters inspired by the "BEHIND OUR WORKS" template spread
+  competencyMeters: [
+    { label: "Full Stack Web Development", subtitle: "React • TypeScript • Django • HTML5/CSS3", percentage: 88 },
+    { label: "Python & Generative AI", subtitle: "LLMs • Multilingual Chatbots • Automation", percentage: 85 },
+    { label: "Java & Data Structures", subtitle: "OOP • Collections • Core Algorithms • C", percentage: 80 },
+    { label: "Leadership & Problem Solving", subtitle: "MSME Hackathon Top 40 • NSS • Collaboration", percentage: 90 }
+  ],
+
   socials: {
     github: "https://github.com/Midun-28",
     linkedin: "https://linkedin.com/in/midund",
@@ -29,10 +64,9 @@ export const personalInfo: PersonalInfo = {
     twitter: "https://x.com",
   },
 
-  // Cinematic Intro Screen Media Configuration
   introMedia: {
-    videoUrl: "", 
-    fallbackPoster: "/media/porikkalam_clean_bg.jpg", 
+    videoUrl: "",
+    fallbackPoster: "/media/porikkalam_clean_bg.jpg",
     welcomeSubtitle: "AN ARENA FOR ENGINEERS • திறன்களின் திடல்",
     welcomeTamilGreeting: "வணக்கம் • வருகை தருக",
   },
@@ -49,8 +83,8 @@ export const personalInfo: PersonalInfo = {
       "Just as ancient Tamil stone architecture was engineered with millimeter precision to withstand centuries, I approach modern software engineering with foundational discipline, aesthetic clarity, and algorithmic rigor.",
       "Blending cultural humility with modern Full Stack development and Generative AI, my goal is to build digital products that solve genuine real-world challenges for our communities."
     ],
-    videoUrl: "", 
-    fallbackImage: "/media/porikkalam_clean_bg.jpg",
+    videoUrl: "",
+    fallbackImage: "/media/roots_chettinad_palace.jpg",
     galleryImages: [
       "/media/roots_chettinad_palace.jpg",
       "/media/roots_jallikattu.jpg",
@@ -83,7 +117,7 @@ export const projectsData: Project[] = [
       "Multilingual chatbot interaction supporting queries in regional and global languages.",
       "Contextual database-backed campus location and department lookup.",
       "Automated visitor FAQ assistance and administrative guidance.",
-      "Clean, modern responsive user interface with golden accents.",
+      "Clean, modern responsive user interface engineered for fast clarity.",
       "Fast response pipeline powered by Generative AI concepts."
     ],
     technologies: ["Python", "Generative AI", "React", "TypeScript", "Database", "Git & GitHub"],
@@ -181,7 +215,7 @@ export const skillsData: SkillCategory[] = [
     description: "Version control tooling and professional collaborative attributes.",
     skills: [
       { name: "Git & GitHub", level: "Proficient", experienceNote: "Version control discipline, repository management & teamwork" },
-      { name: "Leadership & Adaptability", level: "Core", experienceNote: "MSME Hackathon competitor, event organizing & team collaboration" },
+      { name: "Leadership & Adaptability", level: "Core", experienceNote: "MSME Hackathon competitor, NSS volunteer & teamwork" },
       { name: "Problem Solving", level: "Core", experienceNote: "Critical thinking, algorithmic analysis & continuous learning" }
     ]
   }
@@ -189,7 +223,7 @@ export const skillsData: SkillCategory[] = [
 
 /**
  * ============================================================================
- * TIMELINE / EXPERIENCE / ACHIEVEMENTS / EDUCATION (Exact from Midun's Resume)
+ * TIMELINE / EXPERIENCE / ACHIEVEMENTS / EDUCATION (Exact Ordering Retained)
  * ============================================================================
  */
 export const timelineData: TimelineItem[] = [
@@ -294,11 +328,12 @@ export const timelineData: TimelineItem[] = [
  * Navigation items
  */
 export const navLinks = [
-  { label: "Home", href: "#home", tamil: "முகப்பு" },
-  { label: "About", href: "#about", tamil: "அறிமுகம்" },
-  { label: "Skills", href: "#skills", tamil: "திறன்கள்" },
-  { label: "Projects", href: "#projects", tamil: "திட்டங்கள்" },
-  { label: "Experience", href: "#experience", tamil: "அனுபவம்" },
-  { label: "My Roots", href: "#roots", tamil: "என் வேர்கள்" },
-  { label: "Contact", href: "#contact", tamil: "தொடர்பு" },
+  { label: "Overview", href: "#home" },
+  { label: "Contents", href: "#contents" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "History", href: "#experience" },
+  { label: "My Roots", href: "#roots" },
+  { label: "Contact", href: "#contact" },
 ];

@@ -8,7 +8,7 @@ export interface Project {
   keyFeatures: string[];
   technologies: string[];
   thumbnail: string;
-  demoVideo?: string; // Optional video path or URL
+  demoVideo?: string;
   videoPoster?: string;
   githubUrl?: string;
   liveUrl?: string;
@@ -22,10 +22,16 @@ export interface SkillCategory {
   description: string;
   skills: {
     name: string;
-    level: string; // e.g. "Proficient", "Intermediate", "Exploring"
+    level: string;
     experienceNote?: string;
     icon?: string;
   }[];
+}
+
+export interface CompetencyMeter {
+  label: string;
+  subtitle: string;
+  percentage: number;
 }
 
 export interface TimelineItem {
@@ -46,12 +52,24 @@ export interface PersonalInfo {
   tamilName?: string;
   role: string;
   tagline: string;
+  careerObjective: string;
   bioParagraphs: string[];
   profileImage: string;
+  editorialPortrait: string;
   resumeUrl: string;
   email: string;
   phone?: string;
   location: string;
+  institution: string;
+  degreePeriod: string;
+  cgpa: string;
+  languages: {
+    language: string;
+    proficiency: string;
+  }[];
+  areasOfInterest: string[];
+  extracurriculars: string[];
+  competencyMeters: CompetencyMeter[];
   socials: {
     github: string;
     linkedin: string;

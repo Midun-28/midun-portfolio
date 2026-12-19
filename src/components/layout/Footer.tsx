@@ -1,6 +1,6 @@
 import React from 'react';
 import { personalInfo, navLinks } from '../../data/portfolioData';
-import { TempleArchOrnament } from '../cinematic/TempleArchOrnament';
+import { MonogramBadge } from '../common/MonogramBadge';
 import { ArrowUp } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -9,57 +9,45 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-heritage-950 border-t border-gold-500/20 pt-16 pb-12 overflow-hidden">
-      
-      {/* Background blueprint subtle line */}
-      <div className="absolute inset-0 bg-blueprint-grid opacity-15 pointer-events-none" />
+    <footer className="relative bg-olive-800 text-white border-t border-olive-700 pt-14 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <MonogramBadge letter="M" tone="light" withRule className="max-w-xs mx-auto mb-6" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Top Ornament Crest */}
-        <TempleArchOrnament variant="crest" className="mb-4" />
-
-        {/* Brand & Tamil Calligraphy */}
         <div className="text-center mb-8">
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-gold-3d uppercase">
+          <h3 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.14em] uppercase text-white">
             {personalInfo.name}
           </h3>
-          <p className="font-tamil text-sm text-gold-antique mt-1 tracking-wider">
-            {personalInfo.tamilName} • பொறியியல் & செயற்கை நுண்ணறிவு
-          </p>
-          <p className="text-xs font-mono text-slate-400 mt-2 tracking-widest uppercase">
+          <p className="font-mono text-[11px] text-olive-200 mt-2 tracking-[0.22em] uppercase">
             {personalInfo.role}
           </p>
         </div>
 
-        {/* Navigation Quick Links */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-8 text-xs font-sans tracking-wider uppercase text-slate-400">
+        {/* Navigation Links */}
+        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7 mb-8 text-[11px] font-sans tracking-[0.2em] uppercase text-olive-100">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="hover:text-gold-300 transition-colors"
+              className="hover:text-white transition-colors"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* Traditional Heritage Symmetrical Divider */}
-        <TempleArchOrnament className="my-8 max-w-md mx-auto" />
+        <div className="h-[1px] bg-white/15 max-w-md mx-auto mb-8" />
 
-        {/* Back To Top Button */}
-        <div className="flex items-center justify-center pt-4">
+        {/* Centered Back To Top Button */}
+        <div className="flex items-center justify-center">
           <button
             onClick={scrollToTop}
-            className="p-2.5 rounded-full bg-heritage-900 border border-gold-500/30 text-gold-400 hover:text-gold-200 hover:border-gold-400 transition-all shadow-md shadow-black/50"
-            title="Return to sanctum top"
+            className="p-2.5 bg-white/10 hover:bg-white text-white hover:text-olive-800 border border-white/30 transition-all"
+            title="Return to top"
             aria-label="Return to top"
           >
             <ArrowUp size={16} />
           </button>
         </div>
-
       </div>
     </footer>
   );
