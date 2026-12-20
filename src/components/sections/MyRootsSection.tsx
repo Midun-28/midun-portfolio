@@ -33,8 +33,13 @@ export const MyRootsSection: React.FC = () => {
     >
       {/* Ambient Emerald & Gold Glow */}
       <div
-        className="absolute top-20 right-1/4 w-[520px] h-[420px] rounded-full blur-[130px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.14) 0%, transparent 70%)' }}
+        className="absolute top-20 right-1/4 w-[520px] h-[420px] rounded-full blur-[130px] pointer-events-none animate-satin-pulse"
+        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.18) 0%, transparent 70%)' }}
+      />
+      <div className="absolute top-28 left-16 w-2.5 h-2.5 rounded-full bg-apricot-300/65 pointer-events-none animate-bokeh-float" />
+      <div
+        className="hidden sm:block absolute bottom-20 right-14 w-3.5 h-3.5 rounded-full bg-apricot-300/35 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '1.6s', animationDuration: '7s' }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -51,7 +56,7 @@ export const MyRootsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto mb-14 glass-emerald-panel rounded-2xl p-7 sm:p-9 text-center"
+          className="max-w-3xl mx-auto mb-14 glass-emerald-panel rounded-2xl p-7 sm:p-9 text-center card-auto-gleam"
         >
           <Feather size={22} className="text-apricot-300 mx-auto mb-3" />
           <h3 className="font-tamil text-xl sm:text-2xl md:text-3xl font-bold text-white mb-2">

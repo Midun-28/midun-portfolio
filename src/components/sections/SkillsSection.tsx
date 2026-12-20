@@ -50,7 +50,7 @@ export const SkillsSection: React.FC = () => {
             transition={{ duration: 0.7 }}
             className="lg:col-span-6"
           >
-            <div className="relative rounded-2xl overflow-hidden bg-radial-sunburst border border-cream-300/80 shadow-luxe-md pt-8 px-6 pb-0">
+            <div className="relative rounded-2xl overflow-hidden bg-radial-sunburst border border-cream-300/80 shadow-luxe-md pt-8 px-6 pb-0 card-auto-gleam">
               {/* Decorative concentric ray lines inspired by Screenshot 4 background */}
               <svg
                 className="absolute inset-0 w-full h-full opacity-25 pointer-events-none"
@@ -129,13 +129,13 @@ export const SkillsSection: React.FC = () => {
                       {meter.percentage}%
                     </span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-cream-150 overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-cream-150 overflow-hidden shadow-inner">
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${meter.percentage}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.85, delay: mIdx * 0.08 }}
-                      className="h-full rounded-full bg-gradient-to-r from-emeraldLuxe-800 via-emeraldLuxe-600 to-apricot-400"
+                      className="h-full rounded-full bg-gradient-to-r from-emeraldLuxe-800 via-emeraldLuxe-600 to-apricot-400 progress-bar-shine"
                     />
                   </div>
                 </div>

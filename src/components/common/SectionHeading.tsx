@@ -51,13 +51,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         </p>
       )}
 
-      {/* Subtle warm underline divider */}
+      {/* Subtle warm underline divider with traveling light gleam */}
       <div
-        className={`mt-5 h-[1px] w-28 ${
-          isLight
-            ? 'bg-gradient-to-r from-apricot-400/70 to-transparent'
-            : 'bg-gradient-to-r from-apricot-400/80 to-transparent'
-        } ${isCenter ? 'mx-auto via-apricot-400/80 !bg-gradient-to-r from-transparent to-transparent' : ''}`}
+        className={`mt-5 h-[1.5px] w-32 line-gold-shimmer ${
+          isCenter ? 'mx-auto' : ''
+        }`}
+        style={{
+          background: isCenter
+            ? 'linear-gradient(90deg, transparent, #F2B86B, transparent)'
+            : 'linear-gradient(90deg, #F2B86B, transparent)',
+        }}
       />
     </div>
   );

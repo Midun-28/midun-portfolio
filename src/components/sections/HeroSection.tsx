@@ -19,20 +19,37 @@ export const HeroSection: React.FC = () => {
       id="home"
       className="relative min-h-screen pt-24 pb-0 flex flex-col justify-between bg-emerald-satin text-white overflow-hidden"
     >
-      {/* Ambient Lantern Warm Spotlight & Subtle Shineness Overlay (Matching Screenshot 1) */}
+      {/* Ambient Lantern Warm Spotlight & Animated Satin Shine Overlay */}
       <div
-        className="absolute top-0 right-1/4 w-[640px] h-[520px] rounded-full blur-[140px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.18) 0%, transparent 70%)' }}
+        className="absolute top-0 right-1/4 w-[640px] h-[520px] rounded-full blur-[140px] pointer-events-none animate-satin-pulse"
+        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.22) 0%, transparent 70%)' }}
       />
       <div
-        className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full blur-[130px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(19,106,82,0.45) 0%, transparent 70%)' }}
+        className="absolute bottom-0 left-0 w-[500px] h-[400px] rounded-full blur-[130px] pointer-events-none animate-satin-pulse"
+        style={{
+          background: 'radial-gradient(circle, rgba(19,106,82,0.5) 0%, transparent 70%)',
+          animationDelay: '2s',
+        }}
       />
 
-      {/* Subtle Floating Golden Luminous Dots matching Screenshot 1 */}
-      <div className="absolute top-32 left-20 w-2 h-2 rounded-full bg-apricot-300/60 blur-[0.5px] pointer-events-none" />
-      <div className="absolute top-44 left-32 w-5 h-5 rounded-full bg-apricot-300/20 pointer-events-none" />
-      <div className="absolute top-56 right-1/3 w-3 h-3 rounded-full bg-apricot-300/35 blur-[1px] pointer-events-none" />
+      {/* Floating Shimmering Champagne Bokeh Dots */}
+      <div className="absolute top-32 left-20 w-2 h-2 rounded-full bg-apricot-300/80 blur-[0.5px] pointer-events-none animate-bokeh-float" />
+      <div
+        className="absolute top-44 left-32 w-5 h-5 rounded-full bg-apricot-300/25 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '1.2s', animationDuration: '7s' }}
+      />
+      <div
+        className="absolute top-56 right-1/3 w-3 h-3 rounded-full bg-apricot-300/45 blur-[1px] pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '2.5s', animationDuration: '5.5s' }}
+      />
+      <div
+        className="hidden sm:block absolute bottom-48 left-1/3 w-2.5 h-2.5 rounded-full bg-apricot-200/60 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '0.7s', animationDuration: '6.5s' }}
+      />
+      <div
+        className="hidden lg:block absolute top-28 right-24 w-4 h-4 rounded-full bg-apricot-300/25 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '3s', animationDuration: '8s' }}
+      />
 
       {/* Background Giant Subtle Monogram Watermark (Just like the translucent emblem in Screenshot 1) */}
       <div className="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none select-none overflow-hidden">
@@ -66,15 +83,15 @@ export const HeroSection: React.FC = () => {
             <h1 className="font-serif font-normal text-5xl sm:text-6xl md:text-7xl leading-[1.06] tracking-tight text-white mb-5">
               {name},
               <br />
-              Code With A Purpose
+              <span className="text-shimmer-gold">Code With A Purpose</span>
             </h1>
 
             <p className="font-sans text-sm sm:text-base text-emeraldLuxe-100/95 font-light max-w-lg leading-relaxed">
               {role}. Crafting intuitive web platforms and intelligent digital experiences.
             </p>
 
-            {/* Thin Luminous Gold Horizon Rule (Screenshot 1 signature line) */}
-            <div className="my-6 h-[1.5px] w-full max-w-md bg-gradient-to-r from-apricot-300 via-apricot-400/60 to-transparent" />
+            {/* Thin Luminous Gold Horizon Rule with Traveling Light Gleam */}
+            <div className="my-6 h-[1.5px] w-full max-w-md bg-gradient-to-r from-apricot-300 via-apricot-400/60 to-transparent line-gold-shimmer" />
 
             {/* Action Buttons with Glossy Specular Sheen */}
             <div className="flex flex-wrap items-center gap-3.5 mb-7">
@@ -148,8 +165,8 @@ export const HeroSection: React.FC = () => {
           >
             {/* Warm Champagne Backlight Glow behind portrait */}
             <div
-              className="absolute bottom-12 w-80 h-80 rounded-full blur-3xl pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.22) 0%, transparent 70%)' }}
+              className="absolute bottom-12 w-80 h-80 rounded-full blur-3xl pointer-events-none animate-satin-pulse"
+              style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.28) 0%, transparent 70%)' }}
             />
 
             <img

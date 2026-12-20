@@ -36,75 +36,275 @@
   }
 }
 
+/* ============================================================================
+ * LUXURY SHINE & SHIMMER KEYFRAME ANIMATIONS
+ * ========================================================================== */
+@keyframes sheenAutoSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes cardDiagonalGleam {
+  0% {
+    transform: translateX(-160%) translateY(-40%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  55%, 100% {
+    transform: translateX(240%) translateY(60%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerTextFlow {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes progressShineFlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes bokehDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-16px) translateX(8px) scale(1.2);
+    opacity: 0.85;
+  }
+}
+
+@keyframes satinGlowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes lineShimmerScan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
 @layer utilities {
   /* Deep Satin Emerald Shineness */
   .bg-emerald-satin {
     background: radial-gradient(circle at 25% 20%, #0E5A45 0%, #084031 45%, #05261D 100%);
   }
 
-  /* Glossy Specular Apricot-Gold Button with Animated Light Sweep */
+  /* Animated Satin Spotlight Pulse */
+  .animate-satin-pulse {
+    animation: satinGlowPulse 5.5s ease-in-out infinite;
+  }
+
+  /* Floating Champagne Bokeh Glow Particles */
+  .animate-bokeh-float {
+    animation: bokehDrift 6s ease-in-out infinite;
+  }
+
+  /* Animated Metallic Champagne Text Shimmer */
+  .text-shimmer-gold {
+    background: linear-gradient(
+      95deg,
+      #F2B86B 0%,
+      #FFF4DF 25%,
+      #FFE0B5 48%,
+      #E59D47 72%,
+      #F2B86B 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerTextFlow 6s linear infinite;
+  }
+
+  /* Glossy Specular Apricot-Gold Button with Continuous + Hover Light Sweep */
   .btn-gold-sheen {
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #FFE2B8 0%, #F2B86B 48%, #DE923B 100%);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.72),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.8),
       0 8px 26px rgba(229, 157, 71, 0.36);
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   }
   .btn-gold-sheen::before {
     content: '';
     position: absolute;
+    top: -10%;
+    left: 0;
+    width: 48%;
+    height: 120%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 100%
+    );
+    animation: sheenAutoSweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .btn-gold-sheen:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.92),
+      0 12px 34px rgba(229, 157, 71, 0.55);
+  }
+  .btn-gold-sheen:hover::before {
+    animation-duration: 1.4s;
+  }
+
+  /* Frosted Emerald Glass Surface with Subtle Perimeter Shine */
+  .glass-emerald-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(10, 72, 55, 0.9) 0%, rgba(5, 38, 29, 0.96) 100%);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(242, 184, 107, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 20px 50px rgba(0, 0, 0, 0.42);
+  }
+  .glass-emerald-panel::after {
+    content: '';
+    position: absolute;
     top: 0;
-    left: -120%;
-    width: 75%;
+    left: 0;
+    width: 45%;
     height: 100%;
     background: linear-gradient(
       110deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.55) 48%,
+      rgba(255, 232, 194, 0.1) 50%,
       transparent 100%
     );
-    transition: left 0.7s ease;
+    animation: sheenAutoSweep 6.5s ease-in-out infinite;
     pointer-events: none;
   }
-  .btn-gold-sheen:hover::before {
-    left: 130%;
-  }
-  .btn-gold-sheen:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 2px rgba(255, 255, 255, 0.85),
-      0 12px 32px rgba(229, 157, 71, 0.5);
-  }
 
-  /* Frosted Emerald Glass Surface (Signature Flavours style) */
-  .glass-emerald-panel {
-    background: linear-gradient(145deg, rgba(10, 72, 55, 0.92) 0%, rgba(5, 38, 29, 0.96) 100%);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(242, 184, 107, 0.45);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 20px 50px rgba(0, 0, 0, 0.45);
-  }
-
-  /* Luminous Gloss Card Shine Overlay */
+  /* Card Gloss Surface + Diagonal Reflection Sweep on Hover */
   .card-gloss-shine {
     position: relative;
     overflow: hidden;
   }
-  .card-gloss-shine::after {
+  .card-gloss-shine::before {
     content: '';
     position: absolute;
     top: -40%;
-    left: -60%;
-    width: 140%;
-    height: 80%;
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+    left: -50%;
+    width: 45%;
+    height: 180%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.34) 50%,
+      transparent 100%
+    );
+    transform: translateX(-160%) translateY(-40%) rotate(25deg);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .card-gloss-shine:hover::before {
+    transform: translateX(340%) translateY(40%) rotate(25deg);
+  }
+  .card-gloss-shine::after {
+    content: '';
+    position: absolute;
+    top: -35%;
+    left: -50%;
+    width: 130%;
+    height: 75%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
     pointer-events: none;
   }
 
-  /* Fluted Emerald Architectural Pattern (Screenshot 2 backdrop) */
+  /* Continuous Auto-Gliding Glass Sweep (for Portrait Showcase Cards & Banners) */
+  .card-auto-gleam {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-auto-gleam::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 0;
+    width: 40%;
+    height: 180%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 240, 212, 0.22) 50%,
+      transparent 100%
+    );
+    animation: cardDiagonalGleam 7s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* Shimmering Horizontal Accent Line */
+  .line-gold-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .line-gold-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    animation: lineShimmerScan 3.4s ease-in-out infinite;
+  }
+
+  /* Animated Liquid Shine Inside Skill Progress Bars */
+  .progress-bar-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-bar-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%
+    );
+    animation: progressShineFlow 2.8s ease-in-out infinite;
+  }
+
+  /* Fluted Emerald Architectural Pattern */
   .bg-fluted-emerald {
     background-color: #084031;
     background-image: repeating-linear-gradient(
@@ -116,8 +316,16 @@
     );
   }
 
-  /* Subtle Warm Glow Rays (Screenshot 4 card background) */
+  /* Subtle Warm Glow Rays */
   .bg-radial-sunburst {
     background: radial-gradient(circle at 20% 20%, #FFF7EA 0%, #F7E8D2 50%, #EEDAC0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

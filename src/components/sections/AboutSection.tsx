@@ -41,11 +41,11 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.7 }}
             className="lg:col-span-5"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-luxe-lg bg-fluted-emerald border border-apricot-400/30 p-6 sm:p-7">
+            <div className="relative rounded-2xl overflow-hidden shadow-luxe-lg bg-fluted-emerald border border-apricot-400/35 p-6 sm:p-7 card-auto-gleam">
               {/* Warm ambient top lantern glow */}
               <div
-                className="absolute -top-12 right-6 w-40 h-40 rounded-full blur-2xl pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.32) 0%, transparent 70%)' }}
+                className="absolute -top-12 right-6 w-44 h-44 rounded-full blur-2xl pointer-events-none animate-satin-pulse"
+                style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.38) 0%, transparent 70%)' }}
               />
 
               {/* Rounded Portrait Frame */}

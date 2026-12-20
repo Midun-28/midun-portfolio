@@ -37,11 +37,18 @@ export const ProjectsSection: React.FC = () => {
       className="relative py-24 bg-emerald-satin text-white overflow-hidden"
     >
       {/* Subtle Ambient Gold Bokeh Lights matching Screenshot 3 */}
-      <div className="absolute top-28 right-1/4 w-2 h-2 rounded-full bg-apricot-300/70 pointer-events-none" />
-      <div className="absolute top-36 right-[23%] w-4 h-4 rounded-full bg-apricot-300/20 pointer-events-none" />
+      <div className="absolute top-28 right-1/4 w-2.5 h-2.5 rounded-full bg-apricot-300/75 pointer-events-none animate-bokeh-float" />
       <div
-        className="absolute top-0 left-1/3 w-[560px] h-[360px] rounded-full blur-[130px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.12) 0%, transparent 70%)' }}
+        className="absolute top-36 right-[23%] w-4 h-4 rounded-full bg-apricot-300/25 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '1.8s', animationDuration: '7s' }}
+      />
+      <div
+        className="hidden sm:block absolute bottom-24 left-12 w-3 h-3 rounded-full bg-apricot-300/45 pointer-events-none animate-bokeh-float"
+        style={{ animationDelay: '0.9s', animationDuration: '6s' }}
+      />
+      <div
+        className="absolute top-0 left-1/3 w-[560px] h-[360px] rounded-full blur-[130px] pointer-events-none animate-satin-pulse"
+        style={{ background: 'radial-gradient(circle, rgba(242,184,107,0.16) 0%, transparent 70%)' }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
