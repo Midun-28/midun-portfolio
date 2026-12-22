@@ -107,10 +107,16 @@
     .frame.glide {
       transition:
         transform var(--glide) cubic-bezier(.65, 0, .35, 1),
+        opacity .44s ease,
         --mt var(--glide) cubic-bezier(.65, 0, .35, 1),
         --m0 var(--glide) cubic-bezier(.65, 0, .35, 1),
         --mb var(--glide) cubic-bezier(.65, 0, .35, 1),
         --ms var(--glide) cubic-bezier(.65, 0, .35, 1);
+    }
+
+    body.is-full .frame {
+      opacity: 0;
+      pointer-events: none;
     }
 
     /* Edge fade property assignments per state */
@@ -644,25 +650,82 @@
       text-transform: uppercase;
     }
 
-    .slide.cs-slide {
-      padding: 20px 28px;
+    /* Fullscreen Showcase Stage (Slide 4: Client Spotlights, no laptop frame) */
+    .spotlight-stage {
+      position: absolute;
+      left: 50%;
+      top: calc(64 * var(--n));
+      bottom: calc(24 * var(--n));
+      width: calc(1140 * var(--n));
+      transform: translateX(-50%);
+      background: #f5f9f7;
+      color: #0d1612;
+      border: 1px solid #cfe0d7;
+      border-radius: calc(14 * var(--n));
+      box-shadow: 0 calc(26 * var(--n)) calc(64 * var(--n)) rgba(4, 24, 16, 0.42);
+      padding: calc(22 * var(--n)) calc(28 * var(--n));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      font-family: 'Inter Tight', system-ui, sans-serif;
     }
 
-    .slide.cs-slide .slide-top {
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+    body.is-full .spotlight-stage {
+      pointer-events: auto;
     }
 
-    .slide.cs-slide .slide-foot {
-      margin-top: 8px;
-      padding-top: 6px;
+    body.is-full .ticket,
+    body.is-full .desc {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    body.is-full .nav-case.prev {
+      left: calc(46 * var(--n));
+      bottom: calc(46 * var(--n));
+    }
+
+    body.is-full .nav-case.next {
+      right: calc(46 * var(--n));
+      bottom: calc(46 * var(--n));
+    }
+
+    .spotlight-stage .slide-top {
+      padding-bottom: calc(10 * var(--n));
+      margin-bottom: calc(12 * var(--n));
+    }
+
+    .spotlight-stage .slide-badge {
+      padding: calc(5 * var(--n)) calc(10 * var(--n));
+      font-size: calc(11 * var(--n));
+    }
+
+    .spotlight-stage .slide-h {
+      font-size: calc(25 * var(--n));
+    }
+
+    .spotlight-stage .slide-sub {
+      font-size: calc(12.5 * var(--n));
+    }
+
+    .spotlight-stage .slide-meta {
+      font-size: calc(11.5 * var(--n));
+    }
+
+    .spotlight-stage .slide-foot {
+      margin-top: calc(10 * var(--n));
+      padding-top: calc(8 * var(--n));
+      font-size: calc(10.8 * var(--n));
     }
 
     .cs-wrap {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 11px;
+      gap: calc(14 * var(--n));
       flex: 1;
       min-height: 0;
     }
@@ -670,7 +733,7 @@
     .cs-cat {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: calc(8 * var(--n));
       min-height: 0;
     }
 
@@ -681,7 +744,7 @@
     }
 
     .cs-cat-label {
-      font-size: 10.2px;
+      font-size: calc(11.2 * var(--n));
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -689,48 +752,74 @@
     }
 
     .cs-cat-count {
-      font-size: 9.8px;
+      font-size: calc(10.5 * var(--n));
       font-weight: 700;
       color: #2f5745;
       background: #e3f2eb;
-      padding: 2px 8px;
+      padding: calc(3 * var(--n)) calc(9 * var(--n));
       border-radius: 999px;
       letter-spacing: 0.04em;
     }
 
-    .cs-grid-web {
+    .fs-grid-web {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: calc(16 * var(--n));
+    }
+
+    .fs-card-web {
+      background: #fff;
+      border: 1px solid #d6e3dc;
+      border-radius: calc(10 * var(--n));
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: calc(302 * var(--n)) 1fr;
+      height: calc(188 * var(--n));
+      box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
+    }
+
+    .fs-thumb-web {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d1612;
+      border-right: 1px solid #d6e3dc;
+    }
+
+    .fs-thumb-web img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fs-body-web {
+      padding: calc(14 * var(--n)) calc(15 * var(--n));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
     }
 
     .cs-grid-vid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: calc(16 * var(--n));
     }
 
     .cs-card {
       background: #fff;
       border: 1px solid #d6e3dc;
-      border-radius: 8px;
+      border-radius: calc(10 * var(--n));
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 8px rgba(11, 47, 32, 0.04);
-    }
-
-    .cs-grid-web .cs-thumb {
-      width: 100%;
-      height: 106px;
-      overflow: hidden;
-      background: #0d1612;
-      border-bottom: 1px solid #d6e3dc;
+      box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
     }
 
     .cs-grid-vid .cs-thumb {
       width: 100%;
-      height: 120px;
+      height: calc(210 * var(--n));
       overflow: hidden;
       background: #0d1612;
       border-bottom: 1px solid #d6e3dc;
@@ -744,55 +833,47 @@
     }
 
     .cs-body {
-      padding: 8px 11px 9px;
+      padding: calc(12 * var(--n)) calc(14 * var(--n)) calc(13 * var(--n));
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-
-    .cs-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      gap: calc(5 * var(--n));
     }
 
     .cs-title {
-      font-size: 13.5px;
+      font-size: calc(15.5 * var(--n));
       font-weight: 800;
       color: #0b2f20;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
     .cs-link {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 9.8px;
+      gap: calc(4 * var(--n));
+      font-size: calc(10.8 * var(--n));
       font-weight: 700;
       color: #fff;
       background: #11402c;
-      padding: 3px 7px;
-      border-radius: 4px;
+      padding: calc(6 * var(--n)) calc(11 * var(--n));
+      border-radius: calc(5 * var(--n));
       text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
       pointer-events: auto;
-      transition: background .18s ease;
+      transition: background .18s ease, transform .18s ease;
     }
 
     .cs-link:hover {
       background: #1a5a40;
+      transform: translateY(-1px);
     }
 
     .cs-tag {
       align-self: flex-start;
-      font-size: 9.4px;
+      font-size: calc(9.8 * var(--n));
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
+      padding: calc(2.5 * var(--n)) calc(8 * var(--n));
+      border-radius: calc(4 * var(--n));
       background: #e3f2eb;
       color: #11402c;
       text-transform: uppercase;
@@ -801,8 +882,8 @@
 
     .cs-desc {
       margin: 0;
-      font-size: 11px;
-      line-height: 1.38;
+      font-size: calc(12 * var(--n));
+      line-height: 1.42;
       font-weight: 500;
       color: #293e34;
     }
@@ -1332,6 +1413,50 @@
         width: 1.5px;
         height: 18px;
       }
+
+      /* Mobile Fullscreen Client Spotlights */
+      .spotlight-stage {
+        top: calc(12px + 54 * var(--n));
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+        width: 92vw;
+        padding: 16px;
+        border-radius: 12px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+      }
+
+      body.is-full .nav-case.prev {
+        left: 6vw;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+      }
+
+      body.is-full .nav-case.next {
+        right: 6vw;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+      }
+
+      .spotlight-stage .slide-badge { padding: 4px 8px; font-size: 10px; }
+      .spotlight-stage .slide-h { font-size: 19px; }
+      .spotlight-stage .slide-sub { font-size: 11.5px; }
+      .spotlight-stage .slide-meta { display: none; }
+      .spotlight-stage .slide-top { padding-bottom: 10px; margin-bottom: 12px; }
+      .spotlight-stage .slide-foot { margin-top: 14px; padding-top: 10px; font-size: 10px; flex-wrap: wrap; gap: 6px; }
+      .cs-wrap { gap: 16px; flex: none; }
+      .cs-cat { gap: 8px; }
+      .cs-cat-label { font-size: 10.5px; }
+      .cs-cat-count { font-size: 10px; padding: 2px 8px; }
+      .fs-grid-web,
+      .cs-grid-vid { grid-template-columns: 1fr; gap: 12px; }
+      .fs-card-web { grid-template-columns: 1fr; height: auto; border-radius: 8px; }
+      .fs-thumb-web { height: 175px; border-right: 0; border-bottom: 1px solid #d6e3dc; }
+      .fs-body-web { padding: 12px; gap: 8px; }
+      .cs-grid-vid .cs-thumb { height: 185px; }
+      .cs-body { padding: 12px; gap: 6px; }
+      .cs-title { font-size: 15px; }
+      .cs-desc { font-size: 12.2px; }
+      .cs-tag { font-size: 9.5px; padding: 3px 7px; }
+      .cs-link { font-size: 11px; padding: 6px 11px; border-radius: 5px; }
     }
 
     /* Reduced Motion */
@@ -1434,6 +1559,9 @@
         <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
         <div class="num" id="descNum">01 / 04</div>
       </div>
+
+      <!-- Fullscreen Client Spotlights Stage (no laptop frame) -->
+      <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
 
       <!-- Prev / Next Case Buttons -->
       <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
@@ -1605,98 +1733,7 @@
           rows: ['WEB DEV + AI VIDEO', '5 CLIENT DELIVERIES', '2025 \u2013 2026'],
           key: '// 04 \u2014 client spotlights',
           text: '\u2014 live websites built for brands alongside AI video campaigns crafted for global clients.',
-          cls: 'cs-slide',
-          html: `
-            <div class="slide-top">
-              <div class="slide-top-l">
-                <span class="slide-badge">04 \u2014 CLIENT SPOTLIGHTS</span>
-                <div>
-                  <h3 class="slide-h">Client Spotlights</h3>
-                  <div class="slide-sub">Website Development &amp; AI Video Creation</div>
-                </div>
-              </div>
-              <div class="slide-meta">
-                Live Web + Media Reels<br>
-                5 Featured Deliveries
-              </div>
-            </div>
-            <div class="cs-wrap">
-              <div class="cs-cat">
-                <div class="cs-cat-head">
-                  <span class="cs-cat-label">Website Development</span>
-                  <span class="cs-cat-count">2 Live Websites</span>
-                </div>
-                <div class="cs-grid-web">
-                  <div class="cs-card">
-                    <div class="cs-thumb">
-                      <img src="${CLIENT_URLS.growthlio}" alt="Growthlio Digital Service website" style="object-position:center center" />
-                    </div>
-                    <div class="cs-body">
-                      <div class="cs-row">
-                        <span class="cs-title">Growthlio</span>
-                        <a class="cs-link" href="https://www.growthlio.in/" target="_blank" rel="noopener noreferrer">growthlio.in \u2197</a>
-                      </div>
-                      <p class="cs-desc">Digital brand growth agency platform built with conversion CTAs, service storytelling, and WhatsApp lead flow.</p>
-                    </div>
-                  </div>
-                  <div class="cs-card">
-                    <div class="cs-thumb">
-                      <img src="${CLIENT_URLS.mahadi}" alt="mahadi Organic Henna Atelier website" style="object-position:center 18%" />
-                    </div>
-                    <div class="cs-body">
-                      <div class="cs-row">
-                        <span class="cs-title">mahadi \u2014 Organic Henna Atelier</span>
-                        <a class="cs-link" href="https://mahadi-mehndi-atelier.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site \u2197</a>
-                      </div>
-                      <p class="cs-desc">Bridal henna storefront featuring organic cone collections, editorial lookbook showcase, and artist booking.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="cs-cat">
-                <div class="cs-cat-head">
-                  <span class="cs-cat-label">AI Video Creation</span>
-                  <span class="cs-cat-count">3 Client &amp; Ad Videos</span>
-                </div>
-                <div class="cs-grid-vid">
-                  <div class="cs-card">
-                    <div class="cs-thumb">
-                      <img src="${CLIENT_URLS.moonies}" alt="Little Moonies YouTube channel AI animation" style="object-position:center center" />
-                    </div>
-                    <div class="cs-body">
-                      <span class="cs-tag">Foreign Client \u2022 YouTube</span>
-                      <div class="cs-title" style="font-size:12.8px">Little Moonies Channel</div>
-                      <p class="cs-desc">Animated character stories and whimsical visual episodes produced for an international kids channel.</p>
-                    </div>
-                  </div>
-                  <div class="cs-card">
-                    <div class="cs-thumb">
-                      <img src="${CLIENT_URLS.jewelry}" alt="Jewelry Ads AI Video production" style="object-position:center 46%" />
-                    </div>
-                    <div class="cs-body">
-                      <span class="cs-tag">Commercial Ad \u2022 AI Video</span>
-                      <div class="cs-title" style="font-size:12.8px">Jewelry Ads AI Video</div>
-                      <p class="cs-desc">Photorealistic AI jewelry commercial highlighting bridal gold necklace and gemstone detail.</p>
-                    </div>
-                  </div>
-                  <div class="cs-card">
-                    <div class="cs-thumb">
-                      <img src="${CLIENT_URLS.mech}" alt="Mechanical Engineer Field Workflow Video" style="object-position:center center" />
-                    </div>
-                    <div class="cs-body">
-                      <span class="cs-tag">Industrial \u2022 Field Workflow</span>
-                      <div class="cs-title" style="font-size:12.8px">Mechanical Engineer Workflow</div>
-                      <p class="cs-desc">Precision mechanical inspection workflow video showcasing CAD blueprints and caliper measurement.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide-foot">
-              <span>Click any live site badge to open \u2022 Click backdrop for next page</span>
-              <span>Next Page: Skills &amp; Credentials \u2192</span>
-            </div>
-          `
+          isFull: true
         },
         {
           title: '05 \u2014 SKILLS',
@@ -1815,6 +1852,7 @@
       const descKey = document.getElementById('descKey');
       const descText = document.getElementById('descText');
       const descNum = document.getElementById('descNum');
+      const spotlightStage = document.getElementById('spotlightStage');
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -1845,8 +1883,104 @@
       mBadgeClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       mBadgeBox.appendChild(mBadgeClone);
 
-      // Build screen portfolio slides
+      // Populate Fullscreen Client Spotlights stage (presented cleanly without laptop frame)
+      spotlightStage.innerHTML = `
+        <div class="slide-top">
+          <div class="slide-top-l">
+            <span class="slide-badge">04 \u2014 CLIENT SPOTLIGHTS</span>
+            <div>
+              <h3 class="slide-h">Client Spotlights</h3>
+              <div class="slide-sub">Website Development &amp; AI Video Creation</div>
+            </div>
+          </div>
+          <div class="slide-meta">
+            03 / 04 \u2022 Client Work<br>
+            5 Featured Deliveries
+          </div>
+        </div>
+        <div class="cs-wrap">
+          <div class="cs-cat">
+            <div class="cs-cat-head">
+              <span class="cs-cat-label">Website Development</span>
+              <span class="cs-cat-count">2 Live Client Websites</span>
+            </div>
+            <div class="fs-grid-web">
+              <div class="fs-card-web">
+                <div class="fs-thumb-web">
+                  <img src="${CLIENT_URLS.growthlio}" alt="Growthlio Digital Service website" style="object-position:center center" />
+                </div>
+                <div class="fs-body-web">
+                  <div style="display:flex;flex-direction:column;gap:calc(5 * var(--n))">
+                    <span class="cs-tag">Website \u2022 Agency</span>
+                    <div class="cs-title">Growthlio</div>
+                    <p class="cs-desc">Digital brand growth agency platform built with conversion CTAs, service storytelling, and WhatsApp lead flow.</p>
+                  </div>
+                  <a class="cs-link" href="https://www.growthlio.in/" target="_blank" rel="noopener noreferrer">growthlio.in \u2197</a>
+                </div>
+              </div>
+              <div class="fs-card-web">
+                <div class="fs-thumb-web">
+                  <img src="${CLIENT_URLS.mahadi}" alt="mahadi Organic Henna Atelier website" style="object-position:center center" />
+                </div>
+                <div class="fs-body-web">
+                  <div style="display:flex;flex-direction:column;gap:calc(5 * var(--n))">
+                    <span class="cs-tag">Website \u2022 E-Commerce</span>
+                    <div class="cs-title">mahadi \u2014 Organic Henna Atelier</div>
+                    <p class="cs-desc">Bridal henna storefront featuring organic cone collections, editorial lookbook showcase, and artist booking.</p>
+                  </div>
+                  <a class="cs-link" href="https://mahadi-mehndi-atelier.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site \u2197</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cs-cat">
+            <div class="cs-cat-head">
+              <span class="cs-cat-label">AI Video Creation</span>
+              <span class="cs-cat-count">3 Client &amp; Commercial Videos</span>
+            </div>
+            <div class="cs-grid-vid">
+              <div class="cs-card">
+                <div class="cs-thumb">
+                  <img src="${CLIENT_URLS.moonies}" alt="Little Moonies YouTube channel AI animation" style="object-position:center center" />
+                </div>
+                <div class="cs-body">
+                  <span class="cs-tag">Foreign Client \u2022 YouTube</span>
+                  <div class="cs-title">Little Moonies Channel</div>
+                  <p class="cs-desc">Animated character stories and whimsical visual episodes produced for an international kids channel.</p>
+                </div>
+              </div>
+              <div class="cs-card">
+                <div class="cs-thumb" style="background:radial-gradient(circle at 50% 42%, #3b261b 0%, #150d09 100%)">
+                  <img src="${CLIENT_URLS.jewelry}" alt="Jewelry Ads AI Video production" style="object-fit:contain;object-position:center center" />
+                </div>
+                <div class="cs-body">
+                  <span class="cs-tag">Commercial Ad \u2022 AI Video</span>
+                  <div class="cs-title">Jewelry Ads AI Video</div>
+                  <p class="cs-desc">Photorealistic AI jewelry commercial highlighting bridal gold necklace and gemstone detail.</p>
+                </div>
+              </div>
+              <div class="cs-card">
+                <div class="cs-thumb">
+                  <img src="${CLIENT_URLS.mech}" alt="Mechanical Engineer Field Workflow Video" style="object-position:center center" />
+                </div>
+                <div class="cs-body">
+                  <span class="cs-tag">Industrial \u2022 Field Workflow</span>
+                  <div class="cs-title">Mechanical Engineer Workflow</div>
+                  <p class="cs-desc">Precision mechanical inspection workflow video showcasing CAD blueprints and caliper measurement.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Scroll up for Projects \u2022 Click links to view websites</span>
+          <span>Next Page: Skills &amp; Credentials \u2192</span>
+        </div>
+      `;
+
+      // Build screen portfolio slides (only in-laptop slides; full slides render on #spotlightStage)
       const slides = CASES.map((c) => {
+        if (c.isFull) return null;
         const el = document.createElement('section');
         el.className = c.cls ? `slide ${c.cls}` : 'slide';
         el.innerHTML = c.html;
@@ -1868,6 +2002,12 @@
             const x = (W - 1440 * s) / 2;
             const y = 0;
             return { s, x, y, u, isMob, W, H };
+          } else if (m === 'full') {
+            // Zoom camera tightly into laptop .screen (center 720, 405; size 894.4x604.7)
+            const s = Math.max(W / 894.4, H / 604.7) * 1.15;
+            const x = W / 2 - 720 * s;
+            const y = H / 2 - 405.05 * s;
+            return { s, x, y, u, isMob, W, H };
           } else {
             const top = 66 * u;
             const fit = (H - top - 28 * u) / (762 - 79);
@@ -1887,6 +2027,11 @@
             const s = Math.min(W / 540, (0.64 * H) / 810);
             const x = W / 2 - 720 * s;
             const y = H - 790 * s;
+            return { s, x, y, u, isMob, W, H };
+          } else if (m === 'full') {
+            const s = Math.max(W / 894.4, H / 604.7) * 1.12;
+            const x = W / 2 - 720 * s;
+            const y = H / 2 - 405.05 * s;
             return { s, x, y, u, isMob, W, H };
           } else {
             const th = ticket.offsetHeight || 150;
@@ -1921,8 +2066,8 @@
         const p = pose(m);
         frame.classList.toggle('d-fade', !p.isMob);
         frame.classList.toggle('m-fade', p.isMob);
-        frame.classList.toggle('m-case', m === 'case');
-        stage.classList.toggle('m-case', m === 'case');
+        frame.classList.toggle('m-case', m === 'case' || m === 'full');
+        stage.classList.toggle('m-case', m === 'case' || m === 'full');
 
         if (p.isMob) {
           const mbW = mBadgeBox.getBoundingClientRect().width || p.W * 0.27;
@@ -2253,6 +2398,7 @@
         curCase = idx;
         mode = 'case';
         document.body.classList.add('is-case');
+        document.body.classList.remove('is-full');
         fillCase(idx);
 
         plate.style.visibility = 'hidden';
@@ -2267,15 +2413,18 @@
         );
 
         slides.forEach((s, i) => {
+          if (!s) return;
           s.getAnimations().forEach((a) => a.cancel());
           s.style.pointerEvents = i === idx ? 'auto' : 'none';
           if (i !== idx) s.style.opacity = '0';
         });
         const slide = slides[idx];
-        slide.animate(
-          [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
-          { duration: dur(700), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
-        );
+        if (slide) {
+          slide.animate(
+            [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: dur(700), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+          );
+        }
 
         caseIn(idx, true);
 
@@ -2291,16 +2440,112 @@
         document.body.classList.add('busy');
 
         const oldIdx = curCase;
+        const fromFull = !!CASES[oldIdx].isFull;
+        const toFull = !!CASES[nextIdx].isFull;
         const oldSlide = slides[oldIdx];
         const newSlide = slides[nextIdx];
 
-        oldSlide.style.pointerEvents = 'none';
+        if (!fromFull && toFull) {
+          // Slide 3 -> Slide 4: zoom closely into laptop screen, remove laptop format, present Client Spotlights clearly
+          caseOut();
+          if (oldSlide) {
+            oldSlide.style.pointerEvents = 'none';
+            oldSlide.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: dur(280),
+              easing: 'cubic-bezier(.5,0,.75,0)',
+              fill: 'forwards'
+            });
+          }
+
+          await wait(dur(160));
+          curCase = nextIdx;
+          fillCase(nextIdx);
+
+          root.style.setProperty('--glide', '0.78s');
+          if (!RM) frame.classList.add('glide');
+          place('full');
+          document.body.classList.add('is-full');
+
+          screen.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: dur(360),
+            delay: dur(200),
+            easing: 'ease-out',
+            fill: 'forwards'
+          });
+
+          spotlightStage.scrollTop = 0;
+          spotlightStage.getAnimations().forEach((a) => a.cancel());
+          spotlightStage.animate(
+            [{ opacity: 0, transform: 'translateX(-50%) scale(0.86)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)' }],
+            { duration: dur(640), delay: dur(220), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+          );
+
+          await wait(dur(860));
+          busy = false;
+          document.body.classList.remove('busy');
+          frame.classList.remove('glide');
+          return;
+        }
+
+        if (fromFull && !toFull) {
+          // Slide 4 -> Slide 3 or Slide 5: fade fullscreen panel out and pull camera back out to the laptop format
+          spotlightStage.getAnimations().forEach((a) => a.cancel());
+          spotlightStage.animate(
+            [{ opacity: 1, transform: 'translateX(-50%) scale(1)' }, { opacity: 0, transform: 'translateX(-50%) scale(0.88)' }],
+            { duration: dur(320), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+          );
+
+          await wait(dur(240));
+          document.body.classList.remove('is-full');
+          curCase = nextIdx;
+          fillCase(nextIdx);
+
+          root.style.setProperty('--glide', '0.78s');
+          if (!RM) frame.classList.add('glide');
+          place('case');
+
+          screen.getAnimations().forEach((a) => a.cancel());
+          screen.style.opacity = '1';
+          flash.animate(
+            [{ opacity: 0 }, { opacity: 0.45 }, { opacity: 0 }],
+            { duration: dur(480), delay: dur(100), easing: 'ease-out', fill: 'forwards' }
+          );
+
+          slides.forEach((s, i) => {
+            if (!s) return;
+            s.style.pointerEvents = i === nextIdx ? 'auto' : 'none';
+            if (i !== nextIdx) {
+              s.getAnimations().forEach((a) => a.cancel());
+              s.style.opacity = '0';
+            }
+          });
+          if (newSlide) {
+            newSlide.getAnimations().forEach((a) => a.cancel());
+            newSlide.animate(
+              [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
+              { duration: dur(520), delay: dur(160), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+            );
+          }
+
+          caseIn(nextIdx, true);
+
+          await wait(dur(800));
+          busy = false;
+          document.body.classList.remove('busy');
+          frame.classList.remove('glide');
+          return;
+        }
+
+        // Standard in-laptop slide transition
+        if (oldSlide) {
+          oldSlide.style.pointerEvents = 'none';
+          oldSlide.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: dur(350),
+            easing: 'cubic-bezier(.5,0,.75,0)',
+            fill: 'forwards'
+          });
+        }
         caseOut();
-        oldSlide.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: dur(350),
-          easing: 'cubic-bezier(.5,0,.75,0)',
-          fill: 'forwards'
-        });
 
         await wait(dur(380));
 
@@ -2313,13 +2558,16 @@
         );
 
         slides.forEach((s, i) => {
+          if (!s) return;
           s.style.pointerEvents = i === nextIdx ? 'auto' : 'none';
         });
-        newSlide.getAnimations().forEach((a) => a.cancel());
-        newSlide.animate(
-          [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
-          { duration: dur(500), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
-        );
+        if (newSlide) {
+          newSlide.getAnimations().forEach((a) => a.cancel());
+          newSlide.animate(
+            [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: dur(500), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+          );
+        }
 
         caseIn(nextIdx, false);
 
@@ -2333,8 +2581,18 @@
         busy = true;
         document.body.classList.add('busy');
 
-        caseOut();
-        slides.forEach((s) => { s.style.pointerEvents = 'none'; });
+        const wasFull = document.body.classList.contains('is-full');
+        if (wasFull) {
+          spotlightStage.getAnimations().forEach((a) => a.cancel());
+          spotlightStage.animate(
+            [{ opacity: 1, transform: 'translateX(-50%) scale(1)' }, { opacity: 0, transform: 'translateX(-50%) scale(0.9)' }],
+            { duration: dur(280), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+          );
+          document.body.classList.remove('is-full');
+        } else {
+          caseOut();
+        }
+        slides.forEach((s) => { if (s) s.style.pointerEvents = 'none'; });
         screen.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: dur(300),
           easing: 'cubic-bezier(.5,0,.75,0)',
@@ -2436,10 +2694,20 @@
         if (mode === 'case') prevCase();
       });
 
+      function fullCanScroll(deltaY) {
+        if (!document.body.classList.contains('is-full')) return false;
+        const max = spotlightStage.scrollHeight - spotlightStage.clientHeight;
+        if (max <= 2) return false;
+        if (deltaY > 0 && spotlightStage.scrollTop < max - 2) return true;
+        if (deltaY < 0 && spotlightStage.scrollTop > 2) return true;
+        return false;
+      }
+
       // Wheel capture (900ms lock)
       window.addEventListener(
         'wheel',
         (e) => {
+          if (fullCanScroll(e.deltaY)) return;
           e.preventDefault();
           if (wheelLock || busy) return;
           if (Math.abs(e.deltaY) < 18) return;
@@ -2480,6 +2748,7 @@
               if (dx <= -40) nextCase();
               else if (dx >= 40) prevCase();
             } else {
+              if (fullCanScroll(-dy)) return;
               if (dy <= -40) nextCase();
               else if (dy >= 40) prevCase();
             }
@@ -2507,7 +2776,7 @@
       place('hero');
       window.addEventListener('resize', () => {
         frame.classList.remove('glide');
-        place(mode);
+        place(mode === 'case' && CASES[curCase]?.isFull ? 'full' : mode);
       });
 
       // Entrance sequence: fonts + cutout settled, capped at 2.5s race, plus 4s failsafe
