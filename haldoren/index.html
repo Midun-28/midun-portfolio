@@ -569,90 +569,6 @@
       color: #0b2f20;
     }
 
-    .proj-stack {
-      display: grid;
-      grid-template-rows: repeat(3, 1fr);
-      gap: 10px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .proj-card {
-      background: #fff;
-      border: 1px solid #d6e3dc;
-      border-left: 4px solid #11402c;
-      border-radius: 8px;
-      padding: 10px 14px;
-      display: grid;
-      grid-template-columns: 228px 1fr;
-      gap: 15px;
-      align-items: center;
-      min-height: 0;
-      box-shadow: 0 2px 8px rgba(11, 47, 32, 0.04);
-    }
-
-    .proj-thumb {
-      width: 100%;
-      height: 122px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #cfe0d7;
-      background: #0d1612;
-      flex-shrink: 0;
-    }
-
-    .proj-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .proj-body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-    }
-
-    .proj-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .proj-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0b2f20;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .proj-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: #e3f2eb;
-      color: #11402c;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .proj-desc {
-      margin: 0;
-      font-size: 12.2px;
-      line-height: 1.46;
-      font-weight: 500;
-      color: #293e34;
-    }
-
     .slide-foot {
       margin-top: 10px;
       padding-top: 8px;
@@ -667,7 +583,7 @@
       text-transform: uppercase;
     }
 
-    /* Fullscreen Showcase Stage (Slide 4: Client Spotlights, no laptop frame) */
+    /* Fullscreen Showcase Stage */
     .spotlight-stage {
       position: absolute;
       left: calc(206 * var(--n));
@@ -778,30 +694,16 @@
       font-size: calc(11.6 * var(--n));
     }
 
-    .cs-wrap {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: calc(14 * var(--n));
-      flex: 1;
-      min-height: 0;
-    }
-
-    .cs-cat {
-      display: flex;
-      flex-direction: column;
-      gap: calc(8 * var(--n));
-      min-height: 0;
-    }
-
     .cs-cat-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: calc(4 * var(--n)) 0;
+      border-bottom: 1px dashed #cddfd6;
     }
 
     .cs-cat-label {
-      font-size: calc(12.5 * var(--n));
+      font-size: calc(12 * var(--n));
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -809,98 +711,13 @@
     }
 
     .cs-cat-count {
-      font-size: calc(11.2 * var(--n));
+      font-size: calc(10.8 * var(--n));
       font-weight: 700;
       color: #2f5745;
       background: #e3f2eb;
       padding: calc(3.5 * var(--n)) calc(10 * var(--n));
       border-radius: 999px;
       letter-spacing: 0.04em;
-    }
-
-    .fs-grid-web {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: calc(16 * var(--n));
-    }
-
-    .fs-card-web {
-      background: #fff;
-      border: 1px solid #d6e3dc;
-      border-radius: calc(10 * var(--n));
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 58% 1fr;
-      height: calc(210 * var(--n));
-      box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
-    }
-
-    .fs-thumb-web {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #0d1612;
-      border-right: 1px solid #d6e3dc;
-    }
-
-    .fs-thumb-web img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .fs-body-web {
-      padding: calc(16 * var(--n)) calc(18 * var(--n));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-    }
-
-    .cs-grid-vid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: calc(16 * var(--n));
-    }
-
-    .cs-card {
-      background: #fff;
-      border: 1px solid #d6e3dc;
-      border-radius: calc(10 * var(--n));
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
-    }
-
-    .cs-grid-vid .cs-thumb {
-      width: 100%;
-      height: calc(242 * var(--n));
-      overflow: hidden;
-      background: #0d1612;
-      border-bottom: 1px solid #d6e3dc;
-    }
-
-    .cs-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cs-body {
-      padding: calc(14 * var(--n)) calc(16 * var(--n)) calc(15 * var(--n));
-      display: flex;
-      flex-direction: column;
-      gap: calc(6 * var(--n));
-    }
-
-    .cs-title {
-      font-size: calc(17.5 * var(--n));
-      font-weight: 800;
-      color: #0b2f20;
-      line-height: 1.2;
     }
 
     .cs-link {
@@ -917,32 +734,13 @@
       text-decoration: none;
       white-space: nowrap;
       pointer-events: auto;
+      margin-top: calc(4 * var(--n));
       transition: background .18s ease, transform .18s ease;
     }
 
     .cs-link:hover {
       background: #1a5a40;
       transform: translateY(-1px);
-    }
-
-    .cs-tag {
-      align-self: flex-start;
-      font-size: calc(10.6 * var(--n));
-      font-weight: 700;
-      padding: calc(3 * var(--n)) calc(9 * var(--n));
-      border-radius: calc(4 * var(--n));
-      background: #e3f2eb;
-      color: #11402c;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .cs-desc {
-      margin: 0;
-      font-size: calc(12.8 * var(--n));
-      line-height: 1.44;
-      font-weight: 500;
-      color: #293e34;
     }
 
     /* Scrollable Fullscreen Stage Support (Slide 5 & Slide 6 Storytelling) */
@@ -1852,21 +1650,9 @@
       .spotlight-stage .slide-meta { display: none; }
       .spotlight-stage .slide-top { padding-bottom: 10px; margin-bottom: 12px; }
       .spotlight-stage .slide-foot { margin-top: 14px; padding-top: 10px; font-size: 10px; flex-wrap: wrap; gap: 6px; }
-      .cs-wrap { gap: 16px; flex: none; }
-      .cs-cat { gap: 8px; }
       .cs-cat-label { font-size: 10.5px; }
       .cs-cat-count { font-size: 10px; padding: 2px 8px; }
-      .fs-grid-web,
-      .cs-grid-vid { grid-template-columns: 1fr; gap: 12px; }
-      .fs-card-web { grid-template-columns: 1fr; height: auto; border-radius: 8px; }
-      .fs-thumb-web { height: 175px; border-right: 0; border-bottom: 1px solid #d6e3dc; }
-      .fs-body-web { padding: 12px; gap: 8px; }
-      .cs-grid-vid .cs-thumb { height: 185px; }
-      .cs-body { padding: 12px; gap: 6px; }
-      .cs-title { font-size: 15px; }
-      .cs-desc { font-size: 12.2px; }
-      .cs-tag { font-size: 9.5px; padding: 3px 7px; }
-      .cs-link { font-size: 11px; padding: 6px 11px; border-radius: 5px; }
+      .cs-link { font-size: 11px; padding: 7px 12px; border-radius: 5px; }
       .nt-stories { gap: 14px; }
       .nt-story-card,
       .nt-story-card.reverse { grid-template-columns: 1fr; border-left: 4px solid #11402c; border-right: 1px solid #d6e3dc; border-radius: 10px; }
@@ -2011,7 +1797,8 @@
       </div>
 
       <!-- Fullscreen Stages (no laptop frame) -->
-      <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
+      <section class="spotlight-stage scrollable" id="projectsStage" aria-label="Featured Builds and Projects"></section>
+      <section class="spotlight-stage scrollable" id="spotlightStage" aria-label="Client Spotlights"></section>
       <section class="spotlight-stage scrollable" id="skillsStage" aria-label="Technical Skills and Tools"></section>
       <section class="spotlight-stage scrollable" id="nativeStage" aria-label="My Native Town"></section>
 
@@ -2128,63 +1915,7 @@
           rows: ['MIDUN D // CSE', 'SAAS + AI SYSTEMS', '2025 \u2013 2026'],
           key: '// 03 \u2014 projects',
           text: '\u2014 practical SaaS and AI applications built for hospitality teams, campus visitors, and alumni networks.',
-          html: `
-            <div class="slide-top">
-              <div class="slide-top-l">
-                <span class="slide-badge">03 \u2014 PROJECTS</span>
-                <div>
-                  <h3 class="slide-h">Featured Builds</h3>
-                  <div class="slide-sub">Full-Stack MVP &amp; Applied AI Systems</div>
-                </div>
-              </div>
-              <div class="slide-meta">
-                github.com/Midun-28<br>
-                Coimbatore, Tamil Nadu
-              </div>
-            </div>
-            <div class="proj-stack">
-              <div class="proj-card">
-                <div class="proj-thumb">
-                  <img src="${URLS.projVaanga}" alt="Vaanga Bro SaaS Platform preview" style="object-position:center center" />
-                </div>
-                <div class="proj-body">
-                  <div class="proj-head">
-                    <span class="proj-title">VAANGA BRO (SaaS Platform)</span>
-                    <span class="proj-tag">Own Project \u2022 Hospitality MVP</span>
-                  </div>
-                  <p class="proj-desc">Emergency hospitality hiring SaaS MVP connecting hotels, bakeries, and catering teams with nearby workers for temporary, full-time, and event-based job shifts.</p>
-                </div>
-              </div>
-              <div class="proj-card">
-                <div class="proj-thumb">
-                  <img src="${URLS.projCampus}" alt="AI Campus Assistant kiosk preview" style="object-position:center 25%" />
-                </div>
-                <div class="proj-body">
-                  <div class="proj-head">
-                    <span class="proj-title">AI Campus Assistant</span>
-                    <span class="proj-tag">Own Project \u2022 Generative AI</span>
-                  </div>
-                  <p class="proj-desc">AI-powered campus guidance kiosk helping students, parents, and visitors locate campus blocks and facilities via multilingual chatbot interaction and database search.</p>
-                </div>
-              </div>
-              <div class="proj-card">
-                <div class="proj-thumb">
-                  <img src="${URLS.projAlumni}" alt="Alumni Management System preview" style="object-position:center 22%" />
-                </div>
-                <div class="proj-body">
-                  <div class="proj-head">
-                    <span class="proj-title">ALUMNI MANAGEMENT SYSTEM (AMS)</span>
-                    <span class="proj-tag">Mini Project I \u2022 Web App</span>
-                  </div>
-                  <p class="proj-desc">Full-stack Alumni Management System uniting graduates, students, and institutions with profile management, event updates, and direct networking tools.</p>
-                </div>
-              </div>
-            </div>
-            <div class="slide-foot">
-              <span>Live Stream Technologies Trainee</span>
-              <span>Next Page: Client Spotlights \u2192</span>
-            </div>
-          `
+          isFull: true
         },
         {
           title: '04 \u2014 CLIENT SPOTLIGHTS',
@@ -2239,10 +1970,11 @@
       const descKey = document.getElementById('descKey');
       const descText = document.getElementById('descText');
       const descNum = document.getElementById('descNum');
+      const projectsStage = document.getElementById('projectsStage');
       const spotlightStage = document.getElementById('spotlightStage');
       const skillsStage = document.getElementById('skillsStage');
       const nativeStage = document.getElementById('nativeStage');
-      const fullStages = { 2: spotlightStage, 3: skillsStage, 4: nativeStage };
+      const fullStages = { 1: projectsStage, 2: spotlightStage, 3: skillsStage, 4: nativeStage };
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -2273,13 +2005,86 @@
       mBadgeClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       mBadgeBox.appendChild(mBadgeClone);
 
-      // Populate Fullscreen Client Spotlights stage (presented cleanly without laptop frame)
+      // Populate Slide 3: FEATURED BUILDS in Slide 6 alternating scrollable format
+      projectsStage.innerHTML = `
+        <div class="slide-top">
+          <div class="slide-top-l">
+            <span class="slide-badge">03 \u2014 PROJECTS</span>
+            <div>
+              <h3 class="slide-h">FEATURED BUILDS</h3>
+              <div class="slide-sub">Full-Stack MVP &amp; Applied AI Systems</div>
+            </div>
+          </div>
+          <div class="slide-meta">
+            github.com/Midun-28<br>
+            Coimbatore, Tamil Nadu
+          </div>
+        </div>
+        <div class="nt-stories">
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${URLS.projVaanga}" alt="Vaanga Bro SaaS Platform preview" style="object-position:center center" />
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">01 \u2014 Hospitality SaaS</span>
+                <span class="nt-pill">Own Project \u2022 Hospitality MVP</span>
+              </div>
+              <h4 class="nt-story-title">VAANGA BRO (SaaS Platform)</h4>
+              <p class="nt-story-desc">Emergency hospitality hiring SaaS MVP connecting hotels, bakeries, and catering businesses with verified nearby workers for temporary, full-time, and event-based job opportunities—engineered for fast radius-based matching.</p>
+            </div>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">02 \u2014 Generative AI</span>
+                <span class="nt-pill">Own Project \u2022 Generative AI</span>
+              </div>
+              <h4 class="nt-story-title">AI Campus Assistant</h4>
+              <p class="nt-story-desc">AI-powered campus guidance kiosk and conversational assistant helping students, parents, and first-time visitors locate academic blocks, departments, and facilities smoothly via multilingual chatbot support and database search.</p>
+            </div>
+            <div class="nt-story-media">
+              <img src="${URLS.projCampus}" alt="AI Campus Assistant kiosk preview" style="object-position:center 24%" />
+            </div>
+          </article>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${URLS.projAlumni}" alt="Alumni Management System preview" style="object-position:center 22%" />
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">03 \u2014 Full-Stack Web App</span>
+                <span class="nt-pill">Mini Project I \u2022 Web App</span>
+              </div>
+              <h4 class="nt-story-title">ALUMNI MANAGEMENT SYSTEM (AMS)</h4>
+              <p class="nt-story-desc">Full-stack Alumni Management System uniting graduates, current students, and academic institutions through profile directories, campus event updates, and direct alumni networking channels.</p>
+            </div>
+          </article>
+
+          <section class="nt-identity-card nt-reveal" aria-label="Engineering Focus">
+            <div class="nt-story-meta">
+              <span class="nt-step">Development Craft</span>
+              <span class="nt-pill">Live Stream Technologies Trainee</span>
+            </div>
+            <h4 class="nt-story-title">SOLVING REAL-WORLD PROBLEMS</h4>
+            <p class="nt-story-desc">From helping local hospitality employers fill urgent shifts within minutes to guiding campus newcomers with AI, every project combines clean full-stack architecture with practical everyday utility.</p>
+          </section>
+        </div>
+        <div class="slide-foot">
+          <span>github.com/Midun-28 \u2022 Featured Builds</span>
+          <span>Next Page: 04 \u2014 Client Spotlights \u2192</span>
+        </div>
+      `;
+
+      // Populate Slide 4: CLIENT SPOTLIGHTS in Slide 6 alternating scrollable format
       spotlightStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
             <span class="slide-badge">04 \u2014 CLIENT SPOTLIGHTS</span>
             <div>
-              <h3 class="slide-h">Client Spotlights</h3>
+              <h3 class="slide-h">CLIENT SPOTLIGHTS</h3>
               <div class="slide-sub">Website Development &amp; AI Video Creation</div>
             </div>
           </div>
@@ -2288,83 +2093,101 @@
             5 Featured Deliveries
           </div>
         </div>
-        <div class="cs-wrap">
-          <div class="cs-cat">
-            <div class="cs-cat-head">
-              <span class="cs-cat-label">Website Development</span>
-              <span class="cs-cat-count">2 Live Client Websites</span>
-            </div>
-            <div class="fs-grid-web">
-              <div class="fs-card-web">
-                <div class="fs-thumb-web">
-                  <img src="${CLIENT_URLS.growthlio}" alt="Growthlio Digital Service website" style="object-position:center center" />
-                </div>
-                <div class="fs-body-web">
-                  <div style="display:flex;flex-direction:column;gap:calc(5 * var(--n))">
-                    <span class="cs-tag">Website \u2022 Agency</span>
-                    <div class="cs-title">Growthlio</div>
-                    <p class="cs-desc">Digital brand growth agency platform built with conversion CTAs, service storytelling, and WhatsApp lead flow.</p>
-                  </div>
-                  <a class="cs-link" href="https://www.growthlio.in/" target="_blank" rel="noopener noreferrer">growthlio.in \u2197</a>
-                </div>
-              </div>
-              <div class="fs-card-web">
-                <div class="fs-thumb-web">
-                  <img src="${CLIENT_URLS.mahadi}" alt="mahadi Organic Henna Atelier website" style="object-position:center center" />
-                </div>
-                <div class="fs-body-web">
-                  <div style="display:flex;flex-direction:column;gap:calc(5 * var(--n))">
-                    <span class="cs-tag">Website \u2022 E-Commerce</span>
-                    <div class="cs-title">mahadi \u2014 Organic Henna Atelier</div>
-                    <p class="cs-desc">Bridal henna storefront featuring organic cone collections, editorial lookbook showcase, and artist booking.</p>
-                  </div>
-                  <a class="cs-link" href="https://mahadi-mehndi-atelier.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site \u2197</a>
-                </div>
-              </div>
-            </div>
+        <div class="nt-stories">
+          <div class="cs-cat-head">
+            <span class="cs-cat-label">Website Development</span>
+            <span class="cs-cat-count">2 Live Client Websites</span>
           </div>
-          <div class="cs-cat">
-            <div class="cs-cat-head">
-              <span class="cs-cat-label">AI Video Creation</span>
-              <span class="cs-cat-count">3 Client &amp; Commercial Videos</span>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${CLIENT_URLS.growthlio}" alt="Growthlio Digital Service website" style="object-position:center center" />
             </div>
-            <div class="cs-grid-vid">
-              <div class="cs-card">
-                <div class="cs-thumb">
-                  <img src="${CLIENT_URLS.moonies}" alt="Little Moonies YouTube channel AI animation" style="object-position:center center" />
-                </div>
-                <div class="cs-body">
-                  <span class="cs-tag">Foreign Client \u2022 YouTube</span>
-                  <div class="cs-title">Little Moonies Channel</div>
-                  <p class="cs-desc">Animated character stories and whimsical visual episodes produced for an international kids channel.</p>
-                </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">01 \u2014 Web Development</span>
+                <span class="nt-pill">Website \u2022 Agency</span>
               </div>
-              <div class="cs-card">
-                <div class="cs-thumb" style="background:radial-gradient(circle at 50% 42%, #3b261b 0%, #150d09 100%)">
-                  <img src="${CLIENT_URLS.jewelry}" alt="Jewelry Ads AI Video production" style="object-fit:contain;object-position:center center" />
-                </div>
-                <div class="cs-body">
-                  <span class="cs-tag">Commercial Ad \u2022 AI Video</span>
-                  <div class="cs-title">Jewelry Ads AI Video</div>
-                  <p class="cs-desc">Photorealistic AI jewelry commercial highlighting bridal gold necklace and gemstone detail.</p>
-                </div>
-              </div>
-              <div class="cs-card">
-                <div class="cs-thumb">
-                  <img src="${CLIENT_URLS.mech}" alt="Mechanical Engineer Field Workflow Video" style="object-position:center center" />
-                </div>
-                <div class="cs-body">
-                  <span class="cs-tag">Industrial \u2022 Field Workflow</span>
-                  <div class="cs-title">Mechanical Engineer Workflow</div>
-                  <p class="cs-desc">Precision mechanical inspection workflow video showcasing CAD blueprints and caliper measurement.</p>
-                </div>
-              </div>
+              <h4 class="nt-story-title">Growthlio</h4>
+              <p class="nt-story-desc">Digital brand growth agency website crafted with clear visual positioning, conversion CTAs, service storytelling, and instant WhatsApp client onboarding.</p>
+              <a class="cs-link" href="https://www.growthlio.in/" target="_blank" rel="noopener noreferrer">growthlio.in \u2197</a>
             </div>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">02 \u2014 Web Development</span>
+                <span class="nt-pill">Website \u2022 E-Commerce</span>
+              </div>
+              <h4 class="nt-story-title">mahadi \u2014 Organic Henna Atelier</h4>
+              <p class="nt-story-desc">Editorial bridal henna storefront built to showcase organic Rajasthani cones, heritage craft lookbooks, aftercare guides, and direct bridal artist bookings.</p>
+              <a class="cs-link" href="https://mahadi-mehndi-atelier.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site \u2197</a>
+            </div>
+            <div class="nt-story-media">
+              <img src="${CLIENT_URLS.mahadi}" alt="mahadi Organic Henna Atelier website" style="object-position:center center" />
+            </div>
+          </article>
+
+          <div class="cs-cat-head">
+            <span class="cs-cat-label">AI Video Creation</span>
+            <span class="cs-cat-count">3 Client &amp; Commercial Videos</span>
           </div>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${CLIENT_URLS.moonies}" alt="Little Moonies YouTube channel AI animation" style="object-position:center center" />
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">03 \u2014 AI Video</span>
+                <span class="nt-pill">Foreign Client \u2022 YouTube</span>
+              </div>
+              <h4 class="nt-story-title">Little Moonies Channel</h4>
+              <p class="nt-story-desc">Animated character adventures and warm visual episodes produced for an international kids YouTube channel, tailored with expressive storytelling and magical worlds.</p>
+            </div>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">04 \u2014 AI Video</span>
+                <span class="nt-pill">Commercial Ad \u2022 AI Video</span>
+              </div>
+              <h4 class="nt-story-title">Jewelry Ads AI Video</h4>
+              <p class="nt-story-desc">Photorealistic AI commercial campaign crafted for traditional jewelry presentation, highlighting bridal gold filigree and emerald details in rich editorial lighting.</p>
+            </div>
+            <div class="nt-story-media" style="background:radial-gradient(circle at 50% 42%, #3b261b 0%, #150d09 100%)">
+              <img src="${CLIENT_URLS.jewelry}" alt="Jewelry Ads AI Video production" style="object-fit:contain;object-position:center center" />
+            </div>
+          </article>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${CLIENT_URLS.mech}" alt="Mechanical Engineer Field Workflow Video" style="object-position:center center" />
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">05 \u2014 AI Video</span>
+                <span class="nt-pill">Industrial \u2022 Field Workflow</span>
+              </div>
+              <h4 class="nt-story-title">Mechanical Engineer Workflow</h4>
+              <p class="nt-story-desc">AI industrial showcase portraying hands-on mechanical inspection\u2014connecting vernier caliper precision, bearing assemblies, and detailed engineering blueprints.</p>
+            </div>
+          </article>
+
+          <section class="nt-identity-card nt-reveal" aria-label="Client Delivery Impact">
+            <div class="nt-story-meta">
+              <span class="nt-step">Client Partnerships</span>
+              <span class="nt-pill">Web Development \u2022 AI Video Production</span>
+            </div>
+            <h4 class="nt-story-title">CRAFTED FOR BRANDS &amp; GLOBAL CREATORS</h4>
+            <p class="nt-story-desc">Whether shipping custom web storefronts or directing bespoke AI commercial visuals for international audiences, every collaboration blends clear storytelling with reliable execution.</p>
+          </section>
         </div>
         <div class="slide-foot">
-          <span>Scroll up for Projects \u2022 Click links to view websites</span>
-          <span>Next Page: Technical Skills &amp; Tools \u2192</span>
+          <span>Click live site buttons to inspect \u2022 Scroll for all 5 deliveries</span>
+          <span>Next Page: 05 \u2014 Technical Skills &amp; Tools \u2192</span>
         </div>
       `;
 
@@ -2666,6 +2489,8 @@
       }
 
       const revealControllers = new Map([
+        [projectsStage, setupScrollReveals(projectsStage)],
+        [spotlightStage, setupScrollReveals(spotlightStage)],
         [skillsStage, setupScrollReveals(skillsStage)],
         [nativeStage, setupScrollReveals(nativeStage)]
       ]);
