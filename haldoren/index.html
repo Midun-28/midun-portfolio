@@ -1006,153 +1006,184 @@
       align-items: center;
     }
 
-    /* Native Town Slide 6 Gallery & Personal Heritage Story */
-    .nt-wrap {
+    /* Scrollable Fullscreen Stage Support (Slide 6 Storytelling) */
+    .spotlight-stage.scrollable {
+      overflow-y: auto;
+      justify-content: flex-start;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(26, 90, 64, 0.45) transparent;
+    }
+
+    .spotlight-stage.scrollable::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .spotlight-stage.scrollable::-webkit-scrollbar-thumb {
+      background: rgba(26, 90, 64, 0.35);
+      border-radius: 999px;
+    }
+
+    .spotlight-stage.scrollable .slide-top,
+    .spotlight-stage.scrollable .slide-foot {
+      flex-shrink: 0;
+    }
+
+    .spotlight-stage.scrollable .slide-foot {
+      margin-top: calc(18 * var(--n));
+    }
+
+    /* Native Town Alternating Storytelling Layout */
+    .nt-stories {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: calc(14 * var(--n));
-      flex: 1;
-      min-height: 0;
+      gap: calc(18 * var(--n));
+      flex-shrink: 0;
     }
 
-    .nt-gallery {
-      display: grid;
-      grid-template-columns: 1.501fr 1.778fr 1.411fr;
-      gap: calc(14 * var(--n));
-      align-items: start;
+    .nt-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity .55s cubic-bezier(.2, .8, .2, 1),
+        transform .55s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .28s ease;
     }
 
-    .nt-photo {
+    .nt-reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nt-story-card {
       background: #fff;
       border: 1px solid #d6e3dc;
-      border-radius: calc(10 * var(--n));
+      border-left: 5px solid #11402c;
+      border-radius: calc(12 * var(--n));
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      box-shadow: 0 calc(4 * var(--n)) calc(14 * var(--n)) rgba(11, 47, 32, 0.05);
+      flex-shrink: 0;
     }
 
-    .nt-frame {
+    .nt-story-card.reverse {
+      grid-template-columns: 1fr 1.06fr;
+      border-left: 1px solid #d6e3dc;
+      border-right: 5px solid #11402c;
+    }
+
+    .nt-story-card.in:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 calc(10 * var(--n)) calc(26 * var(--n)) rgba(11, 47, 32, 0.11);
+    }
+
+    .nt-story-media {
       width: 100%;
+      height: calc(272 * var(--n));
       overflow: hidden;
       background: #0d1612;
     }
 
-    .nt-frame img {
+    .nt-story-media img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
-      object-fit: contain;
+      transition: transform .55s cubic-bezier(.2, .8, .2, 1);
     }
 
-    .nt-cap {
-      padding: calc(7 * var(--n)) calc(10 * var(--n));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: calc(6 * var(--n));
-      border-top: 1px solid #e1ece6;
-      background: #fff;
+    .nt-story-card:hover .nt-story-media img {
+      transform: scale(1.04);
     }
 
-    .nt-cap strong {
-      font-size: calc(11.6 * var(--n));
-      font-weight: 800;
-      color: #0b2f20;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .nt-cap span {
-      font-size: calc(9.8 * var(--n));
-      font-weight: 700;
-      color: #2f5745;
-      background: #e3f2eb;
-      padding: calc(2 * var(--n)) calc(7 * var(--n));
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .nt-cap.nt-cap-col {
-      flex-direction: column;
-      align-items: stretch;
-      gap: calc(5 * var(--n));
-      padding: calc(8 * var(--n)) calc(11 * var(--n)) calc(9 * var(--n));
-    }
-
-    .nt-cap-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: calc(6 * var(--n));
-    }
-
-    .nt-cap-desc {
-      margin: 0;
-      font-size: calc(10.6 * var(--n));
-      line-height: 1.38;
-      font-weight: 500;
-      color: #293e34;
-    }
-
-    .nt-story-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: calc(14 * var(--n));
-      flex: 1;
-      min-height: 0;
-    }
-
-    .nt-story-grid .scard {
-      padding: calc(16 * var(--n)) calc(20 * var(--n));
-      border-radius: calc(10 * var(--n));
+    .nt-story-body {
+      padding: calc(22 * var(--n)) calc(26 * var(--n));
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: calc(7 * var(--n));
+      gap: calc(9 * var(--n));
+      min-width: 0;
     }
 
-    .nt-card-head {
+    .nt-story-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: calc(8 * var(--n));
     }
 
-    .nt-card-head .scard-k {
-      margin-bottom: 0;
-      font-size: calc(11.2 * var(--n));
+    .nt-step {
+      font-size: calc(10.8 * var(--n));
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1a5a40;
     }
 
     .nt-pill {
-      font-size: calc(10 * var(--n));
+      font-size: calc(10.2 * var(--n));
       font-weight: 700;
-      padding: calc(2.5 * var(--n)) calc(8 * var(--n));
+      padding: calc(3 * var(--n)) calc(9 * var(--n));
       border-radius: 999px;
       background: #e3f2eb;
       color: #11402c;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .scard.dark .nt-pill {
+    .nt-story-title {
+      margin: 0;
+      font-size: calc(21 * var(--n));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0b2f20;
+      line-height: 1.18;
+    }
+
+    .nt-story-desc {
+      margin: 0;
+      font-size: calc(13.2 * var(--n));
+      line-height: 1.54;
+      font-weight: 500;
+      color: #24392f;
+    }
+
+    .nt-identity-card {
+      background: linear-gradient(145deg, #0b2f20 0%, #11402c 60%, #1a5a40 100%);
+      color: #fff;
+      border: 1px solid #266c4f;
+      border-radius: calc(12 * var(--n));
+      padding: calc(22 * var(--n)) calc(26 * var(--n));
+      display: flex;
+      flex-direction: column;
+      gap: calc(8 * var(--n));
+      box-shadow: 0 calc(8 * var(--n)) calc(24 * var(--n)) rgba(11, 47, 32, 0.16);
+      flex-shrink: 0;
+    }
+
+    .nt-identity-card.in:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 calc(12 * var(--n)) calc(30 * var(--n)) rgba(11, 47, 32, 0.24);
+    }
+
+    .nt-identity-card .nt-step {
+      color: #9fd8bf;
+    }
+
+    .nt-identity-card .nt-pill {
       background: rgba(159, 216, 191, 0.16);
       color: #cfeee0;
     }
 
-    .nt-story-grid p {
-      margin: 0;
-      font-size: calc(12.8 * var(--n));
-      line-height: 1.48;
-      font-weight: 500;
-      color: #1e3128;
+    .nt-identity-card .nt-story-title {
+      color: #ffffff;
+      font-size: calc(20 * var(--n));
     }
 
-    .scard.dark .nt-story-text {
+    .nt-identity-card .nt-story-desc {
       color: #e6f4ed;
+      font-size: calc(13.4 * var(--n));
     }
 
     .screen::after {
@@ -1744,19 +1775,26 @@
       .fs-skills-grid .s-item-pill { font-size: 10px; padding: 2px 8px; }
       .fs-skills-grid .chip-grid { gap: 8px; }
       .fs-skills-grid .chip { padding: 10px 12px; font-size: 12.5px; }
-      .nt-wrap { gap: 14px; flex: none; }
-      .nt-gallery { grid-template-columns: 1fr; gap: 12px; }
-      .nt-photo { border-radius: 10px; }
-      .nt-cap { padding: 8px 12px; }
-      .nt-cap strong { font-size: 12.5px; }
-      .nt-cap span { font-size: 10px; padding: 2px 8px; }
-      .nt-cap.nt-cap-col { padding: 10px 12px; gap: 6px; }
-      .nt-cap-desc { font-size: 12px; line-height: 1.44; }
-      .nt-story-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 12px; flex: none; }
-      .nt-story-grid .scard { padding: 14px 16px; border-radius: 10px; gap: 8px; }
-      .nt-card-head .scard-k { font-size: 10.5px; }
-      .nt-pill { font-size: 10px; padding: 2px 8px; }
-      .nt-story-grid p { font-size: 12.6px; line-height: 1.48; }
+      .nt-stories { gap: 14px; }
+      .nt-story-card,
+      .nt-story-card.reverse { grid-template-columns: 1fr; border-left: 4px solid #11402c; border-right: 1px solid #d6e3dc; border-radius: 10px; }
+      .nt-story-card.reverse .nt-story-media { order: -1; }
+      .nt-story-media { height: 210px; }
+      .nt-story-body { padding: 14px 16px; gap: 7px; }
+      .nt-step { font-size: 10px; }
+      .nt-pill { font-size: 10px; padding: 3px 8px; }
+      .nt-story-title { font-size: 17px; }
+      .nt-story-desc { font-size: 12.6px; line-height: 1.5; }
+      .nt-identity-card { padding: 16px; border-radius: 10px; gap: 7px; }
+      .nt-identity-card .nt-story-title { font-size: 17px; }
+      .nt-identity-card .nt-story-desc { font-size: 12.8px; }
+    }
+
+    @media (max-width: 1024px) and (min-width: 821px) {
+      .nt-story-card,
+      .nt-story-card.reverse { grid-template-columns: 1fr; border-left: 5px solid #11402c; border-right: 1px solid #d6e3dc; }
+      .nt-story-card.reverse .nt-story-media { order: -1; }
+      .nt-story-media { height: calc(260 * var(--n)); }
     }
 
     /* Reduced Motion */
@@ -1863,7 +1901,7 @@
       <!-- Fullscreen Stages (no laptop frame) -->
       <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
       <section class="spotlight-stage" id="skillsStage" aria-label="Technical Skills and Tools"></section>
-      <section class="spotlight-stage" id="nativeStage" aria-label="My Native Town"></section>
+      <section class="spotlight-stage scrollable" id="nativeStage" aria-label="My Native Town"></section>
 
       <!-- Prev / Next Case Buttons -->
       <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
@@ -2328,7 +2366,7 @@
         </div>
       `;
 
-      // Populate 06 — MY NATIVE TOWN personal heritage showcase
+      // Populate 06 — MY NATIVE TOWN alternating image-and-content storytelling layout
       nativeStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
@@ -2340,78 +2378,104 @@
           </div>
           <div class="slide-meta">
             Karaikudi, Tamil Nadu<br>
-            Roots to Coimbatore
+            Personal Heritage Story
           </div>
         </div>
-        <div class="nt-wrap">
-          <div class="nt-gallery">
-            <figure class="nt-photo" style="margin:0">
-              <div class="nt-frame" style="aspect-ratio:1024/682">
-                <img src="${NATIVE_URLS.palace}" alt="Heritage Chettinad mansion facade in Karaikudi" />
-              </div>
-              <figcaption class="nt-cap">
-                <strong>Chettinad Heritage Mansion</strong>
-                <span>Architecture</span>
-              </figcaption>
-            </figure>
-            <figure class="nt-photo" style="margin:0">
-              <div class="nt-frame" style="aspect-ratio:1024/576">
-                <img src="${NATIVE_URLS.jallikattu}" alt="Traditional Jallikattu festival gathering in Tamil Nadu" />
-              </div>
-              <figcaption class="nt-cap nt-cap-col">
-                <div class="nt-cap-row">
-                  <strong>Jallikattu Tradition</strong>
-                  <span>Festival</span>
-                </div>
-                <p class="nt-cap-desc">Celebrated across Tamil Nadu during the Pongal harvest festival, Jallikattu honors native cattle, heritage pride, and spirited community bonds\u2014preserving a living symbol of Tamil cultural identity.</p>
-              </figcaption>
-            </figure>
-            <figure class="nt-photo" style="margin:0">
-              <div class="nt-frame" style="aspect-ratio:700/496">
-                <img src="${NATIVE_URLS.feast}" alt="Traditional Vazhaielai Virundhu banana leaf meal" />
-              </div>
-              <figcaption class="nt-cap">
-                <strong>Vazhaielai Virundhu</strong>
-                <span>Food &amp; Hospitality</span>
-              </figcaption>
-            </figure>
-          </div>
-          <div class="nt-story-grid">
-            <div class="scard">
-              <div class="nt-card-head">
-                <span class="scard-k">1. Town Overview</span>
-                <span class="nt-pill">Karaikudi, Tamil Nadu</span>
-              </div>
-              <p>Born and raised with deep roots in Karaikudi, Tamil Nadu, where I completed my schooling before moving to Coimbatore for my Computer Science Engineering studies. No matter where work takes me, Karaikudi remains the anchor of my personal identity and family heritage.</p>
+        <div class="nt-stories">
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${NATIVE_URLS.palace}" alt="Chettinad Heritage Mansion in Karaikudi" style="object-position:center center" />
             </div>
-            <div class="scard">
-              <div class="nt-card-head">
-                <span class="scard-k">2. Landmarks &amp; Heritage</span>
-                <span class="nt-pill">Chettinad Discipline</span>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">01 \u2014 Landmarks</span>
+                <span class="nt-pill">Architecture &amp; Heritage</span>
               </div>
-              <p>Shown in my hometown photograph, Karaikudi is defined by grand Chettinad heritage mansions — wide lime-white facades, green-louvered arched windows, tiered parapets, and pillared portico entrances admired locally for timeless symmetry and endurance.</p>
+              <h4 class="nt-story-title">Chettinad Heritage Mansion</h4>
+              <p class="nt-story-desc">Rooted in Karaikudi\u2019s architectural heritage, traditional Chettinad mansions stand out for their expansive white lime-finished facades, tall green-louvered arched windows, and intricately bordered roof parapets. Built with wide shaded porticos and timeless symmetry, these family homes preserve local craftsmanship and cultural pride across generations.</p>
             </div>
-            <div class="scard">
-              <div class="nt-card-head">
-                <span class="scard-k">3. Culture, Food &amp; Traditions</span>
-                <span class="nt-pill">Festivals &amp; Feast</span>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">02 \u2014 Festival</span>
+                <span class="nt-pill">Tamil Culture &amp; Festival</span>
               </div>
-              <p>Community spirit comes alive during traditional Jallikattu gatherings — where garlanded bulls meet courageous yellow-clad teams — alongside celebratory Vazhaielai Virundhu meals lovingly served on fresh green banana leaves with local hospitality.</p>
+              <h4 class="nt-story-title">Jallikattu Tradition</h4>
+              <p class="nt-story-desc">Celebrated during Tamil Nadu\u2019s joyful Pongal harvest season, Jallikattu honors native cattle and the long-standing bond between rural communities and their livestock. Adorned in flower garlands, bulls enter the arena amid yellow-clad participants gathered in rhythmic unity\u2014symbolizing courage, heritage pride, and shared community spirit.</p>
             </div>
-            <div class="scard dark">
-              <div class="nt-card-head">
-                <span class="scard-k">4. Personal Connection</span>
-                <span class="nt-pill">\u0bb5\u0bc7\u0bb0\u0bcd\u0b95\u0bb3\u0bcd \u0b86\u0bb4\u0bae\u0bcd \u0b8e\u0ba9\u0bbf\u0bb2\u0bcd</span>
+            <div class="nt-story-media">
+              <img src="${NATIVE_URLS.jallikattu}" alt="Jallikattu Tradition during Pongal festival" style="object-position:center 42%" />
+            </div>
+          </article>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="nt-story-media">
+              <img src="${NATIVE_URLS.feast}" alt="Traditional Vazhai Ilai Virundhu banana leaf meal" style="object-position:center center" />
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">03 \u2014 Hospitality</span>
+                <span class="nt-pill">Traditional Food &amp; Hospitality</span>
               </div>
-              <p class="nt-story-text">Just as ancient Tamil stone craft and Chettinad homes rely on careful structure and lasting foundations, my upbringing in Karaikudi taught me clarity, patience, and cultural humility — values I carry into every Full Stack and AI product I build.</p>
+              <h4 class="nt-story-title">Vazhai Ilai Virundhu</h4>
+              <p class="nt-story-desc">Serving an abundant Vazhai Ilai Virundhu on a fresh green banana leaf lies at the heart of Tamil food culture and Karaikudi hospitality. Steamed rice, traditional Chettinad gravies, crispy appalam, seasoned sides, and warm accompaniments come together harmoniously\u2014turning every festive family gathering into a heartfelt expression of gratitude and warmth.</p>
             </div>
-          </div>
+          </article>
+
+          <section class="nt-identity-card nt-reveal" aria-label="My Roots My Identity">
+            <div class="nt-story-meta">
+              <span class="nt-step">Personal Connection</span>
+              <span class="nt-pill">\u0bb5\u0bc7\u0bb0\u0bcd\u0b95\u0bb3\u0bcd \u0b86\u0bb4\u0bae\u0bcd \u0b8e\u0ba9\u0bbf\u0bb2\u0bcd \u2022 Karaikudi to Coimbatore</span>
+            </div>
+            <h4 class="nt-story-title">MY ROOTS, MY IDENTITY</h4>
+            <p class="nt-story-desc">Growing up in Karaikudi surrounded by enduring heritage architecture, vibrant Pongal traditions, and genuine hospitality instilled in me a deep respect for strong foundations, patience, and community warmth. Today, while pursuing Computer Science Engineering in Coimbatore and building Full Stack and AI applications, those values shape how I design software\u2014pairing clean structure with human empathy and lasting purpose.</p>
+          </section>
         </div>
         <div class="slide-foot">
           <span>Karaikudi \u2022 \u0b8e\u0ba9\u0bcd \u0bb5\u0bc7\u0bb0\u0bcd\u0b95\u0bb3\u0bcd (My Roots)</span>
           <span>Next Page: Loop to 02 \u2014 About Me \u2192</span>
         </div>
       `;
+
+      // Smooth scroll-reveal animation inside scrollable Native Town stage
+      const ntReveals = Array.from(nativeStage.querySelectorAll('.nt-reveal'));
+      const ntObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add('in');
+            });
+          }, { root: nativeStage, threshold: 0.08 })
+        : null;
+      ntReveals.forEach((el) => {
+        if (RM || !ntObserver) el.classList.add('in');
+        else ntObserver.observe(el);
+      });
+
+      function syncNativeReveals(stagger = false) {
+        const box = nativeStage.getBoundingClientRect();
+        let delay = 0;
+        ntReveals.forEach((el) => {
+          if (el.classList.contains('in')) return;
+          if (RM) {
+            el.classList.add('in');
+            return;
+          }
+          const r = el.getBoundingClientRect();
+          if (r.top < box.bottom - 20) {
+            if (stagger) {
+              const d = delay;
+              delay += 80;
+              setTimeout(() => el.classList.add('in'), d);
+            } else {
+              el.classList.add('in');
+            }
+          }
+        });
+      }
+
+      nativeStage.addEventListener('scroll', () => syncNativeReveals(false), { passive: true });
 
       function activateFullPanel(idx, delayMs = 0) {
         Object.entries(fullStages).forEach(([k, el]) => {
@@ -2425,6 +2489,10 @@
         const target = fullStages[idx];
         if (!target) return;
         target.scrollTop = 0;
+        if (target === nativeStage) {
+          ntReveals.forEach((el) => { if (!RM) el.classList.remove('in'); });
+          setTimeout(() => syncNativeReveals(true), dur(delayMs + 160));
+        }
         target.getAnimations().forEach((a) => a.cancel());
         target.animate(
           [{ opacity: 0, transform: 'scale(0.88)' }, { opacity: 1, transform: 'scale(1)' }],
@@ -3238,11 +3306,22 @@
           e.preventDefault();
         }
         if (busy) return;
+        const activePanel = document.body.classList.contains('is-full') ? fullStages[curCase] : null;
         if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-          nextCase();
+          if (activePanel && fullCanScroll(1)) {
+            activePanel.scrollBy({ top: Math.round(activePanel.clientHeight * 0.55), behavior: RM ? 'auto' : 'smooth' });
+          } else {
+            nextCase();
+          }
         } else if (e.key === 'ArrowRight') {
           if (mode === 'case') nextCase();
-        } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          if (activePanel && fullCanScroll(-1)) {
+            activePanel.scrollBy({ top: -Math.round(activePanel.clientHeight * 0.55), behavior: RM ? 'auto' : 'smooth' });
+          } else if (mode === 'case') {
+            prevCase();
+          }
+        } else if (e.key === 'ArrowLeft') {
           if (mode === 'case') prevCase();
         }
       });
