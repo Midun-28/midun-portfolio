@@ -1086,6 +1086,273 @@
       font-weight: 500;
     }
 
+    /* Final Page: 07 — CONTACT (Dark Green Studio Canvas) */
+    .contact-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(58, 134, 100, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(159, 216, 191, 0.14) 0%, transparent 48%),
+        linear-gradient(168deg, #072116 0%, #0d3a27 46%, #18573d 82%, #296b50 100%);
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+    }
+
+    .contact-stage.active {
+      pointer-events: auto;
+    }
+
+    body.is-contact .ticket,
+    body.is-contact .desc,
+    body.is-contact .nav-case.next {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    body.is-case.is-contact .nav-case.prev {
+      left: calc(44 * var(--n));
+      bottom: calc(36 * var(--n));
+      flex-direction: row;
+      gap: calc(11 * var(--n));
+      text-align: left;
+      z-index: 25;
+    }
+
+    body.is-case.is-contact .nav-case.prev br {
+      display: none;
+    }
+
+    body.is-case.is-contact .nav-case.prev .c {
+      width: calc(42 * var(--n));
+      height: calc(42 * var(--n));
+    }
+
+    body.is-case.is-contact .nav-case.prev .c svg {
+      width: calc(19 * var(--n));
+      height: calc(19 * var(--n));
+    }
+
+    .ct-head {
+      position: absolute;
+      left: calc(44 * var(--n));
+      top: 47%;
+      transform: translateY(-50%);
+      width: calc(380 * var(--n));
+      display: flex;
+      flex-direction: column;
+      gap: calc(14 * var(--n));
+      z-index: 2;
+    }
+
+    .ct-kicker {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: calc(5 * var(--n)) calc(12 * var(--n));
+      border-radius: 999px;
+      background: rgba(207, 238, 224, 0.12);
+      border: 1px solid rgba(207, 238, 224, 0.24);
+      font-size: calc(11 * var(--n));
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #cfeee0;
+    }
+
+    .ct-title {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 900;
+      font-size: calc(46 * var(--n));
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 10px 28px rgba(4, 20, 13, 0.35);
+    }
+
+    .ct-title .accent {
+      color: #cfeee0;
+    }
+
+    .ct-center {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: calc(460 * var(--n));
+      z-index: 3;
+    }
+
+    .ct-form {
+      display: flex;
+      flex-direction: column;
+      gap: calc(13 * var(--n));
+      width: 100%;
+    }
+
+    .ct-field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: calc(5 * var(--n));
+    }
+
+    .ct-input,
+    .ct-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: calc(13 * var(--n));
+      border: 1.5px solid rgba(207, 238, 224, 0.16);
+      background: rgba(5, 22, 15, 0.72);
+      backdrop-filter: blur(10px);
+      padding: calc(15 * var(--n)) calc(18 * var(--n));
+      font-family: 'Inter Tight', sans-serif;
+      font-size: calc(15 * var(--n));
+      font-weight: 500;
+      line-height: 1.4;
+      color: #f4fbf7;
+      outline: none;
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .ct-textarea {
+      min-height: calc(136 * var(--n));
+      resize: vertical;
+    }
+
+    .ct-input::placeholder,
+    .ct-textarea::placeholder {
+      color: rgba(207, 238, 224, 0.56);
+    }
+
+    .ct-input:hover,
+    .ct-textarea:hover {
+      border-color: rgba(207, 238, 224, 0.34);
+      background: rgba(6, 26, 17, 0.8);
+    }
+
+    .ct-input:focus,
+    .ct-textarea:focus {
+      border-color: #9fd8bf;
+      background: rgba(6, 28, 19, 0.88);
+      box-shadow: 0 0 0 3px rgba(159, 216, 191, 0.18);
+    }
+
+    .ct-input.is-invalid,
+    .ct-textarea.is-invalid {
+      border-color: #ffb4a2;
+      box-shadow: 0 0 0 3px rgba(255, 180, 162, 0.2);
+    }
+
+    .ct-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(14 * var(--n));
+      margin-top: calc(4 * var(--n));
+    }
+
+    .ct-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--n));
+      padding: calc(14 * var(--n)) calc(28 * var(--n));
+      border-radius: 999px;
+      border: 0;
+      background: #f3eea8;
+      color: #0b2f20;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: calc(14.5 * var(--n));
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 calc(10 * var(--n)) calc(26 * var(--n)) rgba(3, 18, 11, 0.36);
+      transition: transform .22s cubic-bezier(.2, .8, .2, 1), background-color .22s ease, box-shadow .22s ease, opacity .2s ease;
+    }
+
+    .ct-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #cfeee0;
+      box-shadow: 0 calc(14 * var(--n)) calc(30 * var(--n)) rgba(3, 18, 11, 0.45);
+    }
+
+    .ct-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .ct-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .ct-status {
+      min-height: calc(20 * var(--n));
+      margin-top: calc(2 * var(--n));
+      font-size: calc(13.2 * var(--n));
+      font-weight: 600;
+      line-height: 1.45;
+      border-radius: calc(10 * var(--n));
+      padding: 0;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .ct-status.show {
+      opacity: 1;
+      transform: none;
+      padding: calc(11 * var(--n)) calc(14 * var(--n));
+    }
+
+    .ct-status.is-error {
+      background: rgba(128, 29, 29, 0.72);
+      border: 1px solid rgba(255, 180, 162, 0.45);
+      color: #ffe3dc;
+    }
+
+    .ct-status.is-success {
+      background: rgba(17, 64, 44, 0.85);
+      border: 1px solid rgba(159, 216, 191, 0.55);
+      color: #e4f8ef;
+    }
+
+    .ct-corner {
+      position: absolute;
+      right: calc(44 * var(--n));
+      bottom: calc(36 * var(--n));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: calc(5 * var(--n));
+      z-index: 4;
+    }
+
+    .ct-detail {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: calc(20 * var(--n));
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+      text-shadow: 0 2px 12px rgba(4, 20, 13, 0.35);
+      transition: color .2s ease, transform .2s ease;
+    }
+
+    .ct-detail:hover {
+      color: #cfeee0;
+      transform: translateX(-3px);
+    }
+
     .screen::after {
       content: '';
       position: absolute;
@@ -1143,6 +1410,7 @@
       cursor: pointer;
       box-shadow: 0 calc(3 * var(--n)) 0 rgba(0, 0, 0, .18), 0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0, 0, 0, .18);
       transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s cubic-bezier(.2, .8, .2, 1);
+      z-index: 25;
     }
 
     .tag:hover {
@@ -1166,6 +1434,7 @@
       left: 50%;
       top: calc(14 * var(--n));
       transform: translateX(-50%);
+      z-index: 25;
       background: transparent;
       border: 0;
       padding: 0;
@@ -1695,6 +1964,102 @@
       .sk-ai-grid { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 1024px), (max-height: 680px) {
+      .contact-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: calc(76 * var(--n)) 6vw calc(96 * var(--n));
+        gap: 22px;
+      }
+
+      .ct-head,
+      .ct-center,
+      .ct-corner {
+        position: static;
+        transform: none;
+        width: min(560px, 100%);
+      }
+
+      .ct-title {
+        font-size: clamp(28px, 6.2vw, 44px);
+      }
+
+      .ct-kicker {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .ct-form {
+        gap: 12px;
+      }
+
+      .ct-input,
+      .ct-textarea {
+        border-radius: 12px;
+        padding: 13px 15px;
+        font-size: 14.5px;
+      }
+
+      .ct-textarea {
+        min-height: 116px;
+      }
+
+      .ct-submit {
+        padding: 13px 24px;
+        font-size: 13.5px;
+      }
+
+      .ct-status {
+        font-size: 13px;
+      }
+
+      .ct-status.show {
+        padding: 10px 13px;
+        border-radius: 10px;
+      }
+
+      .ct-corner {
+        align-self: flex-end;
+        margin-top: 6px;
+        padding-top: 10px;
+      }
+
+      .ct-detail {
+        font-size: clamp(16px, 4vw, 20px);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .contact-stage {
+        padding: calc(20px + 54 * var(--n)) 5.5vw calc(env(safe-area-inset-bottom, 0px) + 92px);
+        gap: 18px;
+      }
+
+      .ct-title {
+        font-size: clamp(24px, 7.6vw, 34px);
+      }
+
+      body.is-case.is-contact .nav-case.prev {
+        left: 6vw;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
+        gap: 8px;
+      }
+
+      body.is-case.is-contact .nav-case.prev .c {
+        width: 42px;
+        height: 42px;
+      }
+
+      body.is-case.is-contact .nav-case.prev .c svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1793,7 +2158,7 @@
       <div class="desc" id="desc">
         <div class="k" id="descKey">// 02 — about me</div>
         <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
-        <div class="num" id="descNum">01 / 05</div>
+        <div class="num" id="descNum">01 / 06</div>
       </div>
 
       <!-- Fullscreen Stages (no laptop frame) -->
@@ -1801,6 +2166,7 @@
       <section class="spotlight-stage scrollable" id="spotlightStage" aria-label="Client Spotlights"></section>
       <section class="spotlight-stage scrollable" id="skillsStage" aria-label="Technical Skills and Tools"></section>
       <section class="spotlight-stage scrollable" id="nativeStage" aria-label="My Native Town"></section>
+      <section class="contact-stage" id="contactStage" aria-label="Contact"></section>
 
       <!-- Prev / Next Case Buttons -->
       <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
@@ -1937,6 +2303,14 @@
           key: '// 06 \u2014 my native town',
           text: '\u2014 personal story of my Karaikudi roots, heritage landmarks, traditions, and developer values.',
           isFull: true
+        },
+        {
+          title: '07 \u2014 CONTACT',
+          rows: ['MIDUN D // CSE', 'PROJECT INQUIRIES', 'COIMBATORE, INDIA'],
+          key: '// 07 \u2014 contact',
+          text: '\u2014 open for software engineering roles, web builds, and creative AI collaborations.',
+          isFull: true,
+          isContact: true
         }
       ];
 
@@ -1974,7 +2348,8 @@
       const spotlightStage = document.getElementById('spotlightStage');
       const skillsStage = document.getElementById('skillsStage');
       const nativeStage = document.getElementById('nativeStage');
-      const fullStages = { 1: projectsStage, 2: spotlightStage, 3: skillsStage, 4: nativeStage };
+      const contactStage = document.getElementById('contactStage');
+      const fullStages = { 1: projectsStage, 2: spotlightStage, 3: skillsStage, 4: nativeStage, 5: contactStage };
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -2440,7 +2815,7 @@
         </div>
         <div class="slide-foot">
           <span>Karaikudi \u2022 \u0b8e\u0ba9\u0bcd \u0bb5\u0bc7\u0bb0\u0bcd\u0b95\u0bb3\u0bcd (My Roots)</span>
-          <span>Next Page: Loop to 02 \u2014 About Me \u2192</span>
+          <span>Next Page: 07 \u2014 Contact \u2192</span>
         </div>
       `;
 
@@ -2494,6 +2869,152 @@
         [skillsStage, setupScrollReveals(skillsStage)],
         [nativeStage, setupScrollReveals(nativeStage)]
       ]);
+
+      // Populate 07 — CONTACT final stage
+      contactStage.innerHTML = `
+        <div class="ct-head">
+          <span class="ct-kicker">07 \u2014 CONTACT</span>
+          <h2 class="ct-title">
+            <span>LET'S CREATE</span>
+            <span>SOMETHING</span>
+            <span class="accent">IMPACTFUL</span>
+            <span>TOGETHER</span>
+          </h2>
+        </div>
+
+        <div class="ct-center">
+          <form class="ct-form" id="contactForm" novalidate>
+            <div class="ct-field">
+              <input class="ct-input" id="ctName" name="name" type="text" placeholder="Your Name" autocomplete="name" required />
+            </div>
+            <div class="ct-field">
+              <input class="ct-input" id="ctEmail" name="email" type="email" placeholder="Your Email" autocomplete="email" required />
+            </div>
+            <div class="ct-field">
+              <input class="ct-input" id="ctSubject" name="subject" type="text" placeholder="Subject" required />
+            </div>
+            <div class="ct-field">
+              <textarea class="ct-textarea" id="ctMessage" name="message" placeholder="Tell me about your project" required></textarea>
+            </div>
+            <div class="ct-actions">
+              <button class="ct-submit" id="ctSubmit" type="submit">SEND MESSAGE \u2192</button>
+            </div>
+            <div class="ct-status" id="ctStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="ct-corner" aria-label="Direct Contact Details">
+          <a class="ct-detail" href="mailto:midun866@gmail.com">midun866@gmail.com</a>
+          <a class="ct-detail" href="tel:+916383148977">+91 6383148977</a>
+        </div>
+      `;
+
+      (function attachContactForm() {
+        const form = document.getElementById('contactForm');
+        const nameEl = document.getElementById('ctName');
+        const emailEl = document.getElementById('ctEmail');
+        const subjectEl = document.getElementById('ctSubject');
+        const messageEl = document.getElementById('ctMessage');
+        const submitBtn = document.getElementById('ctSubmit');
+        const statusEl = document.getElementById('ctStatus');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const ENDPOINT = 'https://formsubmit.co/ajax/midun866@gmail.com';
+        let sending = false;
+
+        function setStatus(type, msg) {
+          statusEl.className = 'ct-status';
+          statusEl.textContent = '';
+          if (!msg) return;
+          statusEl.textContent = msg;
+          statusEl.classList.add('show', type === 'success' ? 'is-success' : 'is-error');
+        }
+
+        [nameEl, emailEl, subjectEl, messageEl].forEach((el) => {
+          el.addEventListener('input', () => {
+            el.classList.remove('is-invalid');
+            if (statusEl.classList.contains('is-error')) setStatus('', '');
+          });
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (sending) return;
+
+          const name = nameEl.value.trim();
+          const email = emailEl.value.trim();
+          const subject = subjectEl.value.trim();
+          const message = messageEl.value.trim();
+
+          [nameEl, emailEl, subjectEl, messageEl].forEach((el) => el.classList.remove('is-invalid'));
+
+          if (!name) {
+            nameEl.classList.add('is-invalid');
+            nameEl.focus();
+            setStatus('error', 'Please enter your name.');
+            return;
+          }
+          if (!email || !emailRegex.test(email)) {
+            emailEl.classList.add('is-invalid');
+            emailEl.focus();
+            setStatus('error', 'Please enter a valid email address.');
+            return;
+          }
+          if (!subject) {
+            subjectEl.classList.add('is-invalid');
+            subjectEl.focus();
+            setStatus('error', 'Please enter a subject.');
+            return;
+          }
+          if (!message || message.length < 4) {
+            messageEl.classList.add('is-invalid');
+            messageEl.focus();
+            setStatus('error', 'Please tell me a little about your project.');
+            return;
+          }
+
+          sending = true;
+          const prevLabel = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'SENDING...';
+          setStatus('', '');
+
+          try {
+            const response = await fetch(ENDPOINT, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json'
+              },
+              body: JSON.stringify({
+                name,
+                email,
+                subject,
+                _subject: `Portfolio Inquiry: ${subject}`,
+                message,
+                _replyto: email,
+                _template: 'table'
+              })
+            });
+
+            const data = await response.json().catch(() => null);
+            const confirmed = response.ok && data && (data.success === true || data.success === 'true');
+            if (!confirmed) {
+              const reason = (data && data.message) || `Server responded with status ${response.status}.`;
+              throw new Error(reason);
+            }
+
+            setStatus('success', 'Message sent successfully! Thank you for reaching out \u2014 I will get back to you soon.');
+            form.reset();
+          } catch (err) {
+            const detail = err && err.message ? err.message : 'Network error while sending message.';
+            setStatus('error', `Could not deliver message (${detail}). Please try again or email midun866@gmail.com directly.`);
+          } finally {
+            sending = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = prevLabel;
+          }
+        });
+      })();
 
       function activateFullPanel(idx, delayMs = 0) {
         Object.entries(fullStages).forEach(([k, el]) => {
@@ -2946,36 +3467,53 @@
       async function arriveCase(idx) {
         curCase = idx;
         mode = 'case';
+        const isFull = !!CASES[idx].isFull;
+        const isContact = !!CASES[idx].isContact;
         document.body.classList.add('is-case');
-        document.body.classList.remove('is-full');
+        document.body.classList.toggle('is-full', isFull);
+        document.body.classList.toggle('is-contact', isContact);
         fillCase(idx);
 
         plate.style.visibility = 'hidden';
         cut.style.opacity = '0';
 
-        screen.getAnimations().forEach((a) => a.cancel());
-        screen.style.opacity = '1';
+        if (isFull) {
+          place('full');
+          screen.getAnimations().forEach((a) => a.cancel());
+          screen.style.opacity = '0';
+          slides.forEach((s) => {
+            if (!s) return;
+            s.getAnimations().forEach((a) => a.cancel());
+            s.style.pointerEvents = 'none';
+            s.style.opacity = '0';
+          });
+          activateFullPanel(idx, 120);
+          caseIn(idx, true);
+        } else {
+          screen.getAnimations().forEach((a) => a.cancel());
+          screen.style.opacity = '1';
 
-        flash.animate(
-          [{ opacity: 0 }, { opacity: 0.55 }, { opacity: 0 }],
-          { duration: dur(600), easing: 'ease-out', fill: 'forwards' }
-        );
-
-        slides.forEach((s, i) => {
-          if (!s) return;
-          s.getAnimations().forEach((a) => a.cancel());
-          s.style.pointerEvents = i === idx ? 'auto' : 'none';
-          if (i !== idx) s.style.opacity = '0';
-        });
-        const slide = slides[idx];
-        if (slide) {
-          slide.animate(
-            [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
-            { duration: dur(700), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+          flash.animate(
+            [{ opacity: 0 }, { opacity: 0.55 }, { opacity: 0 }],
+            { duration: dur(600), easing: 'ease-out', fill: 'forwards' }
           );
-        }
 
-        caseIn(idx, true);
+          slides.forEach((s, i) => {
+            if (!s) return;
+            s.getAnimations().forEach((a) => a.cancel());
+            s.style.pointerEvents = i === idx ? 'auto' : 'none';
+            if (i !== idx) s.style.opacity = '0';
+          });
+          const slide = slides[idx];
+          if (slide) {
+            slide.animate(
+              [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
+              { duration: dur(700), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+            );
+          }
+
+          caseIn(idx, true);
+        }
 
         await wait(dur(700));
         busy = false;
@@ -2991,6 +3529,7 @@
         const oldIdx = curCase;
         const fromFull = !!CASES[oldIdx].isFull;
         const toFull = !!CASES[nextIdx].isFull;
+        const toContact = !!CASES[nextIdx].isContact;
         const oldSlide = slides[oldIdx];
         const newSlide = slides[nextIdx];
 
@@ -2998,12 +3537,13 @@
         const newPanel = fullStages[nextIdx];
 
         if (fromFull && toFull) {
-          // Both fullscreen (e.g. Client Spotlights <-> Skills): stay in fullscreen mode and swap panels smoothly
+          // Both fullscreen (e.g. Client Spotlights <-> Skills <-> Native Town <-> Contact)
           caseOut();
           hideFullPanel(oldPanel, 280, 0.94);
 
           await wait(dur(280));
           curCase = nextIdx;
+          document.body.classList.toggle('is-contact', toContact);
           fillCase(nextIdx);
           activateFullPanel(nextIdx, 40);
           caseIn(nextIdx, false);
@@ -3029,6 +3569,7 @@
           await wait(dur(280));
           curCase = nextIdx;
           document.body.classList.add('is-full');
+          document.body.classList.toggle('is-contact', toContact);
           fillCase(nextIdx);
 
           root.style.setProperty('--glide', '0.78s');
@@ -3059,6 +3600,7 @@
 
           await wait(dur(340));
           document.body.classList.remove('is-full');
+          document.body.classList.remove('is-contact');
           curCase = nextIdx;
           fillCase(nextIdx);
 
@@ -3148,6 +3690,7 @@
         if (wasFull) {
           hideFullPanel(fullStages[curCase], 280, 0.9);
           document.body.classList.remove('is-full');
+          document.body.classList.remove('is-contact');
         }
         slides.forEach((s) => { if (s) s.style.pointerEvents = 'none'; });
         screen.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -3237,8 +3780,21 @@
       logoBtn.addEventListener('click', () => {
         if (mode === 'case') toHero();
       });
-      linkContacts.addEventListener('click', (e) => e.preventDefault());
-      linkDiscuss.addEventListener('click', (e) => e.preventDefault());
+      function openContactPage() {
+        if (busy) return;
+        const contactIdx = CASES.length - 1;
+        if (mode === 'hero') toCase(contactIdx);
+        else if (curCase !== contactIdx) swapTo(contactIdx);
+      }
+
+      linkContacts.addEventListener('click', (e) => {
+        e.preventDefault();
+        openContactPage();
+      });
+      linkDiscuss.addEventListener('click', (e) => {
+        e.preventDefault();
+        openContactPage();
+      });
 
       screen.addEventListener('click', (e) => {
         if (mode !== 'case' || e.target.closest('a, button')) return;
@@ -3266,6 +3822,12 @@
       window.addEventListener(
         'wheel',
         (e) => {
+          const ta = e.target.closest && e.target.closest('textarea');
+          if (ta && ta.scrollHeight > ta.clientHeight) {
+            if ((e.deltaY > 0 && ta.scrollTop + ta.clientHeight < ta.scrollHeight - 1) || (e.deltaY < 0 && ta.scrollTop > 1)) {
+              return;
+            }
+          }
           if (fullCanScroll(e.deltaY)) return;
           e.preventDefault();
           if (wheelLock || busy) return;
@@ -3295,6 +3857,7 @@
       window.addEventListener(
         'touchend',
         (e) => {
+          if (e.target.closest && e.target.closest('input, textarea, select')) return;
           if (e.changedTouches.length !== 1 || busy) return;
           const dx = e.changedTouches[0].clientX - sx;
           const dy = e.changedTouches[0].clientY - sy;
@@ -3318,6 +3881,7 @@
 
       // Keyboard capture
       window.addEventListener('keydown', (e) => {
+        if (e.target.closest && e.target.closest('input, textarea, select')) return;
         if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp', ' '].includes(e.key)) {
           e.preventDefault();
         }
