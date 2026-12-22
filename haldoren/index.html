@@ -945,68 +945,7 @@
       color: #293e34;
     }
 
-    /* Fullscreen Technical Skills & Tools layout inside .spotlight-stage */
-    .fs-skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: calc(18 * var(--n));
-      flex: 1;
-      min-height: 0;
-    }
-
-    .fs-skills-grid .slide-col {
-      gap: calc(18 * var(--n));
-    }
-
-    .fs-skills-grid .scard {
-      padding: calc(20 * var(--n)) calc(24 * var(--n));
-      border-radius: calc(12 * var(--n));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .fs-skills-grid .scard-k {
-      font-size: calc(12 * var(--n));
-      margin-bottom: calc(10 * var(--n));
-    }
-
-    .fs-skills-grid .s-item {
-      padding: calc(14 * var(--n)) 0;
-    }
-
-    .fs-skills-grid .s-item:first-of-type { padding-top: 0; }
-    .fs-skills-grid .s-item:last-of-type { padding-bottom: 0; }
-
-    .fs-skills-grid .s-item-title {
-      font-size: calc(17.5 * var(--n));
-    }
-
-    .fs-skills-grid .s-item-sub {
-      font-size: calc(13.2 * var(--n));
-      margin-top: calc(4 * var(--n));
-      line-height: 1.42;
-    }
-
-    .fs-skills-grid .s-item-pill {
-      font-size: calc(11.2 * var(--n));
-      padding: calc(3.5 * var(--n)) calc(10 * var(--n));
-    }
-
-    .fs-skills-grid .chip-grid {
-      gap: calc(12 * var(--n));
-      flex: 1;
-    }
-
-    .fs-skills-grid .chip {
-      padding: calc(14 * var(--n)) calc(16 * var(--n));
-      font-size: calc(14.5 * var(--n));
-      border-radius: calc(8 * var(--n));
-      display: flex;
-      align-items: center;
-    }
-
-    /* Scrollable Fullscreen Stage Support (Slide 6 Storytelling) */
+    /* Scrollable Fullscreen Stage Support (Slide 5 & Slide 6 Storytelling) */
     .spotlight-stage.scrollable {
       overflow-y: auto;
       justify-content: flex-start;
@@ -1184,6 +1123,169 @@
     .nt-identity-card .nt-story-desc {
       color: #e6f4ed;
       font-size: calc(13.4 * var(--n));
+    }
+
+    /* Technical Skills alternating showcase panels (matching Slide 6 format) */
+    .sk-panel {
+      position: relative;
+      width: 100%;
+      min-height: calc(258 * var(--n));
+      padding: calc(26 * var(--n)) calc(28 * var(--n));
+      background:
+        radial-gradient(circle at 85% 18%, rgba(159, 216, 191, 0.14) 0%, transparent 55%),
+        linear-gradient(150deg, #0b2f20 0%, #11402c 62%, #1a5a40 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .sk-panel-num {
+      position: absolute;
+      right: calc(18 * var(--n));
+      bottom: calc(-14 * var(--n));
+      font-family: 'Anton', sans-serif;
+      font-size: calc(120 * var(--n));
+      line-height: 0.9;
+      color: rgba(207, 238, 224, 0.08);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sk-panel-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: calc(14 * var(--n));
+      transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .nt-story-card:hover .sk-panel-inner {
+      transform: translateY(-2px);
+    }
+
+    .sk-kicker {
+      font-size: calc(10.5 * var(--n));
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9fd8bf;
+    }
+
+    .sk-headline {
+      margin: calc(4 * var(--n)) 0 0;
+      font-size: calc(25 * var(--n));
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .sk-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(7 * var(--n));
+    }
+
+    .sk-tag {
+      padding: calc(5 * var(--n)) calc(10 * var(--n));
+      border-radius: calc(6 * var(--n));
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(159, 216, 191, 0.28);
+      font-size: calc(11.4 * var(--n));
+      font-weight: 600;
+      color: #eaf7f1;
+    }
+
+    .sk-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(2 * var(--n));
+    }
+
+    .sk-list .s-item {
+      padding: calc(9 * var(--n)) 0;
+    }
+
+    .sk-list .s-item-title {
+      font-size: calc(15 * var(--n));
+    }
+
+    .sk-list .s-item-sub {
+      font-size: calc(12.2 * var(--n));
+      margin-top: calc(2.5 * var(--n));
+    }
+
+    .sk-list .s-item-pill {
+      font-size: calc(10.4 * var(--n));
+      padding: calc(2.5 * var(--n)) calc(8 * var(--n));
+    }
+
+    .sk-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(9 * var(--n));
+      margin-top: calc(4 * var(--n));
+    }
+
+    .sk-chips .chip.light {
+      padding: calc(11 * var(--n)) calc(12 * var(--n));
+      font-size: calc(13 * var(--n));
+      border-radius: calc(7 * var(--n));
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .sk-ai-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: calc(14 * var(--n));
+      margin-top: calc(6 * var(--n));
+    }
+
+    .sk-ai-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(159, 216, 191, 0.24);
+      border-radius: calc(9 * var(--n));
+      padding: calc(13 * var(--n)) calc(15 * var(--n));
+      display: flex;
+      flex-direction: column;
+      gap: calc(5 * var(--n));
+    }
+
+    .sk-ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(6 * var(--n));
+    }
+
+    .sk-ai-head strong {
+      font-size: calc(14.5 * var(--n));
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sk-ai-item span {
+      font-size: calc(9.8 * var(--n));
+      font-weight: 700;
+      padding: calc(2 * var(--n)) calc(7 * var(--n));
+      border-radius: 999px;
+      background: rgba(159, 216, 191, 0.16);
+      color: #cfeee0;
+      white-space: nowrap;
+    }
+
+    .sk-ai-item p {
+      margin: 0;
+      font-size: calc(12 * var(--n));
+      line-height: 1.44;
+      color: #dceee5;
+      font-weight: 500;
     }
 
     .screen::after {
@@ -1765,21 +1867,28 @@
       .cs-desc { font-size: 12.2px; }
       .cs-tag { font-size: 9.5px; padding: 3px 7px; }
       .cs-link { font-size: 11px; padding: 6px 11px; border-radius: 5px; }
-      .fs-skills-grid { grid-template-columns: 1fr; gap: 12px; flex: none; }
-      .fs-skills-grid .slide-col { gap: 12px; }
-      .fs-skills-grid .scard { padding: 14px 16px; border-radius: 10px; }
-      .fs-skills-grid .scard-k { font-size: 10.5px; margin-bottom: 8px; }
-      .fs-skills-grid .s-item { padding: 10px 0; }
-      .fs-skills-grid .s-item-title { font-size: 14.5px; }
-      .fs-skills-grid .s-item-sub { font-size: 12px; margin-top: 3px; }
-      .fs-skills-grid .s-item-pill { font-size: 10px; padding: 2px 8px; }
-      .fs-skills-grid .chip-grid { gap: 8px; }
-      .fs-skills-grid .chip { padding: 10px 12px; font-size: 12.5px; }
       .nt-stories { gap: 14px; }
       .nt-story-card,
       .nt-story-card.reverse { grid-template-columns: 1fr; border-left: 4px solid #11402c; border-right: 1px solid #d6e3dc; border-radius: 10px; }
-      .nt-story-card.reverse .nt-story-media { order: -1; }
+      .nt-story-card.reverse .nt-story-media,
+      .nt-story-card.reverse .sk-panel { order: -1; }
       .nt-story-media { height: 210px; }
+      .sk-panel { min-height: 175px; padding: 18px; }
+      .sk-panel-num { font-size: 86px; right: 14px; bottom: -10px; }
+      .sk-kicker { font-size: 10px; }
+      .sk-headline { font-size: 20px; }
+      .sk-tags { gap: 6px; }
+      .sk-tag { padding: 4px 8px; font-size: 11px; border-radius: 5px; }
+      .sk-list .s-item { padding: 8px 0; }
+      .sk-list .s-item-title { font-size: 13.8px; }
+      .sk-list .s-item-sub { font-size: 11.8px; }
+      .sk-list .s-item-pill { font-size: 10px; padding: 2px 7px; }
+      .sk-chips { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sk-chips .chip.light { padding: 9px 10px; font-size: 12px; }
+      .sk-ai-grid { grid-template-columns: 1fr; gap: 10px; }
+      .sk-ai-item { padding: 12px; border-radius: 8px; }
+      .sk-ai-head strong { font-size: 13.8px; }
+      .sk-ai-item p { font-size: 12px; }
       .nt-story-body { padding: 14px 16px; gap: 7px; }
       .nt-step { font-size: 10px; }
       .nt-pill { font-size: 10px; padding: 3px 8px; }
@@ -1793,8 +1902,11 @@
     @media (max-width: 1024px) and (min-width: 821px) {
       .nt-story-card,
       .nt-story-card.reverse { grid-template-columns: 1fr; border-left: 5px solid #11402c; border-right: 1px solid #d6e3dc; }
-      .nt-story-card.reverse .nt-story-media { order: -1; }
+      .nt-story-card.reverse .nt-story-media,
+      .nt-story-card.reverse .sk-panel { order: -1; }
       .nt-story-media { height: calc(260 * var(--n)); }
+      .sk-panel { min-height: calc(190 * var(--n)); }
+      .sk-ai-grid { grid-template-columns: 1fr; }
     }
 
     /* Reduced Motion */
@@ -1900,7 +2012,7 @@
 
       <!-- Fullscreen Stages (no laptop frame) -->
       <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
-      <section class="spotlight-stage" id="skillsStage" aria-label="Technical Skills and Tools"></section>
+      <section class="spotlight-stage scrollable" id="skillsStage" aria-label="Technical Skills and Tools"></section>
       <section class="spotlight-stage scrollable" id="nativeStage" aria-label="My Native Town"></section>
 
       <!-- Prev / Next Case Buttons -->
@@ -2256,13 +2368,13 @@
         </div>
       `;
 
-      // Populate Fullscreen Technical Skills & Tools stage (enlarged format matching Slide 4)
+      // Populate Slide 5: TECHNICAL SKILLS & TOOLS in Slide 6 alternating scrollable format
       skillsStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
             <span class="slide-badge">05 \u2014 SKILLS &amp; TOOLS</span>
             <div>
-              <h3 class="slide-h">Technical Skills &amp; Tools</h3>
+              <h3 class="slide-h">TECHNICAL SKILLS &amp; TOOLS</h3>
               <div class="slide-sub">Core Programming, Full-Stack Engineering &amp; Developer Workflow</div>
             </div>
           </div>
@@ -2271,61 +2383,124 @@
             Technical Stack
           </div>
         </div>
-        <div class="fs-skills-grid">
-          <div class="slide-col">
-            <div class="scard" style="flex:1">
-              <div class="scard-k">Programming Languages</div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">C Programming</span>
-                  <span class="s-item-pill">Core</span>
+        <div class="nt-stories">
+          <article class="nt-story-card nt-reveal">
+            <div class="sk-panel">
+              <div class="sk-panel-num">01</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Core Programming</div>
+                  <h4 class="sk-headline">C \u2022 Python \u2022 Java</h4>
                 </div>
-                <div class="s-item-sub">Memory fundamentals, structured logic &amp; algorithmic problem solving.</div>
-              </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">Python</span>
-                  <span class="s-item-pill">Proficient</span>
+                <div class="sk-tags">
+                  <span class="sk-tag">Memory &amp; Logic</span>
+                  <span class="sk-tag">Automation</span>
+                  <span class="sk-tag">DSA &amp; OOP</span>
                 </div>
-                <div class="s-item-sub">Backend scripting, automation workflows &amp; Generative AI pipelines.</div>
-              </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">Java with Data Structures</span>
-                  <span class="s-item-pill">DSA / OOP</span>
-                </div>
-                <div class="s-item-sub">Object-oriented design, collections &amp; foundational algorithms.</div>
               </div>
             </div>
-            <div class="scard" style="flex:1">
-              <div class="scard-k">Web &amp; Full-Stack Frameworks</div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">HTML5 / CSS3</span>
-                  <span class="s-item-pill">UI Architecture</span>
-                </div>
-                <div class="s-item-sub">Semantic markup, responsive grid layouts &amp; custom motion systems.</div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">01 \u2014 Languages</span>
+                <span class="nt-pill">Computer Science Core</span>
               </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">JavaScript / TypeScript</span>
-                  <span class="s-item-pill">Frontend Logic</span>
+              <h4 class="nt-story-title">Programming Languages</h4>
+              <div class="sk-list">
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">C Programming</span>
+                    <span class="s-item-pill">Core</span>
+                  </div>
+                  <div class="s-item-sub">Memory fundamentals, structured logic &amp; algorithmic problem solving.</div>
                 </div>
-                <div class="s-item-sub">Interactive interfaces, async data flows &amp; type-safe components.</div>
-              </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">React &amp; Python / Django</span>
-                  <span class="s-item-pill">Full Stack</span>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">Python</span>
+                    <span class="s-item-pill">Proficient</span>
+                  </div>
+                  <div class="s-item-sub">Backend scripting, automation workflows &amp; Generative AI pipelines.</div>
                 </div>
-                <div class="s-item-sub">Modern component UIs, MVC architecture &amp; REST backend services.</div>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">Java with Data Structures</span>
+                    <span class="s-item-pill">DSA / OOP</span>
+                  </div>
+                  <div class="s-item-sub">Object-oriented architecture, collections &amp; foundational algorithms.</div>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="slide-col">
-            <div class="scard" style="flex:0.9">
-              <div class="scard-k">Developer Tools &amp; Platforms</div>
-              <div class="chip-grid">
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">02 \u2014 Web Engineering</span>
+                <span class="nt-pill">Full-Stack Frameworks</span>
+              </div>
+              <h4 class="nt-story-title">Web &amp; Full-Stack Stack</h4>
+              <div class="sk-list">
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">HTML5 / CSS3</span>
+                    <span class="s-item-pill">UI Architecture</span>
+                  </div>
+                  <div class="s-item-sub">Semantic markup, responsive layouts &amp; custom CSS motion systems.</div>
+                </div>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">JavaScript / TypeScript</span>
+                    <span class="s-item-pill">Frontend Logic</span>
+                  </div>
+                  <div class="s-item-sub">Interactive interfaces, async data flows &amp; type-safe components.</div>
+                </div>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">React &amp; Python / Django</span>
+                    <span class="s-item-pill">Full Stack</span>
+                  </div>
+                  <div class="s-item-sub">Modern component UIs, MVC architecture &amp; database-backed web apps.</div>
+                </div>
+              </div>
+            </div>
+            <div class="sk-panel">
+              <div class="sk-panel-num">02</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Web Architecture</div>
+                  <h4 class="sk-headline">React \u2022 Django \u2022 TS</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">HTML5 / CSS3</span>
+                  <span class="sk-tag">TypeScript</span>
+                  <span class="sk-tag">MVC Backend</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="sk-panel">
+              <div class="sk-panel-num">03</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Workflow &amp; Tooling</div>
+                  <h4 class="sk-headline">Git \u2022 Supabase \u2022 VS Code</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">Version Control</span>
+                  <span class="sk-tag">Vercel Ship</span>
+                  <span class="sk-tag">SQL Databases</span>
+                </div>
+              </div>
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">03 \u2014 Environment</span>
+                <span class="nt-pill">Developer Platforms</span>
+              </div>
+              <h4 class="nt-story-title">Developer Tools &amp; Platforms</h4>
+              <p class="nt-story-desc">Daily tooling for clean version control, structured relational storage, fast local authoring, and production cloud deployment.</p>
+              <div class="sk-chips">
                 <div class="chip light">Git</div>
                 <div class="chip light">GitHub</div>
                 <div class="chip light">Supabase</div>
@@ -2334,35 +2509,42 @@
                 <div class="chip light">VS Code</div>
               </div>
             </div>
-            <div class="scard dark" style="flex:1.1">
-              <div class="scard-k">AI &amp; Creative Automation Tools</div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">Generative AI (LLMs)</span>
-                  <span class="s-item-pill">Applied AI</span>
+          </article>
+
+          <section class="nt-identity-card nt-reveal" aria-label="AI and Creative Automation Stack">
+            <div class="nt-story-meta">
+              <span class="nt-step">04 \u2014 Emerging Tech &amp; Media</span>
+              <span class="nt-pill">AI &amp; Automation Stack</span>
+            </div>
+            <h4 class="nt-story-title">AI &amp; CREATIVE AUTOMATION TOOLS</h4>
+            <div class="sk-ai-grid">
+              <div class="sk-ai-item">
+                <div class="sk-ai-head">
+                  <strong>Generative AI (LLMs)</strong>
+                  <span>Applied AI</span>
                 </div>
-                <div class="s-item-sub">Multilingual chatbots, prompt engineering &amp; intelligent campus guidance.</div>
+                <p>Multilingual chatbots, prompt engineering &amp; intelligent campus guidance.</p>
               </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">Automation &amp; AI Applications</span>
-                  <span class="s-item-pill">Workflows</span>
+              <div class="sk-ai-item">
+                <div class="sk-ai-head">
+                  <strong>Automation &amp; AI Apps</strong>
+                  <span>Workflows</span>
                 </div>
-                <div class="s-item-sub">Automated data pipelines &amp; AI-powered service tooling.</div>
+                <p>Automated data pipelines &amp; database-backed software tooling.</p>
               </div>
-              <div class="s-item">
-                <div class="s-item-row">
-                  <span class="s-item-title">AI Video Creation</span>
-                  <span class="s-item-pill">Production</span>
+              <div class="sk-ai-item">
+                <div class="sk-ai-head">
+                  <strong>AI Video Creation</strong>
+                  <span>Production</span>
                 </div>
-                <div class="s-item-sub">Commercial jewelry ads, animated YouTube stories &amp; engineering workflow reels.</div>
+                <p>Commercial jewelry ads, YouTube kids storytelling &amp; engineering reels.</p>
               </div>
             </div>
-          </div>
+          </section>
         </div>
         <div class="slide-foot">
           <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
-          <span>Next Page: 06 \u2014 Native Town \u2192</span>
+          <span>Next Page: 06 \u2014 My Native Town \u2192</span>
         </div>
       `;
 
@@ -2439,43 +2621,54 @@
         </div>
       `;
 
-      // Smooth scroll-reveal animation inside scrollable Native Town stage
-      const ntReveals = Array.from(nativeStage.querySelectorAll('.nt-reveal'));
-      const ntObserver = 'IntersectionObserver' in window
-        ? new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) entry.target.classList.add('in');
-            });
-          }, { root: nativeStage, threshold: 0.08 })
-        : null;
-      ntReveals.forEach((el) => {
-        if (RM || !ntObserver) el.classList.add('in');
-        else ntObserver.observe(el);
-      });
-
-      function syncNativeReveals(stagger = false) {
-        const box = nativeStage.getBoundingClientRect();
-        let delay = 0;
-        ntReveals.forEach((el) => {
-          if (el.classList.contains('in')) return;
-          if (RM) {
-            el.classList.add('in');
-            return;
-          }
-          const r = el.getBoundingClientRect();
-          if (r.top < box.bottom - 20) {
-            if (stagger) {
-              const d = delay;
-              delay += 80;
-              setTimeout(() => el.classList.add('in'), d);
-            } else {
-              el.classList.add('in');
-            }
-          }
+      // Shared scroll-reveal helper for scrollable Slide 5 & Slide 6 stages
+      function setupScrollReveals(stageEl) {
+        const items = Array.from(stageEl.querySelectorAll('.nt-reveal'));
+        const obs = 'IntersectionObserver' in window
+          ? new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('in');
+              });
+            }, { root: stageEl, threshold: 0.08 })
+          : null;
+        items.forEach((el) => {
+          if (RM || !obs) el.classList.add('in');
+          else obs.observe(el);
         });
+        function sync(stagger = false) {
+          const box = stageEl.getBoundingClientRect();
+          let delay = 0;
+          items.forEach((el) => {
+            if (el.classList.contains('in')) return;
+            if (RM) {
+              el.classList.add('in');
+              return;
+            }
+            const r = el.getBoundingClientRect();
+            if (r.top < box.bottom - 20) {
+              if (stagger) {
+                const d = delay;
+                delay += 80;
+                setTimeout(() => el.classList.add('in'), d);
+              } else {
+                el.classList.add('in');
+              }
+            }
+          });
+        }
+        stageEl.addEventListener('scroll', () => sync(false), { passive: true });
+        return {
+          resetAndReveal(delayMs) {
+            items.forEach((el) => { if (!RM) el.classList.remove('in'); });
+            setTimeout(() => sync(true), dur(delayMs + 160));
+          }
+        };
       }
 
-      nativeStage.addEventListener('scroll', () => syncNativeReveals(false), { passive: true });
+      const revealControllers = new Map([
+        [skillsStage, setupScrollReveals(skillsStage)],
+        [nativeStage, setupScrollReveals(nativeStage)]
+      ]);
 
       function activateFullPanel(idx, delayMs = 0) {
         Object.entries(fullStages).forEach(([k, el]) => {
@@ -2489,10 +2682,8 @@
         const target = fullStages[idx];
         if (!target) return;
         target.scrollTop = 0;
-        if (target === nativeStage) {
-          ntReveals.forEach((el) => { if (!RM) el.classList.remove('in'); });
-          setTimeout(() => syncNativeReveals(true), dur(delayMs + 160));
-        }
+        const ctrl = revealControllers.get(target);
+        if (ctrl) ctrl.resetAndReveal(delayMs);
         target.getAnimations().forEach((a) => a.cancel());
         target.animate(
           [{ opacity: 0, transform: 'scale(0.88)' }, { opacity: 1, transform: 'scale(1)' }],
