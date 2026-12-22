@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MIDUN — Motion Design Portfolio</title>
+  <title>MIDUN — Portfolio</title>
   <script>document.documentElement.classList.add('js');</script>
   <style>
     /* Self-hosted latin woff2 fonts (embedded as base64 data URIs) */
@@ -246,25 +246,6 @@
       font-size: 300px;
       letter-spacing: 6px;
       fill: url(#wmGrad);
-    }
-
-    /* Handwriting "motion-design" (z 6) */
-    .script {
-      position: absolute;
-      top: 148px;
-      left: 70px;
-      font-family: 'Caveat Brush', cursive;
-      font-weight: 400;
-      font-size: 82px;
-      line-height: 1;
-      color: #fff;
-      letter-spacing: -0.5px;
-      transform: rotate(-8deg);
-      transform-origin: 0 50%;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, .18);
-      z-index: 6;
-      white-space: nowrap;
-      pointer-events: none;
     }
 
     /* Lanyard Badge (z 5) */
@@ -727,7 +708,6 @@
       }
 
       .frame svg.wm,
-      .frame .script,
       .frame .badge {
         display: none;
       }
@@ -775,24 +755,6 @@
         font-size: 300px;
         letter-spacing: 6px;
         fill: url(#mWmGrad);
-      }
-
-      /* Mobile Handwriting */
-      .m-script {
-        position: absolute;
-        right: 6vw;
-        top: calc(12px + 96 * var(--n) + 14vw);
-        font-family: 'Caveat Brush', cursive;
-        font-weight: 400;
-        font-size: 15vw;
-        line-height: 1;
-        color: #fff;
-        letter-spacing: -0.5px;
-        transform: rotate(-7deg);
-        transform-origin: 100% 50%;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, .2);
-        white-space: nowrap;
-        pointer-events: none;
       }
 
       /* Mobile Lanyard Badge */
@@ -975,9 +937,6 @@
         <div class="hit" id="badgeHit"></div>
       </div>
 
-      <!-- Handwriting script -->
-      <div class="script pre" id="script">motion-design</div>
-
       <!-- Kling 3.0 transition video -->
       <video class="trans" id="trans" muted playsinline preload="auto"></video>
 
@@ -1011,7 +970,6 @@
         </defs>
         <text x="20" y="222" textLength="1400" lengthAdjust="spacingAndGlyphs">MIDUN</text>
       </svg>
-      <div class="m-script m-only pre" id="mScript">motion-design</div>
       <div class="m-badge m-only pre" id="mBadgeBox"></div>
 
       <!-- Case Ticket -->
@@ -1103,7 +1061,6 @@
       const badgeImg = document.getElementById('badgeImg');
       const badgePh = document.getElementById('badgePh');
       const badgeHit = document.getElementById('badgeHit');
-      const scriptEl = document.getElementById('script');
       const trans = document.getElementById('trans');
       const caseplate = document.getElementById('caseplate');
       const screen = document.getElementById('screen');
@@ -1116,7 +1073,6 @@
       const linkDiscuss = document.getElementById('linkDiscuss');
       const logoBtn = document.getElementById('logoBtn');
       const mWm = document.getElementById('mWm');
-      const mScript = document.getElementById('mScript');
       const mBadgeBox = document.getElementById('mBadgeBox');
       const ticket = document.getElementById('ticket');
       const ticketTitle = document.getElementById('ticketTitle');
@@ -1237,8 +1193,6 @@
         badge.style.left = Math.min(986, vr - pad - 417) + 'px';
         const vb = Math.min(810, (H - y) / s);
         badge.style.top = Math.min(-165, vb - 56 / s - 935) + 'px';
-
-        scriptEl.style.left = vl + pad + 70 + 'px';
       }
 
       function place(m) {
@@ -1365,25 +1319,6 @@
             );
           });
 
-          // Script (desktop + mobile)
-          scriptEl.classList.remove('pre');
-          scriptEl.animate(
-            [
-              { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-              { opacity: 1, clipPath: 'inset(0 0 0 0)' }
-            ],
-            { duration: 900, delay: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }
-          );
-
-          mScript.classList.remove('pre');
-          mScript.animate(
-            [
-              { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-              { opacity: 1, clipPath: 'inset(0 0 0 0)' }
-            ],
-            { duration: 900, delay: 1050, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }
-          );
-
           // Badge drops in on strap and settles
           badge.classList.remove('pre');
           const bDrop = badge.animate(
@@ -1439,15 +1374,6 @@
           );
         });
 
-        [scriptEl, mScript].forEach((el) => {
-          el.getAnimations().forEach((a) => a.cancel());
-          el.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: d,
-            easing: EOut,
-            fill: 'forwards'
-          });
-        });
-
         badge.getAnimations().forEach((a) => a.cancel());
         badge.animate(
           [
@@ -1475,17 +1401,6 @@
           el.animate(
             [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
             { duration: d, easing: E, fill: 'forwards' }
-          );
-        });
-
-        [scriptEl, mScript].forEach((el) => {
-          el.getAnimations().forEach((a) => a.cancel());
-          el.animate(
-            [
-              { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-              { opacity: 1, clipPath: 'inset(0 0 0 0)' }
-            ],
-            { duration: dur(700), delay: dur(250), easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }
           );
         });
 
