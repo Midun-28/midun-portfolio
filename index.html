@@ -1029,17 +1029,21 @@
       padding: calc(2.5 * var(--n)) calc(8 * var(--n));
     }
 
+    #skillsStage .sk-panel {
+      min-height: calc(184 * var(--n));
+    }
+
     .sk-chips {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: calc(9 * var(--n));
-      margin-top: calc(4 * var(--n));
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8.5 * var(--n));
+      margin-top: calc(6 * var(--n));
     }
 
     .sk-chips .chip.light {
-      padding: calc(11 * var(--n)) calc(12 * var(--n));
-      font-size: calc(13 * var(--n));
-      border-radius: calc(7 * var(--n));
+      padding: calc(9 * var(--n)) calc(15 * var(--n));
+      font-size: calc(13.2 * var(--n));
+      border-radius: calc(8 * var(--n));
       text-align: center;
       font-weight: 700;
     }
@@ -2131,8 +2135,8 @@
       .sk-list .s-item-title { font-size: 13.8px; }
       .sk-list .s-item-sub { font-size: 11.8px; }
       .sk-list .s-item-pill { font-size: 10px; padding: 2px 7px; }
-      .sk-chips { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .sk-chips .chip.light { padding: 9px 10px; font-size: 12px; }
+      .sk-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .sk-chips .chip.light { padding: 8px 12px; font-size: 12px; }
       .sk-ai-grid { grid-template-columns: 1fr; gap: 10px; }
       .sk-ai-item { padding: 12px; border-radius: 8px; }
       .sk-ai-head strong { font-size: 13.8px; }
@@ -2491,9 +2495,9 @@
         },
         {
           title: 'SKILLS',
-          rows: ['PYTHON / JAVA / REACT', 'GEN AI + DJANGO', 'GIT / GITHUB / SUPABASE'],
+          rows: ['JAVA / PYTHON / C', 'REACT / NODE / DJANGO', 'AI / ML + MONGODB / SQL'],
           key: '// skills & tools',
-          text: '\u2014 programming languages, full-stack web frameworks, AI tools, and developer workflow.',
+          text: '\u2014 structured stack across languages, frontend, backend, databases, AI/ML, and developer tools.',
           isFull: true
         },
         {
@@ -2871,7 +2875,7 @@
           <div class="slide-top-l">
             <div>
               <h3 class="slide-h">TECHNICAL SKILLS &amp; TOOLS</h3>
-              <div class="slide-sub">Core Programming, Full-Stack Engineering &amp; Developer Workflow</div>
+              <div class="slide-sub">Languages, Full-Stack Engineering, Databases, AI &amp; Developer Workflow</div>
             </div>
           </div>
           <div class="slide-meta">
@@ -2885,44 +2889,27 @@
               <div class="sk-panel-num">01</div>
               <div class="sk-panel-inner">
                 <div>
-                  <div class="sk-kicker">Core Programming</div>
-                  <h4 class="sk-headline">C \u2022 Python \u2022 Java</h4>
+                  <div class="sk-kicker">Core Foundations</div>
+                  <h4 class="sk-headline">Java \u00b7 Python \u00b7 C</h4>
                 </div>
                 <div class="sk-tags">
-                  <span class="sk-tag">Memory &amp; Logic</span>
+                  <span class="sk-tag">OOP &amp; DSA</span>
                   <span class="sk-tag">Automation</span>
-                  <span class="sk-tag">DSA &amp; OOP</span>
+                  <span class="sk-tag">Memory Logic</span>
                 </div>
               </div>
             </div>
             <div class="nt-story-body">
               <div class="nt-story-meta">
-                <span class="nt-step">01 \u2014 Languages</span>
-                <span class="nt-pill">Computer Science Core</span>
+                <span class="nt-step">01 \u2014 Programming Languages</span>
+                <span class="nt-pill">Core Languages</span>
               </div>
               <h4 class="nt-story-title">Programming Languages</h4>
-              <div class="sk-list">
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">C Programming</span>
-                    <span class="s-item-pill">Core</span>
-                  </div>
-                  <div class="s-item-sub">Memory fundamentals, structured logic &amp; algorithmic problem solving.</div>
-                </div>
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">Python</span>
-                    <span class="s-item-pill">Proficient</span>
-                  </div>
-                  <div class="s-item-sub">Backend scripting, automation workflows &amp; Generative AI pipelines.</div>
-                </div>
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">Java with Data Structures</span>
-                    <span class="s-item-pill">DSA / OOP</span>
-                  </div>
-                  <div class="s-item-sub">Object-oriented architecture, collections &amp; foundational algorithms.</div>
-                </div>
+              <p class="nt-story-desc">Object-oriented design, data structures, backend scripting, and foundational problem solving across Java, Python, and C.</p>
+              <div class="sk-chips">
+                <div class="chip light">Java</div>
+                <div class="chip light">Python</div>
+                <div class="chip light">C</div>
               </div>
             </div>
           </article>
@@ -2930,45 +2917,29 @@
           <article class="nt-story-card reverse nt-reveal">
             <div class="nt-story-body">
               <div class="nt-story-meta">
-                <span class="nt-step">02 \u2014 Web Engineering</span>
-                <span class="nt-pill">Full-Stack Frameworks</span>
+                <span class="nt-step">02 \u2014 Frontend Development</span>
+                <span class="nt-pill">Client Architecture</span>
               </div>
-              <h4 class="nt-story-title">Web &amp; Full-Stack Stack</h4>
-              <div class="sk-list">
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">HTML5 / CSS3</span>
-                    <span class="s-item-pill">UI Architecture</span>
-                  </div>
-                  <div class="s-item-sub">Semantic markup, responsive layouts &amp; custom CSS motion systems.</div>
-                </div>
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">JavaScript / TypeScript</span>
-                    <span class="s-item-pill">Frontend Logic</span>
-                  </div>
-                  <div class="s-item-sub">Interactive interfaces, async data flows &amp; type-safe components.</div>
-                </div>
-                <div class="s-item">
-                  <div class="s-item-row">
-                    <span class="s-item-title">React &amp; Python / Django</span>
-                    <span class="s-item-pill">Full Stack</span>
-                  </div>
-                  <div class="s-item-sub">Modern component UIs, MVC architecture &amp; database-backed web apps.</div>
-                </div>
+              <h4 class="nt-story-title">Frontend Development</h4>
+              <p class="nt-story-desc">Responsive semantic layouts, interactive UI engineering, custom CSS motion, and component-driven interfaces with React.js.</p>
+              <div class="sk-chips">
+                <div class="chip light">HTML5</div>
+                <div class="chip light">CSS3</div>
+                <div class="chip light">JavaScript</div>
+                <div class="chip light">React.js</div>
               </div>
             </div>
             <div class="sk-panel">
               <div class="sk-panel-num">02</div>
               <div class="sk-panel-inner">
                 <div>
-                  <div class="sk-kicker">Web Architecture</div>
-                  <h4 class="sk-headline">React \u2022 Django \u2022 TS</h4>
+                  <div class="sk-kicker">Interface Craft</div>
+                  <h4 class="sk-headline">HTML5 \u00b7 CSS3 \u00b7 JS \u00b7 React.js</h4>
                 </div>
                 <div class="sk-tags">
-                  <span class="sk-tag">HTML5 / CSS3</span>
-                  <span class="sk-tag">TypeScript</span>
-                  <span class="sk-tag">MVC Backend</span>
+                  <span class="sk-tag">Responsive UI</span>
+                  <span class="sk-tag">Components</span>
+                  <span class="sk-tag">Motion Systems</span>
                 </div>
               </div>
             </div>
@@ -2979,64 +2950,123 @@
               <div class="sk-panel-num">03</div>
               <div class="sk-panel-inner">
                 <div>
-                  <div class="sk-kicker">Workflow &amp; Tooling</div>
-                  <h4 class="sk-headline">Git \u2022 Supabase \u2022 VS Code</h4>
+                  <div class="sk-kicker">Server &amp; APIs</div>
+                  <h4 class="sk-headline">Node.js \u00b7 Express.js \u00b7 Django</h4>
                 </div>
                 <div class="sk-tags">
-                  <span class="sk-tag">Version Control</span>
-                  <span class="sk-tag">Vercel Ship</span>
-                  <span class="sk-tag">SQL Databases</span>
+                  <span class="sk-tag">REST APIs</span>
+                  <span class="sk-tag">Routing</span>
+                  <span class="sk-tag">MVC Backend</span>
                 </div>
               </div>
             </div>
             <div class="nt-story-body">
               <div class="nt-story-meta">
-                <span class="nt-step">03 \u2014 Environment</span>
-                <span class="nt-pill">Developer Platforms</span>
+                <span class="nt-step">03 \u2014 Backend Development</span>
+                <span class="nt-pill">Server Engineering</span>
               </div>
-              <h4 class="nt-story-title">Developer Tools &amp; Platforms</h4>
-              <p class="nt-story-desc">Daily tooling for clean version control, structured relational storage, fast local authoring, and production cloud deployment.</p>
+              <h4 class="nt-story-title">Backend Development</h4>
+              <p class="nt-story-desc">Building structured API endpoints, server middleware, authentication flows, and scalable web services with Node.js, Express.js, and Django.</p>
               <div class="sk-chips">
-                <div class="chip light">Git</div>
-                <div class="chip light">GitHub</div>
-                <div class="chip light">Supabase</div>
-                <div class="chip light">SQL &amp; Databases</div>
-                <div class="chip light">Vercel Deployment</div>
-                <div class="chip light">VS Code</div>
+                <div class="chip light">Node.js</div>
+                <div class="chip light">Express.js</div>
+                <div class="chip light">Django</div>
               </div>
             </div>
           </article>
 
-          <section class="nt-identity-card nt-reveal" aria-label="AI and Creative Automation Stack">
-            <div class="nt-story-meta">
-              <span class="nt-step">04 \u2014 Emerging Tech &amp; Media</span>
-              <span class="nt-pill">AI &amp; Automation Stack</span>
-            </div>
-            <h4 class="nt-story-title">AI &amp; CREATIVE AUTOMATION TOOLS</h4>
-            <div class="sk-ai-grid">
-              <div class="sk-ai-item">
-                <div class="sk-ai-head">
-                  <strong>Generative AI (LLMs)</strong>
-                  <span>Applied AI</span>
-                </div>
-                <p>Multilingual chatbots, prompt engineering &amp; intelligent campus guidance.</p>
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">04 \u2014 Database Management</span>
+                <span class="nt-pill">Data Persistence</span>
               </div>
-              <div class="sk-ai-item">
-                <div class="sk-ai-head">
-                  <strong>Automation &amp; AI Apps</strong>
-                  <span>Workflows</span>
-                </div>
-                <p>Automated data pipelines &amp; database-backed software tooling.</p>
-              </div>
-              <div class="sk-ai-item">
-                <div class="sk-ai-head">
-                  <strong>AI Video Creation</strong>
-                  <span>Production</span>
-                </div>
-                <p>Commercial jewelry ads, YouTube kids storytelling &amp; engineering reels.</p>
+              <h4 class="nt-story-title">Database Management</h4>
+              <p class="nt-story-desc">Designing NoSQL document models, relational SQL schemas, and cloud-hosted backend storage with MongoDB, MySQL, and Supabase.</p>
+              <div class="sk-chips">
+                <div class="chip light">MongoDB</div>
+                <div class="chip light">MySQL</div>
+                <div class="chip light">Supabase</div>
               </div>
             </div>
-          </section>
+            <div class="sk-panel">
+              <div class="sk-panel-num">04</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Storage &amp; Queries</div>
+                  <h4 class="sk-headline">MongoDB \u00b7 MySQL \u00b7 Supabase</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">NoSQL</span>
+                  <span class="sk-tag">Relational SQL</span>
+                  <span class="sk-tag">Cloud DB</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nt-story-card nt-reveal">
+            <div class="sk-panel">
+              <div class="sk-panel-num">05</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Applied Intelligence</div>
+                  <h4 class="sk-headline">ML \u00b7 Gen AI \u00b7 LLMs</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">ML Workflows</span>
+                  <span class="sk-tag">LLM Integration</span>
+                  <span class="sk-tag">Prompt Craft</span>
+                </div>
+              </div>
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">05 \u2014 AI &amp; Machine Learning</span>
+                <span class="nt-pill">Intelligent Systems</span>
+              </div>
+              <h4 class="nt-story-title">AI &amp; Machine Learning</h4>
+              <p class="nt-story-desc">Developing applied machine learning solutions, Generative AI applications, LLM integrations, and structured prompt workflows.</p>
+              <div class="sk-chips">
+                <div class="chip light">Machine Learning</div>
+                <div class="chip light">Generative AI</div>
+                <div class="chip light">LLM Integration</div>
+                <div class="chip light">Prompt Engineering</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">06 \u2014 Developer Tools</span>
+                <span class="nt-pill">Build &amp; Ship</span>
+              </div>
+              <h4 class="nt-story-title">Developer Tools</h4>
+              <p class="nt-story-desc">Version control, collaborative branching, API endpoint testing, fast local editing, and production deployments using Git, GitHub, VS Code, Postman, and Vercel.</p>
+              <div class="sk-chips">
+                <div class="chip light">Git</div>
+                <div class="chip light">GitHub</div>
+                <div class="chip light">VS Code</div>
+                <div class="chip light">Postman</div>
+                <div class="chip light">Vercel</div>
+              </div>
+            </div>
+            <div class="sk-panel">
+              <div class="sk-panel-num">06</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Workflow &amp; Shipping</div>
+                  <h4 class="sk-headline">Git \u00b7 Postman \u00b7 Vercel</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">GitHub</span>
+                  <span class="sk-tag">VS Code</span>
+                  <span class="sk-tag">API Testing</span>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="slide-foot">
           <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
