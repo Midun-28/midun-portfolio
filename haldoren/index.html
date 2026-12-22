@@ -653,17 +653,18 @@
     /* Fullscreen Showcase Stage (Slide 4: Client Spotlights, no laptop frame) */
     .spotlight-stage {
       position: absolute;
-      left: 50%;
+      left: calc(206 * var(--n));
+      right: calc(286 * var(--n));
       top: calc(54 * var(--n));
       bottom: calc(16 * var(--n));
-      width: min(calc(100vw - 176 * var(--n)), calc(1360 * var(--n)));
-      transform: translateX(-50%);
+      width: auto;
+      transform: none;
       background: #f5f9f7;
       color: #0d1612;
       border: 1px solid #cfe0d7;
       border-radius: calc(14 * var(--n));
       box-shadow: 0 calc(26 * var(--n)) calc(64 * var(--n)) rgba(4, 24, 16, 0.42);
-      padding: calc(20 * var(--n)) calc(28 * var(--n));
+      padding: calc(20 * var(--n)) calc(26 * var(--n));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -677,20 +678,51 @@
       pointer-events: auto;
     }
 
-    body.is-full .ticket,
+    body.is-full .ticket {
+      right: calc(22 * var(--n));
+      top: calc(74 * var(--n));
+      width: calc(252 * var(--n));
+      height: calc(152 * var(--n));
+      padding: calc(20 * var(--n)) calc(24 * var(--n)) 0 calc(30 * var(--n));
+    }
+
+    body.is-full .ticket .hole {
+      width: calc(16 * var(--n));
+      height: calc(16 * var(--n));
+    }
+
+    body.is-full .ticket .hole.tl { top: calc(10 * var(--n)); left: calc(10 * var(--n)); }
+    body.is-full .ticket .hole.tr { top: calc(10 * var(--n)); right: calc(10 * var(--n)); }
+    body.is-full .ticket .hole.bl { bottom: calc(10 * var(--n)); left: calc(10 * var(--n)); }
+    body.is-full .ticket .hole.br { bottom: calc(10 * var(--n)); right: calc(10 * var(--n)); }
+
+    body.is-full .ticket.long-title h2 {
+      font-size: calc(24.5 * var(--n));
+    }
+
+    body.is-full .ticket .rows {
+      margin-top: calc(6 * var(--n));
+    }
+
+    body.is-full .ticket .rows > div {
+      font-size: calc(10.5 * var(--n));
+      padding: calc(3.5 * var(--n)) 0 calc(2.5 * var(--n));
+    }
+
     body.is-full .desc {
-      opacity: 0 !important;
-      pointer-events: none !important;
+      left: calc(24 * var(--n));
+      top: calc(230 * var(--n));
+      width: calc(166 * var(--n));
     }
 
     body.is-full .nav-case.prev {
-      left: calc(24 * var(--n));
-      bottom: calc(40 * var(--n));
+      left: calc(72 * var(--n));
+      bottom: calc(82 * var(--n));
     }
 
     body.is-full .nav-case.next {
-      right: calc(24 * var(--n));
-      bottom: calc(40 * var(--n));
+      right: calc(106 * var(--n));
+      bottom: calc(82 * var(--n));
     }
 
     .spotlight-stage .slide-top {
@@ -773,8 +805,8 @@
       border-radius: calc(10 * var(--n));
       overflow: hidden;
       display: grid;
-      grid-template-columns: calc(356 * var(--n)) 1fr;
-      height: calc(226 * var(--n));
+      grid-template-columns: 58% 1fr;
+      height: calc(210 * var(--n));
       box-shadow: 0 calc(3 * var(--n)) calc(12 * var(--n)) rgba(11, 47, 32, 0.05);
     }
 
@@ -819,7 +851,7 @@
 
     .cs-grid-vid .cs-thumb {
       width: 100%;
-      height: calc(254 * var(--n));
+      height: calc(242 * var(--n));
       overflow: hidden;
       background: #0d1612;
       border-bottom: 1px solid #d6e3dc;
@@ -1415,10 +1447,19 @@
       }
 
       /* Mobile Fullscreen Client Spotlights */
+      body.is-full .ticket,
+      body.is-full .desc {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+
       .spotlight-stage {
+        left: 4vw;
+        right: 4vw;
         top: calc(12px + 54 * var(--n));
         bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
-        width: 92vw;
+        width: auto;
+        transform: none;
         padding: 16px;
         border-radius: 12px;
         overflow-y: auto;
@@ -1433,6 +1474,7 @@
 
       body.is-full .nav-case.next {
         right: 6vw;
+        left: auto;
         bottom: calc(env(safe-area-inset-bottom, 0px) + 2.2vh);
       }
 
@@ -1894,7 +1936,7 @@
             </div>
           </div>
           <div class="slide-meta">
-            03 / 04 \u2022 Client Work<br>
+            Live Web &amp; AI Reels<br>
             5 Featured Deliveries
           </div>
         </div>
@@ -2446,7 +2488,7 @@
         const newSlide = slides[nextIdx];
 
         if (!fromFull && toFull) {
-          // Slide 3 -> Slide 4: zoom closely into laptop screen, remove laptop format, present Client Spotlights clearly
+          // Slide 3 -> Slide 4: zoom closely into laptop screen, remove laptop format, keep ticket + desc side design
           caseOut();
           if (oldSlide) {
             oldSlide.style.pointerEvents = 'none';
@@ -2457,18 +2499,18 @@
             });
           }
 
-          await wait(dur(160));
+          await wait(dur(280));
           curCase = nextIdx;
+          document.body.classList.add('is-full');
           fillCase(nextIdx);
 
           root.style.setProperty('--glide', '0.78s');
           if (!RM) frame.classList.add('glide');
           place('full');
-          document.body.classList.add('is-full');
 
           screen.animate([{ opacity: 1 }, { opacity: 0 }], {
             duration: dur(360),
-            delay: dur(200),
+            delay: dur(160),
             easing: 'ease-out',
             fill: 'forwards'
           });
@@ -2476,11 +2518,13 @@
           spotlightStage.scrollTop = 0;
           spotlightStage.getAnimations().forEach((a) => a.cancel());
           spotlightStage.animate(
-            [{ opacity: 0, transform: 'translateX(-50%) scale(0.86)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)' }],
-            { duration: dur(640), delay: dur(220), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+            [{ opacity: 0, transform: 'scale(0.86)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: dur(640), delay: dur(180), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
           );
 
-          await wait(dur(860));
+          caseIn(nextIdx, true);
+
+          await wait(dur(960));
           busy = false;
           document.body.classList.remove('busy');
           frame.classList.remove('glide');
@@ -2488,14 +2532,15 @@
         }
 
         if (fromFull && !toFull) {
-          // Slide 4 -> Slide 3 or Slide 5: fade fullscreen panel out and pull camera back out to the laptop format
+          // Slide 4 -> Slide 3 or Slide 5: fade fullscreen panel + side ticket/desc out and pull camera back out to laptop
+          caseOut();
           spotlightStage.getAnimations().forEach((a) => a.cancel());
           spotlightStage.animate(
-            [{ opacity: 1, transform: 'translateX(-50%) scale(1)' }, { opacity: 0, transform: 'translateX(-50%) scale(0.88)' }],
+            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.88)' }],
             { duration: dur(320), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
           );
 
-          await wait(dur(240));
+          await wait(dur(340));
           document.body.classList.remove('is-full');
           curCase = nextIdx;
           fillCase(nextIdx);
@@ -2529,7 +2574,7 @@
 
           caseIn(nextIdx, true);
 
-          await wait(dur(800));
+          await wait(dur(820));
           busy = false;
           document.body.classList.remove('busy');
           frame.classList.remove('glide');
@@ -2582,15 +2627,14 @@
         document.body.classList.add('busy');
 
         const wasFull = document.body.classList.contains('is-full');
+        caseOut();
         if (wasFull) {
           spotlightStage.getAnimations().forEach((a) => a.cancel());
           spotlightStage.animate(
-            [{ opacity: 1, transform: 'translateX(-50%) scale(1)' }, { opacity: 0, transform: 'translateX(-50%) scale(0.9)' }],
+            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.9)' }],
             { duration: dur(280), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
           );
           document.body.classList.remove('is-full');
-        } else {
-          caseOut();
         }
         slides.forEach((s) => { if (s) s.style.pointerEvents = 'none'; });
         screen.animate([{ opacity: 1 }, { opacity: 0 }], {
