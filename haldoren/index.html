@@ -2392,6 +2392,7 @@
       </div>
 
       <!-- Fullscreen Stages (no laptop frame) -->
+      <section class="spotlight-stage scrollable" id="aboutStage" aria-label="About Me"></section>
       <section class="spotlight-stage scrollable" id="projectsStage" aria-label="Featured Builds and Projects"></section>
       <section class="spotlight-stage scrollable" id="spotlightStage" aria-label="Client Spotlights"></section>
       <section class="spotlight-stage scrollable" id="skillsStage" aria-label="Technical Skills and Tools"></section>
@@ -2454,56 +2455,7 @@
           rows: ['MIDUN D // CSE', 'DR. N.G.P.I.T', '2024 \u2013 2028'],
           key: '// about me',
           text: '\u2014 computer science student focused on generative AI, full-stack systems, and software craft.',
-          html: `
-            <div class="slide-top">
-              <div class="slide-top-l">
-                <div>
-                  <h3 class="slide-h">MIDUN D</h3>
-                  <div class="slide-sub">Computer Science Engineering Student \u2022 Coimbatore</div>
-                </div>
-              </div>
-              <div class="slide-meta">
-                linkedin.com/in/midund<br>
-                github.com/Midun-28
-              </div>
-            </div>
-            <div class="slide-grid" style="grid-template-columns:1fr">
-              <div class="slide-col" style="gap:14px">
-                <div class="scard" style="padding:20px 22px">
-                  <div class="scard-k">Career Objective</div>
-                  <p style="font-size:13.8px;line-height:1.58">Motivated and enthusiastic Computer Science Engineering student with foundational knowledge in Python, Java, and automation. Interested in Generative AI and software development, seeking opportunities to apply technical skills, learn continuously, and contribute to building innovative technology solutions.</p>
-                </div>
-                <div class="scard" style="flex:1;padding:20px 22px;display:flex;flex-direction:column;justify-content:center">
-                  <div class="scard-k" style="margin-bottom:10px">Education</div>
-                  <div class="s-item" style="padding:12px 0">
-                    <div class="s-item-row">
-                      <span class="s-item-title" style="font-size:14.2px">B.E. Computer Science Engineering</span>
-                      <span class="s-item-pill">2024 \u2013 2028 \u2022 CGPA 7.7</span>
-                    </div>
-                    <div class="s-item-sub" style="font-size:12.5px">Dr. N.G.P Institute of Technology, Coimbatore</div>
-                  </div>
-                  <div class="s-item" style="padding:12px 0">
-                    <div class="s-item-row">
-                      <span class="s-item-title" style="font-size:14.2px">Higher Secondary Certificate (HSC)</span>
-                      <span class="s-item-pill">2024 \u2022 76.8%</span>
-                    </div>
-                    <div class="s-item-sub" style="font-size:12.5px">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
-                  </div>
-                  <div class="s-item" style="padding:12px 0 0">
-                    <div class="s-item-row">
-                      <span class="s-item-title" style="font-size:14.2px">Secondary School Leaving Certificate (SSLC)</span>
-                      <span class="s-item-pill">2022 \u2022 69.2%</span>
-                    </div>
-                    <div class="s-item-sub" style="font-size:12.5px">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide-foot">
-              <span>mmidun866@gmail.com \u2022 +91 63831 48977</span>
-              <span>Click screen or Next Page for Projects \u2192</span>
-            </div>
-          `
+          isFull: true
         },
         {
           title: 'PROJECTS',
@@ -2572,12 +2524,13 @@
       const desc = document.getElementById('desc');
       const descKey = document.getElementById('descKey');
       const descText = document.getElementById('descText');
+      const aboutStage = document.getElementById('aboutStage');
       const projectsStage = document.getElementById('projectsStage');
       const spotlightStage = document.getElementById('spotlightStage');
       const skillsStage = document.getElementById('skillsStage');
       const nativeStage = document.getElementById('nativeStage');
       const contactStage = document.getElementById('contactStage');
-      const fullStages = { 1: projectsStage, 2: spotlightStage, 3: skillsStage, 4: nativeStage, 5: contactStage };
+      const fullStages = { 0: aboutStage, 1: projectsStage, 2: spotlightStage, 3: skillsStage, 4: nativeStage, 5: contactStage };
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -2607,6 +2560,108 @@
       mBadgeClone.classList.remove('pre');
       mBadgeClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       mBadgeBox.appendChild(mBadgeClone);
+
+      // Populate ABOUT ME in alternating scrollable format
+      aboutStage.innerHTML = `
+        <div class="slide-top">
+          <div class="slide-top-l">
+            <div>
+              <h3 class="slide-h">MIDUN D</h3>
+              <div class="slide-sub">Computer Science Engineering Student \u2022 Coimbatore</div>
+            </div>
+          </div>
+          <div class="slide-meta">
+            linkedin.com/in/midund<br>
+            github.com/Midun-28
+          </div>
+        </div>
+        <div class="nt-stories">
+          <article class="nt-story-card nt-reveal">
+            <div class="sk-panel">
+              <div class="sk-panel-num">01</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Developer Profile</div>
+                  <h4 class="sk-headline">Generative AI &amp; Software Craft</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">Python</span>
+                  <span class="sk-tag">Java</span>
+                  <span class="sk-tag">Automation</span>
+                </div>
+              </div>
+            </div>
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">01 \u2014 Career Objective</span>
+                <span class="nt-pill">Midun D \u2022 CSE</span>
+              </div>
+              <h4 class="nt-story-title">Career Objective</h4>
+              <p class="nt-story-desc">Motivated and enthusiastic Computer Science Engineering student with foundational knowledge in Python, Java, and automation. Interested in Generative AI and software development, seeking opportunities to apply technical skills, learn continuously, and contribute to building innovative technology solutions.</p>
+            </div>
+          </article>
+
+          <article class="nt-story-card reverse nt-reveal">
+            <div class="nt-story-body">
+              <div class="nt-story-meta">
+                <span class="nt-step">02 \u2014 Academic Background</span>
+                <span class="nt-pill">2022 \u2013 2028</span>
+              </div>
+              <h4 class="nt-story-title">Education</h4>
+              <div class="sk-list">
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">B.E. Computer Science Engineering</span>
+                    <span class="s-item-pill">2024 \u2013 2028 \u2022 CGPA 7.7</span>
+                  </div>
+                  <div class="s-item-sub">Dr. N.G.P Institute of Technology, Coimbatore</div>
+                </div>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">Higher Secondary Certificate (HSC)</span>
+                    <span class="s-item-pill">2024 \u2022 76.8%</span>
+                  </div>
+                  <div class="s-item-sub">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
+                </div>
+                <div class="s-item">
+                  <div class="s-item-row">
+                    <span class="s-item-title">Secondary School Leaving Certificate (SSLC)</span>
+                    <span class="s-item-pill">2022 \u2022 69.2%</span>
+                  </div>
+                  <div class="s-item-sub">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
+                </div>
+              </div>
+            </div>
+            <div class="sk-panel">
+              <div class="sk-panel-num">02</div>
+              <div class="sk-panel-inner">
+                <div>
+                  <div class="sk-kicker">Academic Foundation</div>
+                  <h4 class="sk-headline">Dr. N.G.P.I.T \u2022 Karaikudi to Coimbatore</h4>
+                </div>
+                <div class="sk-tags">
+                  <span class="sk-tag">B.E. CSE</span>
+                  <span class="sk-tag">CGPA 7.7</span>
+                  <span class="sk-tag">2024 \u2013 2028</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <section class="nt-identity-card nt-reveal" aria-label="Engineering Mindset">
+            <div class="nt-story-meta">
+              <span class="nt-step">Engineering Focus</span>
+              <span class="nt-pill">Coimbatore, Tamil Nadu</span>
+            </div>
+            <h4 class="nt-story-title">CONTINUOUS LEARNING &amp; PRACTICAL EXECUTION</h4>
+            <p class="nt-story-desc">Combining computer science fundamentals in Python, Java, and web engineering with applied Generative AI and full-stack SaaS development to ship reliable software.</p>
+          </section>
+        </div>
+        <div class="slide-foot">
+          <span>mmidun866@gmail.com \u2022 +91 63831 48977</span>
+          <span>Next Page: Featured Builds \u2192</span>
+        </div>
+      `;
 
       // Populate FEATURED BUILDS in alternating scrollable format
       projectsStage.innerHTML = `
@@ -3088,6 +3143,7 @@
       }
 
       const revealControllers = new Map([
+        [aboutStage, setupScrollReveals(aboutStage)],
         [projectsStage, setupScrollReveals(projectsStage)],
         [spotlightStage, setupScrollReveals(spotlightStage)],
         [skillsStage, setupScrollReveals(skillsStage)],
@@ -3753,6 +3809,7 @@
         cut.style.opacity = '0';
 
         if (isFull) {
+          root.style.setProperty('--glide', '0.68s');
           place('full');
           screen.getAnimations().forEach((a) => a.cancel());
           screen.style.opacity = '0';
