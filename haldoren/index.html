@@ -401,17 +401,6 @@
       gap: 12px;
     }
 
-    .slide-badge {
-      padding: 5px 10px;
-      border-radius: 4px;
-      background: #0b2f20;
-      color: #cfeee0;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
     .slide-h {
       margin: 0;
       font-size: 24px;
@@ -1149,28 +1138,14 @@
 
     .ct-head {
       position: absolute;
-      left: calc(44 * var(--n));
+      left: calc(38 * var(--n));
       top: 48%;
       transform: translateY(-50%);
-      width: calc(365 * var(--n));
+      width: calc(400 * var(--n));
       display: flex;
       flex-direction: column;
-      gap: calc(14 * var(--n));
+      gap: calc(16 * var(--n));
       z-index: 2;
-    }
-
-    .ct-kicker {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: calc(5 * var(--n)) calc(12 * var(--n));
-      border-radius: 999px;
-      background: rgba(207, 238, 224, 0.12);
-      border: 1px solid rgba(207, 238, 224, 0.25);
-      font-size: calc(10.5 * var(--n));
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #cfeee0;
     }
 
     .ct-title {
@@ -1179,8 +1154,8 @@
       flex-direction: column;
       font-family: 'Inter Tight', sans-serif;
       font-weight: 900;
-      font-size: calc(43 * var(--n));
-      line-height: 0.96;
+      font-size: calc(52 * var(--n));
+      line-height: 0.95;
       letter-spacing: -0.035em;
       text-transform: uppercase;
       color: #ffffff;
@@ -1197,11 +1172,11 @@
 
     .ct-lead {
       margin: calc(2 * var(--n)) 0 0;
-      max-width: calc(320 * var(--n));
-      font-size: calc(13.8 * var(--n));
-      line-height: 1.5;
+      max-width: calc(380 * var(--n));
+      font-size: calc(16.5 * var(--n));
+      line-height: 1.52;
       font-weight: 500;
-      color: rgba(226, 243, 235, 0.78);
+      color: rgba(232, 246, 239, 0.86);
     }
 
     .ct-center {
@@ -1209,14 +1184,14 @@
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
-      width: calc(520 * var(--n));
+      width: calc(505 * var(--n));
       z-index: 3;
     }
 
     .ct-card {
       position: relative;
       overflow: hidden;
-      padding: calc(26 * var(--n)) calc(28 * var(--n));
+      padding: calc(24 * var(--n)) calc(26 * var(--n));
       border-radius: calc(22 * var(--n));
       border: 1px solid rgba(207, 238, 224, 0.22);
       background:
@@ -1256,9 +1231,9 @@
       display: inline-flex;
       align-items: center;
       gap: calc(7 * var(--n));
-      font-size: calc(10 * var(--n));
+      font-size: calc(11.5 * var(--n));
       font-weight: 800;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #9fd8bf;
       margin-bottom: calc(4 * var(--n));
@@ -1274,20 +1249,20 @@
 
     .ct-card-h {
       margin: 0;
-      font-size: calc(21 * var(--n));
+      font-size: calc(24 * var(--n));
       font-weight: 800;
       letter-spacing: -0.025em;
       color: #ffffff;
     }
 
     .ct-card-tag {
-      padding: calc(4.5 * var(--n)) calc(10 * var(--n));
+      padding: calc(5 * var(--n)) calc(11 * var(--n));
       border-radius: 999px;
       border: 1px solid rgba(207, 238, 224, 0.2);
       background: rgba(207, 238, 224, 0.08);
-      font-size: calc(9.8 * var(--n));
+      font-size: calc(10.8 * var(--n));
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
       color: #cfeee0;
       white-space: nowrap;
@@ -1316,11 +1291,11 @@
 
     .ct-label {
       padding-left: calc(2 * var(--n));
-      font-size: calc(10 * var(--n));
+      font-size: calc(11.5 * var(--n));
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: rgba(207, 238, 224, 0.72);
+      color: rgba(207, 238, 224, 0.78);
     }
 
     .ct-input,
@@ -1328,13 +1303,13 @@
       width: 100%;
       box-sizing: border-box;
       border-radius: calc(12 * var(--n));
-      border: 1px solid rgba(207, 238, 224, 0.14);
-      background: rgba(3, 15, 10, 0.68);
-      padding: calc(12.5 * var(--n)) calc(15 * var(--n));
+      border: 1px solid rgba(207, 238, 224, 0.16);
+      background: rgba(3, 15, 10, 0.7);
+      padding: calc(13 * var(--n)) calc(16 * var(--n));
       font-family: 'Inter Tight', sans-serif;
-      font-size: calc(14.5 * var(--n));
+      font-size: calc(16 * var(--n));
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.45;
       color: #f4fbf7;
       outline: none;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -1342,7 +1317,8 @@
     }
 
     .ct-textarea {
-      min-height: calc(114 * var(--n));
+      min-height: calc(116 * var(--n));
+      line-height: 1.5;
       resize: none;
     }
 
@@ -1394,7 +1370,7 @@
       background: linear-gradient(135deg, #f6f2b4 0%, #e7df92 100%);
       color: #0b2f20;
       font-family: 'Inter Tight', sans-serif;
-      font-size: calc(13.5 * var(--n));
+      font-size: calc(15 * var(--n));
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1446,18 +1422,18 @@
     }
 
     .ct-reply-note {
-      font-size: calc(11.5 * var(--n));
+      font-size: calc(12.5 * var(--n));
       font-weight: 600;
-      color: rgba(207, 238, 224, 0.62);
+      color: rgba(207, 238, 224, 0.68);
       letter-spacing: 0.01em;
     }
 
     .ct-status {
       min-height: calc(18 * var(--n));
       margin-top: calc(2 * var(--n));
-      font-size: calc(13 * var(--n));
+      font-size: calc(14 * var(--n));
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.48;
       border-radius: calc(10 * var(--n));
       padding: 0;
       opacity: 0;
@@ -1468,7 +1444,7 @@
     .ct-status.show {
       opacity: 1;
       transform: none;
-      padding: calc(10 * var(--n)) calc(14 * var(--n));
+      padding: calc(11 * var(--n)) calc(14 * var(--n));
     }
 
     .ct-status.is-error {
@@ -1477,10 +1453,35 @@
       color: #ffe3dc;
     }
 
+    .ct-status.is-notice {
+      background: rgba(17, 64, 44, 0.88);
+      border: 1px solid rgba(243, 238, 168, 0.48);
+      color: #f4fbf7;
+    }
+
     .ct-status.is-success {
       background: rgba(17, 64, 44, 0.85);
       border: 1px solid rgba(159, 216, 191, 0.55);
       color: #e4f8ef;
+    }
+
+    .ct-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f3eea8;
+      color: #0b2f20;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .ct-fallback-link:hover {
+      background: #cfeee0;
     }
 
     .ct-corner {
@@ -1498,7 +1499,7 @@
     .ct-detail {
       position: relative;
       font-family: 'Inter Tight', sans-serif;
-      font-size: calc(19.5 * var(--n));
+      font-size: calc(22 * var(--n));
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.02em;
@@ -2160,17 +2161,12 @@
       }
 
       .ct-title {
-        font-size: clamp(28px, 6.2vw, 44px);
-      }
-
-      .ct-kicker {
-        font-size: 11px;
-        padding: 4px 10px;
+        font-size: clamp(32px, 6.6vw, 50px);
       }
 
       .ct-lead {
         max-width: 100%;
-        font-size: 14px;
+        font-size: 16px;
       }
 
       .ct-card {
@@ -2184,7 +2180,7 @@
       }
 
       .ct-live {
-        font-size: 10px;
+        font-size: 11px;
         gap: 6px;
       }
 
@@ -2194,11 +2190,11 @@
       }
 
       .ct-card-h {
-        font-size: 19px;
+        font-size: 21px;
       }
 
       .ct-card-tag {
-        font-size: 9.5px;
+        font-size: 10px;
         padding: 4px 9px;
       }
 
@@ -2211,32 +2207,32 @@
       }
 
       .ct-label {
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .ct-input,
       .ct-textarea {
         border-radius: 11px;
-        padding: 12px 14px;
-        font-size: 14.5px;
+        padding: 13px 15px;
+        font-size: 15.5px;
       }
 
       .ct-textarea {
-        min-height: 106px;
+        min-height: 112px;
       }
 
       .ct-submit {
-        padding: 12.5px 22px;
-        font-size: 13px;
+        padding: 13px 24px;
+        font-size: 14px;
         gap: 7px;
       }
 
       .ct-reply-note {
-        font-size: 11.5px;
+        font-size: 12px;
       }
 
       .ct-status {
-        font-size: 13px;
+        font-size: 13.8px;
       }
 
       .ct-status.show {
@@ -2381,7 +2377,7 @@
         <div class="hole tr"></div>
         <div class="hole bl"></div>
         <div class="hole br"></div>
-        <h2 id="ticketTitle">02 — ABOUT ME</h2>
+        <h2 id="ticketTitle">ABOUT ME</h2>
         <div class="rows" id="ticketRows">
           <div>MIDUN D // CSE</div>
           <div>DR. N.G.P.I.T</div>
@@ -2391,9 +2387,8 @@
 
       <!-- Case Description -->
       <div class="desc" id="desc">
-        <div class="k" id="descKey">// 02 — about me</div>
+        <div class="k" id="descKey">// about me</div>
         <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
-        <div class="num" id="descNum">01 / 06</div>
       </div>
 
       <!-- Fullscreen Stages (no laptop frame) -->
@@ -2455,14 +2450,13 @@
 
       const CASES = [
         {
-          title: '02 \u2014 ABOUT ME',
+          title: 'ABOUT ME',
           rows: ['MIDUN D // CSE', 'DR. N.G.P.I.T', '2024 \u2013 2028'],
-          key: '// 02 \u2014 about me',
+          key: '// about me',
           text: '\u2014 computer science student focused on generative AI, full-stack systems, and software craft.',
           html: `
             <div class="slide-top">
               <div class="slide-top-l">
-                <span class="slide-badge">02 \u2014 ABOUT ME</span>
                 <div>
                   <h3 class="slide-h">MIDUN D</h3>
                   <div class="slide-sub">Computer Science Engineering Student \u2022 Coimbatore</div>
@@ -2512,37 +2506,37 @@
           `
         },
         {
-          title: '03 \u2014 PROJECTS',
+          title: 'PROJECTS',
           rows: ['MIDUN D // CSE', 'SAAS + AI SYSTEMS', '2025 \u2013 2026'],
-          key: '// 03 \u2014 projects',
+          key: '// projects',
           text: '\u2014 practical SaaS and AI applications built for hospitality teams, campus visitors, and alumni networks.',
           isFull: true
         },
         {
-          title: '04 \u2014 CLIENT SPOTLIGHTS',
+          title: 'CLIENT SPOTLIGHTS',
           rows: ['WEB DEV + AI VIDEO', '5 CLIENT DELIVERIES', '2025 \u2013 2026'],
-          key: '// 04 \u2014 client spotlights',
+          key: '// client spotlights',
           text: '\u2014 live websites built for brands alongside AI video campaigns crafted for global clients.',
           isFull: true
         },
         {
-          title: '05 \u2014 SKILLS',
+          title: 'SKILLS',
           rows: ['PYTHON / JAVA / REACT', 'GEN AI + DJANGO', 'GIT / GITHUB / SUPABASE'],
-          key: '// 05 \u2014 skills & tools',
+          key: '// skills & tools',
           text: '\u2014 programming languages, full-stack web frameworks, AI tools, and developer workflow.',
           isFull: true
         },
         {
-          title: '06 \u2014 MY NATIVE TOWN',
+          title: 'MY NATIVE TOWN',
           rows: ['KARAIKUDI // TAMIL NADU', 'HERITAGE & ROOTS', 'PERSONAL STORY'],
-          key: '// 06 \u2014 my native town',
+          key: '// my native town',
           text: '\u2014 personal story of my Karaikudi roots, heritage landmarks, traditions, and developer values.',
           isFull: true
         },
         {
-          title: '07 \u2014 CONTACT',
+          title: 'CONTACT',
           rows: ['MIDUN D // CSE', 'PROJECT INQUIRIES', 'COIMBATORE, INDIA'],
-          key: '// 07 \u2014 contact',
+          key: '// contact',
           text: '\u2014 open for software engineering roles, web builds, and creative AI collaborations.',
           isFull: true,
           isContact: true
@@ -2578,7 +2572,6 @@
       const desc = document.getElementById('desc');
       const descKey = document.getElementById('descKey');
       const descText = document.getElementById('descText');
-      const descNum = document.getElementById('descNum');
       const projectsStage = document.getElementById('projectsStage');
       const spotlightStage = document.getElementById('spotlightStage');
       const skillsStage = document.getElementById('skillsStage');
@@ -2615,11 +2608,10 @@
       mBadgeClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       mBadgeBox.appendChild(mBadgeClone);
 
-      // Populate Slide 3: FEATURED BUILDS in Slide 6 alternating scrollable format
+      // Populate FEATURED BUILDS in alternating scrollable format
       projectsStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
-            <span class="slide-badge">03 \u2014 PROJECTS</span>
             <div>
               <h3 class="slide-h">FEATURED BUILDS</h3>
               <div class="slide-sub">Full-Stack MVP &amp; Applied AI Systems</div>
@@ -2684,15 +2676,14 @@
         </div>
         <div class="slide-foot">
           <span>github.com/Midun-28 \u2022 Featured Builds</span>
-          <span>Next Page: 04 \u2014 Client Spotlights \u2192</span>
+          <span>Next Page: Client Spotlights \u2192</span>
         </div>
       `;
 
-      // Populate Slide 4: CLIENT SPOTLIGHTS in Slide 6 alternating scrollable format
+      // Populate CLIENT SPOTLIGHTS in alternating scrollable format
       spotlightStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
-            <span class="slide-badge">04 \u2014 CLIENT SPOTLIGHTS</span>
             <div>
               <h3 class="slide-h">CLIENT SPOTLIGHTS</h3>
               <div class="slide-sub">Website Development &amp; AI Video Creation</div>
@@ -2797,15 +2788,14 @@
         </div>
         <div class="slide-foot">
           <span>Click live site buttons to inspect \u2022 Scroll for all 5 deliveries</span>
-          <span>Next Page: 05 \u2014 Technical Skills &amp; Tools \u2192</span>
+          <span>Next Page: Technical Skills &amp; Tools \u2192</span>
         </div>
       `;
 
-      // Populate Slide 5: TECHNICAL SKILLS & TOOLS in Slide 6 alternating scrollable format
+      // Populate TECHNICAL SKILLS & TOOLS in alternating scrollable format
       skillsStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
-            <span class="slide-badge">05 \u2014 SKILLS &amp; TOOLS</span>
             <div>
               <h3 class="slide-h">TECHNICAL SKILLS &amp; TOOLS</h3>
               <div class="slide-sub">Core Programming, Full-Stack Engineering &amp; Developer Workflow</div>
@@ -2977,15 +2967,14 @@
         </div>
         <div class="slide-foot">
           <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
-          <span>Next Page: 06 \u2014 My Native Town \u2192</span>
+          <span>Next Page: My Native Town \u2192</span>
         </div>
       `;
 
-      // Populate 06 — MY NATIVE TOWN alternating image-and-content storytelling layout
+      // Populate MY NATIVE TOWN alternating image-and-content storytelling layout
       nativeStage.innerHTML = `
         <div class="slide-top">
           <div class="slide-top-l">
-            <span class="slide-badge">06 \u2014 MY NATIVE TOWN</span>
             <div>
               <h3 class="slide-h">MY NATIVE TOWN</h3>
               <div class="slide-sub">Heritage, Roots &amp; Local Highlights</div>
@@ -3050,7 +3039,7 @@
         </div>
         <div class="slide-foot">
           <span>Karaikudi \u2022 \u0b8e\u0ba9\u0bcd \u0bb5\u0bc7\u0bb0\u0bcd\u0b95\u0bb3\u0bcd (My Roots)</span>
-          <span>Next Page: 07 \u2014 Contact \u2192</span>
+          <span>Next Page: Contact \u2192</span>
         </div>
       `;
 
@@ -3105,10 +3094,9 @@
         [nativeStage, setupScrollReveals(nativeStage)]
       ]);
 
-      // Populate 07 — CONTACT final stage
+      // Populate CONTACT final stage
       contactStage.innerHTML = `
         <div class="ct-head">
-          <span class="ct-kicker">07 \u2014 CONTACT</span>
           <h2 class="ct-title">
             <span>LET'S CREATE</span>
             <span>SOMETHING</span>
@@ -3157,7 +3145,7 @@
         </div>
 
         <div class="ct-corner" aria-label="Direct Contact Details">
-          <a class="ct-detail" href="mailto:midun866@gmail.com">midun866@gmail.com</a>
+          <a class="ct-detail" href="mailto:mmidun866@gmail.com">mmidun866@gmail.com</a>
           <a class="ct-detail" href="tel:+916383148977">+91 6383148977</a>
         </div>
       `;
@@ -3172,21 +3160,36 @@
         const submitTxt = (submitBtn.querySelector && submitBtn.querySelector('.ct-btn-txt')) || submitBtn;
         const statusEl = document.getElementById('ctStatus');
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        const ENDPOINT = 'https://formsubmit.co/ajax/midun866@gmail.com';
+        const RECIPIENT = 'mmidun866@gmail.com';
+        const ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT}`;
         let sending = false;
 
-        function setStatus(type, msg) {
+        function clearStatus() {
           statusEl.className = 'ct-status';
           statusEl.textContent = '';
+        }
+
+        function setStatus(type, msg, mailtoHref = '') {
+          clearStatus();
           if (!msg) return;
-          statusEl.textContent = msg;
-          statusEl.classList.add('show', type === 'success' ? 'is-success' : 'is-error');
+          const p = document.createElement('div');
+          p.textContent = msg;
+          statusEl.appendChild(p);
+          if (mailtoHref) {
+            const a = document.createElement('a');
+            a.className = 'ct-fallback-link';
+            a.href = mailtoHref;
+            a.textContent = 'Open Email App \u2192';
+            statusEl.appendChild(a);
+          }
+          const cls = type === 'success' ? 'is-success' : type === 'notice' ? 'is-notice' : 'is-error';
+          statusEl.classList.add('show', cls);
         }
 
         [nameEl, emailEl, subjectEl, messageEl].forEach((el) => {
           el.addEventListener('input', () => {
             el.classList.remove('is-invalid');
-            if (statusEl.classList.contains('is-error')) setStatus('', '');
+            if (statusEl.classList.contains('is-error') || statusEl.classList.contains('is-notice')) clearStatus();
           });
         });
 
@@ -3226,11 +3229,13 @@
             return;
           }
 
+          const mailtoUrl = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+
           sending = true;
           const prevLabel = submitTxt.textContent;
           submitBtn.disabled = true;
           submitTxt.textContent = 'SENDING...';
-          setStatus('', '');
+          clearStatus();
 
           try {
             const response = await fetch(ENDPOINT, {
@@ -3254,14 +3259,22 @@
             const confirmed = response.ok && data && (data.success === true || data.success === 'true');
             if (!confirmed) {
               const reason = (data && data.message) || `Server responded with status ${response.status}.`;
+              if (/activat/i.test(reason)) {
+                setStatus(
+                  'notice',
+                  `One-time inbox verification: click the FormSubmit "Activate Form" email in ${RECIPIENT} (check Inbox or Spam) to enable instant delivery, or send directly via your email client:`,
+                  mailtoUrl
+                );
+                return;
+              }
               throw new Error(reason);
             }
 
-            setStatus('success', 'Message sent successfully! Thank you for reaching out \u2014 I will get back to you soon.');
+            setStatus('success', 'Message delivered successfully! Thank you for reaching out \u2014 I will get back to you soon.');
             form.reset();
           } catch (err) {
             const detail = err && err.message ? err.message : 'Network error while sending message.';
-            setStatus('error', `Could not deliver message (${detail}). Please try again or email midun866@gmail.com directly.`);
+            setStatus('error', `Could not deliver message (${detail}). Please try again or use your email app below:`, mailtoUrl);
           } finally {
             sending = false;
             submitBtn.disabled = false;
@@ -3461,7 +3474,6 @@
         ticketRows.innerHTML = c.rows.map((r) => `<div>${r}</div>`).join('');
         descKey.textContent = c.key;
         descText.textContent = c.text;
-        descNum.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(CASES.length).padStart(2, '0');
         btnPrev.classList.toggle('dim', idx === 0);
         if (window.innerWidth <= 820) {
           root.style.setProperty('--th', (ticket.offsetHeight || 150) + 'px');
@@ -4036,6 +4048,7 @@
       // Click handlers
       btnPortfolio.addEventListener('click', () => {
         if (mode === 'hero') toCase(0);
+        else if (curCase !== 0) swapTo(0);
       });
       btnStudio.addEventListener('click', () => {
         if (mode === 'case') toHero();
@@ -4091,6 +4104,7 @@
               return;
             }
           }
+          if (e.target.closest && e.target.closest('#contactForm') && document.activeElement && document.activeElement.closest('#contactForm')) return;
           if (fullCanScroll(e.deltaY)) return;
           e.preventDefault();
           if (wheelLock || busy) return;
