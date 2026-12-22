@@ -717,6 +717,10 @@
       font-size: calc(38 * var(--n));
     }
 
+    body.is-full .ticket.mid-title h2 {
+      font-size: calc(30 * var(--n));
+    }
+
     body.is-full .ticket.long-title h2 {
       font-size: calc(24.5 * var(--n));
     }
@@ -1000,6 +1004,27 @@
       border-radius: calc(8 * var(--n));
       display: flex;
       align-items: center;
+    }
+
+    .fs-empty-slot {
+      border: 1.5px dashed #9fc0af;
+      background: #f4faf7;
+      border-radius: calc(8 * var(--n));
+      padding: calc(14 * var(--n)) calc(16 * var(--n));
+      color: #466656;
+      font-size: calc(13 * var(--n));
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: calc(56 * var(--n));
+    }
+
+    .scard.dark .fs-empty-slot {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(159, 216, 191, 0.32);
+      color: #bde2d0;
     }
 
     .screen::after {
@@ -1691,12 +1716,13 @@
       <div class="desc" id="desc">
         <div class="k" id="descKey">// 02 — about me</div>
         <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
-        <div class="num" id="descNum">01 / 04</div>
+        <div class="num" id="descNum">01 / 05</div>
       </div>
 
-      <!-- Fullscreen Client Spotlights Stage & Technical Skills Stage (no laptop frame) -->
+      <!-- Fullscreen Stages (no laptop frame) -->
       <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
       <section class="spotlight-stage" id="skillsStage" aria-label="Technical Skills and Tools"></section>
+      <section class="spotlight-stage" id="nativeStage" aria-label="My Native Town"></section>
 
       <!-- Prev / Next Case Buttons -->
       <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
@@ -1876,6 +1902,13 @@
           key: '// 05 \u2014 skills & tools',
           text: '\u2014 programming languages, full-stack web frameworks, AI tools, and developer workflow.',
           isFull: true
+        },
+        {
+          title: '06 \u2014 NATIVE TOWN',
+          rows: ['NATIVE TOWN', 'HERITAGE & ROOTS', 'READY TO ADD'],
+          key: '// 06 \u2014 native town',
+          text: '\u2014 placeholder showcase for native town heritage, landmarks, and local culture.',
+          isFull: true
         }
       ];
 
@@ -1911,7 +1944,8 @@
       const descNum = document.getElementById('descNum');
       const spotlightStage = document.getElementById('spotlightStage');
       const skillsStage = document.getElementById('skillsStage');
-      const fullStages = { 2: spotlightStage, 3: skillsStage };
+      const nativeStage = document.getElementById('nativeStage');
+      const fullStages = { 2: spotlightStage, 3: skillsStage, 4: nativeStage };
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -2112,7 +2146,7 @@
                 <div class="chip light">Supabase</div>
                 <div class="chip light">SQL &amp; Databases</div>
                 <div class="chip light">Vercel Deployment</div>
-                <div class="chip light">REST APIs</div>
+                <div class="chip light">VS Code</div>
               </div>
             </div>
             <div class="scard dark" style="flex:1.1">
@@ -2143,6 +2177,94 @@
         </div>
         <div class="slide-foot">
           <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
+          <span>Next Page: 06 \u2014 Native Town \u2192</span>
+        </div>
+      `;
+
+      // Populate Empty Slide 6: My Native Town in Slide 5 fullscreen format
+      nativeStage.innerHTML = `
+        <div class="slide-top">
+          <div class="slide-top-l">
+            <span class="slide-badge">06 \u2014 NATIVE TOWN</span>
+            <div>
+              <h3 class="slide-h">My Native Town</h3>
+              <div class="slide-sub">Heritage, Roots &amp; Local Highlights</div>
+            </div>
+          </div>
+          <div class="slide-meta">
+            Ready for Content<br>
+            Native Town Template
+          </div>
+        </div>
+        <div class="fs-skills-grid">
+          <div class="slide-col">
+            <div class="scard" style="flex:1">
+              <div class="scard-k">Town Overview</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Location &amp; Roots</span>
+                  <span class="s-item-pill">Placeholder</span>
+                </div>
+                <div class="s-item-sub">Native town name, region, and personal background details will be added here.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Identity &amp; Inspiration</span>
+                  <span class="s-item-pill">Placeholder</span>
+                </div>
+                <div class="s-item-sub">Story of how your native roots shape your mindset and craft will go here.</div>
+              </div>
+            </div>
+            <div class="scard" style="flex:1">
+              <div class="scard-k">Landmarks &amp; Heritage</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Landmark / Heritage Slot 01</span>
+                  <span class="s-item-pill">Ready</span>
+                </div>
+                <div class="s-item-sub">Add local architecture, landmark notes, or cultural history here.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Landmark / Heritage Slot 02</span>
+                  <span class="s-item-pill">Ready</span>
+                </div>
+                <div class="s-item-sub">Add community highlight or notable local place details here.</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-col">
+            <div class="scard" style="flex:0.9">
+              <div class="scard-k">Photo Gallery Slots</div>
+              <div class="chip-grid">
+                <div class="fs-empty-slot">Photo Slot 01</div>
+                <div class="fs-empty-slot">Photo Slot 02</div>
+                <div class="fs-empty-slot">Photo Slot 03</div>
+                <div class="fs-empty-slot">Photo Slot 04</div>
+              </div>
+            </div>
+            <div class="scard dark" style="flex:1.1">
+              <div class="scard-k">Culture, Food &amp; Traditions</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Tradition / Festival Slot 01</span>
+                  <span class="s-item-pill">Ready</span>
+                </div>
+                <div class="s-item-sub">Cultural celebration or heritage tradition description will appear here.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Cuisine / Craft Slot 02</span>
+                  <span class="s-item-pill">Ready</span>
+                </div>
+                <div class="s-item-sub">Signature native food, hospitality, or craft note will appear here.</div>
+              </div>
+              <div class="fs-empty-slot">Quote / Highlight Placeholder</div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>MIDUN D \u2022 MY NATIVE TOWN</span>
           <span>Next Page: Loop to 02 \u2014 About Me \u2192</span>
         </div>
       `;
@@ -2322,6 +2444,7 @@
       function fillCase(idx) {
         const c = CASES[idx];
         ticketTitle.textContent = c.title;
+        ticket.classList.toggle('mid-title', c.title.length >= 14 && c.title.length <= 16);
         ticket.classList.toggle('long-title', c.title.length > 16);
         ticketRows.innerHTML = c.rows.map((r) => `<div>${r}</div>`).join('');
         descKey.textContent = c.key;
