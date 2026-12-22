@@ -691,7 +691,7 @@
       font-family: 'Inter Tight', system-ui, sans-serif;
     }
 
-    body.is-full .spotlight-stage {
+    .spotlight-stage.active {
       pointer-events: auto;
     }
 
@@ -712,6 +712,10 @@
     body.is-full .ticket .hole.tr { top: calc(10 * var(--n)); right: calc(10 * var(--n)); }
     body.is-full .ticket .hole.bl { bottom: calc(10 * var(--n)); left: calc(10 * var(--n)); }
     body.is-full .ticket .hole.br { bottom: calc(10 * var(--n)); right: calc(10 * var(--n)); }
+
+    body.is-full .ticket h2 {
+      font-size: calc(38 * var(--n));
+    }
 
     body.is-full .ticket.long-title h2 {
       font-size: calc(24.5 * var(--n));
@@ -935,6 +939,67 @@
       line-height: 1.44;
       font-weight: 500;
       color: #293e34;
+    }
+
+    /* Fullscreen Technical Skills & Tools layout inside .spotlight-stage */
+    .fs-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(18 * var(--n));
+      flex: 1;
+      min-height: 0;
+    }
+
+    .fs-skills-grid .slide-col {
+      gap: calc(18 * var(--n));
+    }
+
+    .fs-skills-grid .scard {
+      padding: calc(20 * var(--n)) calc(24 * var(--n));
+      border-radius: calc(12 * var(--n));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fs-skills-grid .scard-k {
+      font-size: calc(12 * var(--n));
+      margin-bottom: calc(10 * var(--n));
+    }
+
+    .fs-skills-grid .s-item {
+      padding: calc(14 * var(--n)) 0;
+    }
+
+    .fs-skills-grid .s-item:first-of-type { padding-top: 0; }
+    .fs-skills-grid .s-item:last-of-type { padding-bottom: 0; }
+
+    .fs-skills-grid .s-item-title {
+      font-size: calc(17.5 * var(--n));
+    }
+
+    .fs-skills-grid .s-item-sub {
+      font-size: calc(13.2 * var(--n));
+      margin-top: calc(4 * var(--n));
+      line-height: 1.42;
+    }
+
+    .fs-skills-grid .s-item-pill {
+      font-size: calc(11.2 * var(--n));
+      padding: calc(3.5 * var(--n)) calc(10 * var(--n));
+    }
+
+    .fs-skills-grid .chip-grid {
+      gap: calc(12 * var(--n));
+      flex: 1;
+    }
+
+    .fs-skills-grid .chip {
+      padding: calc(14 * var(--n)) calc(16 * var(--n));
+      font-size: calc(14.5 * var(--n));
+      border-radius: calc(8 * var(--n));
+      display: flex;
+      align-items: center;
     }
 
     .screen::after {
@@ -1516,6 +1581,16 @@
       .cs-desc { font-size: 12.2px; }
       .cs-tag { font-size: 9.5px; padding: 3px 7px; }
       .cs-link { font-size: 11px; padding: 6px 11px; border-radius: 5px; }
+      .fs-skills-grid { grid-template-columns: 1fr; gap: 12px; flex: none; }
+      .fs-skills-grid .slide-col { gap: 12px; }
+      .fs-skills-grid .scard { padding: 14px 16px; border-radius: 10px; }
+      .fs-skills-grid .scard-k { font-size: 10.5px; margin-bottom: 8px; }
+      .fs-skills-grid .s-item { padding: 10px 0; }
+      .fs-skills-grid .s-item-title { font-size: 14.5px; }
+      .fs-skills-grid .s-item-sub { font-size: 12px; margin-top: 3px; }
+      .fs-skills-grid .s-item-pill { font-size: 10px; padding: 2px 8px; }
+      .fs-skills-grid .chip-grid { gap: 8px; }
+      .fs-skills-grid .chip { padding: 10px 12px; font-size: 12.5px; }
     }
 
     /* Reduced Motion */
@@ -1619,8 +1694,9 @@
         <div class="num" id="descNum">01 / 04</div>
       </div>
 
-      <!-- Fullscreen Client Spotlights Stage (no laptop frame) -->
+      <!-- Fullscreen Client Spotlights Stage & Technical Skills Stage (no laptop frame) -->
       <section class="spotlight-stage" id="spotlightStage" aria-label="Client Spotlights"></section>
+      <section class="spotlight-stage" id="skillsStage" aria-label="Technical Skills and Tools"></section>
 
       <!-- Prev / Next Case Buttons -->
       <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
@@ -1799,114 +1875,7 @@
           rows: ['PYTHON / JAVA / REACT', 'GEN AI + DJANGO', 'GIT / GITHUB / SUPABASE'],
           key: '// 05 \u2014 skills & tools',
           text: '\u2014 programming languages, full-stack web frameworks, AI tools, and developer workflow.',
-          html: `
-            <div class="slide-top">
-              <div class="slide-top-l">
-                <span class="slide-badge">05 \u2014 SKILLS &amp; TOOLS</span>
-                <div>
-                  <h3 class="slide-h">Technical Skills &amp; Tools</h3>
-                  <div class="slide-sub">Core Programming, Web Stack, AI &amp; Tooling</div>
-                </div>
-              </div>
-              <div class="slide-meta">
-                MIDUN D // CSE<br>
-                Technical Stack
-              </div>
-            </div>
-            <div class="slide-grid">
-              <div class="slide-col">
-                <div class="scard">
-                  <div class="scard-k">Programming Languages</div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">C Programming</span>
-                      <span class="s-item-pill">Core</span>
-                    </div>
-                    <div class="s-item-sub">Memory fundamentals, structured logic &amp; problem solving.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">Python</span>
-                      <span class="s-item-pill">Proficient</span>
-                    </div>
-                    <div class="s-item-sub">Backend scripting, automation workflows &amp; AI pipelines.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">Java with Data Structures</span>
-                      <span class="s-item-pill">DSA / OOP</span>
-                    </div>
-                    <div class="s-item-sub">Object-oriented design, collections &amp; algorithms.</div>
-                  </div>
-                </div>
-                <div class="scard" style="flex:1">
-                  <div class="scard-k">Web &amp; Full-Stack</div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">HTML5 / CSS3</span>
-                      <span class="s-item-pill">UI Architecture</span>
-                    </div>
-                    <div class="s-item-sub">Semantic structure, responsive layouts &amp; custom CSS motion.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">JavaScript / TypeScript</span>
-                      <span class="s-item-pill">Frontend &amp; Logic</span>
-                    </div>
-                    <div class="s-item-sub">Interactive UIs, async state flows &amp; typed components.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">React &amp; Python / Django</span>
-                      <span class="s-item-pill">Full Stack</span>
-                    </div>
-                    <div class="s-item-sub">Component frontends, MVC architecture &amp; backend APIs.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="slide-col">
-                <div class="scard">
-                  <div class="scard-k">Developer Tools &amp; Platforms</div>
-                  <div class="chip-grid">
-                    <div class="chip light">Git</div>
-                    <div class="chip light">GitHub</div>
-                    <div class="chip light">Supabase</div>
-                    <div class="chip light">SQL &amp; Databases</div>
-                    <div class="chip light">Vercel Deployment</div>
-                    <div class="chip light">REST APIs</div>
-                  </div>
-                </div>
-                <div class="scard dark" style="flex:1">
-                  <div class="scard-k">AI &amp; Automation Stack</div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">Generative AI (LLMs)</span>
-                      <span class="s-item-pill">Applied AI</span>
-                    </div>
-                    <div class="s-item-sub">Multilingual chatbots, prompt engineering &amp; assistant flows.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">Automation &amp; AI Apps</span>
-                      <span class="s-item-pill">Workflows</span>
-                    </div>
-                    <div class="s-item-sub">Automated pipelines &amp; database-backed guidance tools.</div>
-                  </div>
-                  <div class="s-item">
-                    <div class="s-item-row">
-                      <span class="s-item-title">AI Video Creation</span>
-                      <span class="s-item-pill">Production</span>
-                    </div>
-                    <div class="s-item-sub">Commercial product ads, animated storytelling &amp; workflow reels.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="slide-foot">
-              <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
-              <span>Next Page: Back to 02 \u2014 About Me \u2192</span>
-            </div>
-          `
+          isFull: true
         }
       ];
 
@@ -1941,6 +1910,8 @@
       const descText = document.getElementById('descText');
       const descNum = document.getElementById('descNum');
       const spotlightStage = document.getElementById('spotlightStage');
+      const skillsStage = document.getElementById('skillsStage');
+      const fullStages = { 2: spotlightStage, 3: skillsStage };
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
       const hint = document.getElementById('hint');
@@ -2066,7 +2037,146 @@
         </div>
       `;
 
-      // Build screen portfolio slides (only in-laptop slides; full slides render on #spotlightStage)
+      // Populate Fullscreen Technical Skills & Tools stage (enlarged format matching Slide 4)
+      skillsStage.innerHTML = `
+        <div class="slide-top">
+          <div class="slide-top-l">
+            <span class="slide-badge">05 \u2014 SKILLS &amp; TOOLS</span>
+            <div>
+              <h3 class="slide-h">Technical Skills &amp; Tools</h3>
+              <div class="slide-sub">Core Programming, Full-Stack Engineering &amp; Developer Workflow</div>
+            </div>
+          </div>
+          <div class="slide-meta">
+            MIDUN D // CSE<br>
+            Technical Stack
+          </div>
+        </div>
+        <div class="fs-skills-grid">
+          <div class="slide-col">
+            <div class="scard" style="flex:1">
+              <div class="scard-k">Programming Languages</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">C Programming</span>
+                  <span class="s-item-pill">Core</span>
+                </div>
+                <div class="s-item-sub">Memory fundamentals, structured logic &amp; algorithmic problem solving.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Python</span>
+                  <span class="s-item-pill">Proficient</span>
+                </div>
+                <div class="s-item-sub">Backend scripting, automation workflows &amp; Generative AI pipelines.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Java with Data Structures</span>
+                  <span class="s-item-pill">DSA / OOP</span>
+                </div>
+                <div class="s-item-sub">Object-oriented design, collections &amp; foundational algorithms.</div>
+              </div>
+            </div>
+            <div class="scard" style="flex:1">
+              <div class="scard-k">Web &amp; Full-Stack Frameworks</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">HTML5 / CSS3</span>
+                  <span class="s-item-pill">UI Architecture</span>
+                </div>
+                <div class="s-item-sub">Semantic markup, responsive grid layouts &amp; custom motion systems.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">JavaScript / TypeScript</span>
+                  <span class="s-item-pill">Frontend Logic</span>
+                </div>
+                <div class="s-item-sub">Interactive interfaces, async data flows &amp; type-safe components.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">React &amp; Python / Django</span>
+                  <span class="s-item-pill">Full Stack</span>
+                </div>
+                <div class="s-item-sub">Modern component UIs, MVC architecture &amp; REST backend services.</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-col">
+            <div class="scard" style="flex:0.9">
+              <div class="scard-k">Developer Tools &amp; Platforms</div>
+              <div class="chip-grid">
+                <div class="chip light">Git</div>
+                <div class="chip light">GitHub</div>
+                <div class="chip light">Supabase</div>
+                <div class="chip light">SQL &amp; Databases</div>
+                <div class="chip light">Vercel Deployment</div>
+                <div class="chip light">REST APIs</div>
+              </div>
+            </div>
+            <div class="scard dark" style="flex:1.1">
+              <div class="scard-k">AI &amp; Creative Automation Tools</div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Generative AI (LLMs)</span>
+                  <span class="s-item-pill">Applied AI</span>
+                </div>
+                <div class="s-item-sub">Multilingual chatbots, prompt engineering &amp; intelligent campus guidance.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">Automation &amp; AI Applications</span>
+                  <span class="s-item-pill">Workflows</span>
+                </div>
+                <div class="s-item-sub">Automated data pipelines &amp; AI-powered service tooling.</div>
+              </div>
+              <div class="s-item">
+                <div class="s-item-row">
+                  <span class="s-item-title">AI Video Creation</span>
+                  <span class="s-item-pill">Production</span>
+                </div>
+                <div class="s-item-sub">Commercial jewelry ads, animated YouTube stories &amp; engineering workflow reels.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>MIDUN D \u2022 TECHNICAL SKILLS &amp; TOOLS</span>
+          <span>Next Page: Loop to 02 \u2014 About Me \u2192</span>
+        </div>
+      `;
+
+      function activateFullPanel(idx, delayMs = 0) {
+        Object.entries(fullStages).forEach(([k, el]) => {
+          const isTarget = Number(k) === idx;
+          el.classList.toggle('active', isTarget);
+          if (!isTarget) {
+            el.getAnimations().forEach((a) => a.cancel());
+            el.style.opacity = '0';
+          }
+        });
+        const target = fullStages[idx];
+        if (!target) return;
+        target.scrollTop = 0;
+        target.getAnimations().forEach((a) => a.cancel());
+        target.animate(
+          [{ opacity: 0, transform: 'scale(0.88)' }, { opacity: 1, transform: 'scale(1)' }],
+          { duration: dur(600), delay: dur(delayMs), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+        );
+      }
+
+      function hideFullPanel(panel, durationMs = 320, scaleTo = 0.88) {
+        if (!panel) return;
+        panel.classList.remove('active');
+        panel.getAnimations().forEach((a) => a.cancel());
+        panel.animate(
+          [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: `scale(${scaleTo})` }],
+          { duration: dur(durationMs), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
+        );
+      }
+
+      // Build screen portfolio slides (only in-laptop slides; full slides render on dedicated stages)
       const slides = CASES.map((c) => {
         if (c.isFull) return null;
         const el = document.createElement('section');
@@ -2533,8 +2643,28 @@
         const oldSlide = slides[oldIdx];
         const newSlide = slides[nextIdx];
 
+        const oldPanel = fullStages[oldIdx];
+        const newPanel = fullStages[nextIdx];
+
+        if (fromFull && toFull) {
+          // Both fullscreen (e.g. Client Spotlights <-> Skills): stay in fullscreen mode and swap panels smoothly
+          caseOut();
+          hideFullPanel(oldPanel, 280, 0.94);
+
+          await wait(dur(280));
+          curCase = nextIdx;
+          fillCase(nextIdx);
+          activateFullPanel(nextIdx, 40);
+          caseIn(nextIdx, false);
+
+          await wait(dur(660));
+          busy = false;
+          document.body.classList.remove('busy');
+          return;
+        }
+
         if (!fromFull && toFull) {
-          // Slide 3 -> Slide 4: zoom closely into laptop screen, remove laptop format, keep ticket + desc side design
+          // Enter fullscreen from laptop: zoom into screen, remove laptop format, keep ticket + desc side design
           caseOut();
           if (oldSlide) {
             oldSlide.style.pointerEvents = 'none';
@@ -2561,13 +2691,7 @@
             fill: 'forwards'
           });
 
-          spotlightStage.scrollTop = 0;
-          spotlightStage.getAnimations().forEach((a) => a.cancel());
-          spotlightStage.animate(
-            [{ opacity: 0, transform: 'scale(0.86)' }, { opacity: 1, transform: 'scale(1)' }],
-            { duration: dur(640), delay: dur(180), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
-          );
-
+          activateFullPanel(nextIdx, 180);
           caseIn(nextIdx, true);
 
           await wait(dur(960));
@@ -2578,13 +2702,9 @@
         }
 
         if (fromFull && !toFull) {
-          // Slide 4 -> Slide 3 or Slide 5: fade fullscreen panel + side ticket/desc out and pull camera back out to laptop
+          // Exit fullscreen back to laptop format
           caseOut();
-          spotlightStage.getAnimations().forEach((a) => a.cancel());
-          spotlightStage.animate(
-            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.88)' }],
-            { duration: dur(320), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
-          );
+          hideFullPanel(oldPanel, 320, 0.88);
 
           await wait(dur(340));
           document.body.classList.remove('is-full');
@@ -2675,11 +2795,7 @@
         const wasFull = document.body.classList.contains('is-full');
         caseOut();
         if (wasFull) {
-          spotlightStage.getAnimations().forEach((a) => a.cancel());
-          spotlightStage.animate(
-            [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0.9)' }],
-            { duration: dur(280), easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
-          );
+          hideFullPanel(fullStages[curCase], 280, 0.9);
           document.body.classList.remove('is-full');
         }
         slides.forEach((s) => { if (s) s.style.pointerEvents = 'none'; });
@@ -2786,10 +2902,12 @@
 
       function fullCanScroll(deltaY) {
         if (!document.body.classList.contains('is-full')) return false;
-        const max = spotlightStage.scrollHeight - spotlightStage.clientHeight;
+        const activePanel = fullStages[curCase];
+        if (!activePanel) return false;
+        const max = activePanel.scrollHeight - activePanel.clientHeight;
         if (max <= 2) return false;
-        if (deltaY > 0 && spotlightStage.scrollTop < max - 2) return true;
-        if (deltaY < 0 && spotlightStage.scrollTop > 2) return true;
+        if (deltaY > 0 && activePanel.scrollTop < max - 2) return true;
+        if (deltaY < 0 && activePanel.scrollTop > 2) return true;
         return false;
       }
 
