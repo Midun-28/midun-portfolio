@@ -2335,8 +2335,213 @@
       }
     }
 
+    /* Custom Interactive Cursor (Desktop Fine Pointer Only) */
+    .custom-cursor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none !important;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity .24s ease;
+    }
+
+    .custom-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .cur-arrow,
+    .cur-orb {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none !important;
+      will-change: transform;
+    }
+
+    .cur-arrow {
+      margin: -3px 0 0 -3px;
+      transform-origin: 4px 4px;
+      z-index: 1;
+    }
+
+    .cur-arrow-shape {
+      width: 24px;
+      height: 24px;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(4, 18, 12, 0.34));
+      transform-origin: 4px 4px;
+      transition:
+        transform .26s cubic-bezier(.22, 1, .36, 1),
+        opacity .22s ease;
+    }
+
+    .cur-arrow-shape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .cur-tri-rim {
+      fill: none;
+      stroke: rgba(236, 248, 241, 0.88);
+      stroke-width: 4.8;
+      stroke-linejoin: round;
+    }
+
+    .cur-tri-main {
+      fill: none;
+      stroke: #080b0a;
+      stroke-width: 3.1;
+      stroke-linejoin: round;
+    }
+
+    .cur-orb {
+      margin: -28px 0 0 -28px;
+      width: 56px;
+      height: 56px;
+      z-index: 2;
+    }
+
+    .cur-orb-sphere {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.39);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.98) 0%, rgba(234, 246, 240, 0.84) 15%, rgba(168, 192, 181, 0.72) 38%, rgba(22, 74, 52, 0.92) 72%, rgba(7, 22, 15, 0.98) 100%);
+      box-shadow:
+        inset -5px -6px 12px rgba(4, 16, 11, 0.78),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.9),
+        0 8px 22px rgba(4, 18, 12, 0.36),
+        0 0 0 1.4px rgba(214, 240, 228, 0.55);
+      transition:
+        transform .32s cubic-bezier(.22, 1, .36, 1),
+        box-shadow .3s ease,
+        background .3s ease,
+        opacity .24s ease;
+    }
+
+    .cur-orb-sphere::after {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 18%;
+      width: 26%;
+      height: 16%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      transform: rotate(-28deg);
+      filter: blur(0.6px);
+      pointer-events: none;
+    }
+
+    .cur-label {
+      position: relative;
+      z-index: 1;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(4, 16, 11, 0.65);
+      opacity: 0;
+      transform: scale(0.68);
+      transition: opacity .22s ease, transform .26s cubic-bezier(.22, 1, .36, 1);
+      user-select: none;
+    }
+
+    /* Interactive Cursor States */
+    .custom-cursor.is-link .cur-arrow-shape {
+      transform: scale(1.12) rotate(-14deg);
+    }
+
+    .custom-cursor.is-link .cur-orb-sphere {
+      transform: scale(0.64) rotate(14deg);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(207, 238, 224, 0.75) 22%, rgba(28, 92, 65, 0.78) 65%, rgba(9, 32, 22, 0.92) 100%);
+      box-shadow:
+        inset -4px -5px 10px rgba(4, 16, 11, 0.65),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.88),
+        0 8px 24px rgba(17, 64, 44, 0.42),
+        0 0 0 2px rgba(207, 238, 224, 0.75);
+    }
+
+    .custom-cursor.is-view .cur-arrow-shape {
+      transform: scale(0.62) rotate(-20deg);
+      opacity: 0.3;
+    }
+
+    .custom-cursor.is-view .cur-orb-sphere {
+      transform: scale(1.06);
+      background:
+        radial-gradient(circle at 28% 22%, rgba(235, 248, 241, 0.55) 0%, rgba(112, 168, 142, 0.35) 22%, rgba(14, 58, 39, 0.93) 56%, rgba(6, 23, 15, 0.98) 100%);
+      box-shadow:
+        inset -5px -7px 14px rgba(2, 12, 8, 0.82),
+        inset 3px 3px 8px rgba(220, 245, 232, 0.58),
+        0 14px 32px rgba(4, 20, 13, 0.46),
+        0 0 0 1.4px rgba(207, 238, 224, 0.68);
+    }
+
+    .custom-cursor.is-view .cur-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .custom-cursor.is-text .cur-arrow-shape {
+      transform: scale(0.75);
+      opacity: 0.38;
+    }
+
+    .custom-cursor.is-text .cur-orb-sphere {
+      transform: scale(0.24);
+      opacity: 0.42;
+    }
+
+    .custom-cursor.is-down .cur-arrow-shape {
+      transform: scale(0.84) rotate(-8deg);
+    }
+
+    .custom-cursor.is-down .cur-orb-sphere {
+      transform: scale(0.31);
+    }
+
+    .custom-cursor.is-down.is-link .cur-orb-sphere {
+      transform: scale(0.54);
+    }
+
+    .custom-cursor.is-down.is-view .cur-orb-sphere {
+      transform: scale(0.94);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: none !important;
+      }
+
+      html.has-custom-cursor input,
+      html.has-custom-cursor textarea,
+      html.has-custom-cursor select {
+        cursor: text !important;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor {
+        display: none !important;
+      }
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
+      .custom-cursor {
+        display: none !important;
+      }
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -2463,6 +2668,23 @@
         <div class="hint-line"></div>
         <span>scroll into the work</span>
       </div>
+    </div>
+  </div>
+
+  <!-- Custom Interactive Cursor (Geometric Pointer + 3D Metallic Glass Sphere) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="cur-orb" id="curOrb">
+      <div class="cur-orb-sphere">
+        <span class="cur-label">VIEW</span>
+      </div>
+    </div>
+    <div class="cur-arrow" id="curArrow">
+      <span class="cur-arrow-shape">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path class="cur-tri-rim" d="M4.2 3.8 L22.5 11.2 L11.2 22.5 Z" />
+          <path class="cur-tri-main" d="M4.2 3.8 L22.5 11.2 L11.2 22.5 Z" />
+        </svg>
+      </span>
     </div>
   </div>
 
@@ -4330,6 +4552,179 @@
       ]).then(enter);
 
       setTimeout(enter, 4000);
+
+      // Custom interactive desktop cursor (geometric pointer + trailing 3D metallic glass sphere)
+      (function initCustomCursor() {
+        const cursor = document.getElementById('customCursor');
+        const arrow = document.getElementById('curArrow');
+        const orb = document.getElementById('curOrb');
+        const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!cursor || !arrow || !orb || !finePointer || RM) return;
+
+        let mx = -100;
+        let my = -100;
+        let tax = -100;
+        let tay = -100;
+        let tox = -100;
+        let toy = -100;
+        let ax = -100;
+        let ay = -100;
+        let ox = -100;
+        let oy = -100;
+        let lastMx = -100;
+        let rot = 0;
+        let targetRot = 0;
+        let rafId = 0;
+        let active = false;
+        let curState = '';
+
+        function setCursorState(state) {
+          if (state === curState) return;
+          curState = state;
+          cursor.classList.toggle('is-link', state === 'link');
+          cursor.classList.toggle('is-view', state === 'view');
+          cursor.classList.toggle('is-text', state === 'text');
+        }
+
+        function computeTargets(targetEl) {
+          const isView = curState === 'view';
+          let pullX = 0;
+          let pullY = 0;
+
+          if (curState === 'link' && targetEl) {
+            const magEl = targetEl.closest('button, a.tag, a.cs-link, a.ct-detail, a.ct-fallback-link, .nav-case, .logo, #badgeHit, .screen-hit');
+            if (magEl) {
+              const r = magEl.getBoundingClientRect();
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              pullX = Math.max(-9, Math.min(9, (cx - mx) * 0.22));
+              pullY = Math.max(-9, Math.min(9, (cy - my) * 0.22));
+            }
+          }
+
+          tax = mx + pullX;
+          tay = my + pullY;
+          tox = isView ? mx : tax + 14;
+          toy = isView ? my : tay + 14;
+        }
+
+        function step() {
+          const dx = tax - ax;
+          const dy = tay - ay;
+          ax += dx * 0.44;
+          ay += dy * 0.44;
+          ox += (tox - ox) * 0.16;
+          oy += (toy - oy) * 0.16;
+          targetRot *= 0.84;
+          rot += (targetRot - rot) * 0.25;
+
+          arrow.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+          orb.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0)`;
+
+          const settled =
+            Math.abs(tax - ax) < 0.06 &&
+            Math.abs(tay - ay) < 0.06 &&
+            Math.abs(tox - ox) < 0.06 &&
+            Math.abs(toy - oy) < 0.06 &&
+            Math.abs(rot) < 0.08 &&
+            Math.abs(targetRot) < 0.08;
+
+          if (settled) {
+            ax = tax;
+            ay = tay;
+            ox = tox;
+            oy = toy;
+            rot = 0;
+            arrow.style.transform = `translate3d(${ax.toFixed(2)}px, ${ay.toFixed(2)}px, 0) rotate(0deg)`;
+            orb.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0)`;
+          }
+
+          if (settled || !active) {
+            rafId = 0;
+            return;
+          }
+          rafId = requestAnimationFrame(step);
+        }
+
+        function wake() {
+          if (!rafId && active && !document.hidden) {
+            rafId = requestAnimationFrame(step);
+          }
+        }
+
+        function inspectTarget(target) {
+          if (!target || !target.closest) return '';
+          if (target.closest('input, textarea, select')) return 'text';
+          if (target.closest('a, button, .nav-case, .logo, .cs-link, .ct-submit, .ct-detail, .ct-fallback-link, #badgeHit, .screen-hit')) return 'link';
+          if (target.closest('#projectsStage .nt-story-card, #spotlightStage .nt-story-card')) return 'view';
+          return '';
+        }
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') {
+              active = false;
+              root.classList.remove('has-custom-cursor');
+              cursor.classList.remove('is-visible', 'is-down');
+              setCursorState('');
+              return;
+            }
+
+            mx = e.clientX;
+            my = e.clientY;
+            if (!active) {
+              active = true;
+              ax = mx;
+              ay = my;
+              ox = mx + 14;
+              oy = my + 14;
+              lastMx = mx;
+              root.classList.add('has-custom-cursor');
+              cursor.classList.add('is-visible');
+            }
+
+            const vx = mx - lastMx;
+            lastMx = mx;
+            targetRot = Math.max(-14, Math.min(14, vx * 0.45));
+
+            const st = inspectTarget(e.target);
+            setCursorState(st);
+            computeTargets(e.target);
+            wake();
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (e.pointerType && e.pointerType !== 'mouse') return;
+            cursor.classList.add('is-down');
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'pointerup',
+          () => {
+            cursor.classList.remove('is-down');
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('mouseleave', () => {
+          active = false;
+          cursor.classList.remove('is-visible', 'is-down');
+          setCursorState('');
+        });
+
+        window.addEventListener('blur', () => {
+          active = false;
+          cursor.classList.remove('is-visible', 'is-down');
+          setCursorState('');
+        });
+      })();
     })();
   </script>
 </body>
