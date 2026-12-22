@@ -342,7 +342,7 @@
       cursor: grab;
     }
 
-    /* Laptop Screen & Case Videos (z 8) */
+    /* Laptop Screen & Portfolio Slides (z 8) */
     .screen {
       position: absolute;
       left: 272.8px;
@@ -357,15 +357,253 @@
       pointer-events: none;
     }
 
-    .screen video {
+    .screen .slide {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      background: #000;
+      background: #f5f9f7;
+      color: #0d1612;
+      padding: 24px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       opacity: 0;
-      display: block;
+      overflow: hidden;
+      font-family: 'Inter Tight', system-ui, sans-serif;
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #d5e2dc;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .slide-top-l {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-badge {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: #0b2f20;
+      color: #cfeee0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .slide-h {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0b2f20;
+      line-height: 1.05;
+    }
+
+    .slide-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2f5745;
+    }
+
+    .slide-meta {
+      text-align: right;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1a5a40;
+      line-height: 1.35;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .slide-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .scard {
+      background: #fff;
+      border: 1px solid #d6e3dc;
+      border-radius: 8px;
+      padding: 13px 15px;
+      box-shadow: 0 2px 8px rgba(11, 47, 32, 0.04);
+    }
+
+    .scard.dark {
+      background: linear-gradient(150deg, #0c3523 0%, #11402c 100%);
+      border-color: #1c5b41;
+      color: #fff;
+    }
+
+    .scard-k {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1a5a40;
+      margin-bottom: 6px;
+    }
+
+    .scard.dark .scard-k {
+      color: #9fd8bf;
+    }
+
+    .scard p {
+      margin: 0;
+      font-size: 12.6px;
+      line-height: 1.44;
+      font-weight: 500;
+      color: #1c2c24;
+    }
+
+    .s-item {
+      padding: 6px 0;
+      border-top: 1px dotted #cfdcd5;
+    }
+
+    .s-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .s-item:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .s-item-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s-item-title {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #0b2f20;
+    }
+
+    .s-item-pill {
+      font-size: 10px;
+      font-weight: 700;
+      color: #11402c;
+      background: #e3f2eb;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s-item-sub {
+      font-size: 11.4px;
+      font-weight: 500;
+      color: #415c4f;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(159, 216, 191, 0.25);
+      font-size: 11.2px;
+      font-weight: 600;
+      color: #eaf7f1;
+    }
+
+    .chip.light {
+      background: #ebf5f0;
+      border-color: #cbe0d5;
+      color: #0b2f20;
+    }
+
+    .proj-stack {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 11px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .proj-card {
+      background: #fff;
+      border: 1px solid #d6e3dc;
+      border-left: 4px solid #11402c;
+      border-radius: 8px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(11, 47, 32, 0.04);
+    }
+
+    .proj-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .proj-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b2f20;
+    }
+
+    .proj-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #e3f2eb;
+      color: #11402c;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .proj-desc {
+      margin: 0;
+      font-size: 12.2px;
+      line-height: 1.42;
+      font-weight: 500;
+      color: #293e34;
+    }
+
+    .slide-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #d5e2dc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #365c4a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .screen::after {
@@ -943,7 +1181,7 @@
       <!-- Case photo plate (starts 150px down -> -105.47px) -->
       <img class="caseplate" id="caseplate" alt="" />
 
-      <!-- Laptop screen & case videos -->
+      <!-- Laptop screen & portfolio slides -->
       <div class="screen" id="screen">
         <div class="flash" id="flash"></div>
       </div>
@@ -978,33 +1216,33 @@
         <div class="hole tr"></div>
         <div class="hole bl"></div>
         <div class="hole br"></div>
-        <h2 id="ticketTitle">VELL LOOKBOOK</h2>
+        <h2 id="ticketTitle">02 — ABOUT ME</h2>
         <div class="rows" id="ticketRows">
-          <div>STUDIO VELL</div>
-          <div>E-COMMERCE</div>
-          <div>2026</div>
+          <div>MIDUN D // CSE</div>
+          <div>DR. N.G.P.I.T</div>
+          <div>2024 – 2028</div>
         </div>
       </div>
 
       <!-- Case Description -->
       <div class="desc" id="desc">
-        <div class="k" id="descKey">// vell lookbook</div>
-        <p id="descText">— a runway lookbook where every look steps forward on scroll and the cart follows along.</p>
+        <div class="k" id="descKey">// 02 — about me</div>
+        <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
         <div class="num" id="descNum">01 / 03</div>
       </div>
 
       <!-- Prev / Next Case Buttons -->
-      <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous case">
+      <button type="button" class="nav-case prev" id="btnPrev" aria-label="previous page">
         <span class="c">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
         </span>
-        <span>previous <br>case</span>
+        <span>previous <br>page</span>
       </button>
-      <button type="button" class="nav-case next" id="btnNext" aria-label="next case">
+      <button type="button" class="nav-case next" id="btnNext" aria-label="next page">
         <span class="c">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </span>
-        <span>next <br>case</span>
+        <span>next <br>page</span>
       </button>
 
       <!-- Scroll Hint -->
@@ -1018,7 +1256,6 @@
   <script>
     (() => {
       const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
-      const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
       const HX = (u) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
 
       const URLS = {
@@ -1029,25 +1266,231 @@
 
       const CASES = [
         {
-          video: R2 + 'vell-lookbook.mp4',
-          title: 'VELL LOOKBOOK',
-          rows: ['STUDIO VELL', 'E-COMMERCE', '2026'],
-          key: '// vell lookbook',
-          text: '\u2014 a runway lookbook where every look steps forward on scroll and the cart follows along.'
+          title: '02 \u2014 ABOUT ME',
+          rows: ['MIDUN D // CSE', 'DR. N.G.P.I.T', '2024 \u2013 2028'],
+          key: '// 02 \u2014 about me',
+          text: '\u2014 computer science student focused on generative AI, full-stack systems, and software craft.',
+          html: `
+            <div class="slide-top">
+              <div class="slide-top-l">
+                <span class="slide-badge">02 \u2014 ABOUT ME</span>
+                <div>
+                  <h3 class="slide-h">MIDUN D</h3>
+                  <div class="slide-sub">Computer Science Engineering Student \u2022 Coimbatore</div>
+                </div>
+              </div>
+              <div class="slide-meta">
+                linkedin.com/in/midund<br>
+                github.com/Midun-28
+              </div>
+            </div>
+            <div class="slide-grid">
+              <div class="slide-col">
+                <div class="scard">
+                  <div class="scard-k">Career Objective</div>
+                  <p>Motivated and enthusiastic Computer Science Engineering student with foundational knowledge in Python, Java, and automation. Interested in Generative AI and software development, seeking opportunities to apply technical skills, learn continuously, and contribute to building innovative technology solutions.</p>
+                </div>
+                <div class="scard" style="flex:1">
+                  <div class="scard-k">Education</div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">B.E. Computer Science Engineering</span>
+                      <span class="s-item-pill">2024 \u2013 2028 \u2022 CGPA 7.7</span>
+                    </div>
+                    <div class="s-item-sub">Dr. N.G.P Institute of Technology, Coimbatore</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">Higher Secondary Certificate (HSC)</span>
+                      <span class="s-item-pill">2024 \u2022 76.8%</span>
+                    </div>
+                    <div class="s-item-sub">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">Secondary School Leaving Certificate (SSLC)</span>
+                      <span class="s-item-pill">2022 \u2022 69.2%</span>
+                    </div>
+                    <div class="s-item-sub">Alagappa Matriculation Higher Secondary School, Karaikudi</div>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-col">
+                <div class="scard" style="flex:1">
+                  <div class="scard-k">Experience &amp; Achievements</div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">Internship Trainee \u2014 Live Stream Technologies</span>
+                      <span class="s-item-pill">Java Full Stack</span>
+                    </div>
+                    <div class="s-item-sub">Completed internship training in Java Full Stack, developing practical skills in Java and full-stack web application development.</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">MSME Hackathon 2025</span>
+                      <span class="s-item-pill">Top 40 Teams</span>
+                    </div>
+                    <div class="s-item-sub">Secured a place among the Top 40 teams nationwide.</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">Startup Ideathon 3.0 \u2014 CIT</span>
+                      <span class="s-item-pill">National Finalist</span>
+                    </div>
+                    <div class="s-item-sub">Finalist organized by Coimbatore Institute of Technology as a member of Team FLOREX.</div>
+                  </div>
+                </div>
+                <div class="scard dark">
+                  <div class="scard-k">Career Interests</div>
+                  <div class="chip-grid">
+                    <div class="chip">Generative AI (Gen AI)</div>
+                    <div class="chip">Full Stack Web Dev</div>
+                    <div class="chip">Python Programming</div>
+                    <div class="chip">Java Development</div>
+                    <div class="chip">Automation &amp; AI Apps</div>
+                    <div class="chip">AI Video Creation</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>mmidun866@gmail.com \u2022 +91 63831 48977</span>
+              <span>Click screen or Next Page for Projects \u2192</span>
+            </div>
+          `
         },
         {
-          video: R2 + 'vasari-vhs-hero.mp4',
-          title: 'VASARI SHELF',
-          rows: ['VASARI ARCHIVE', 'PORTFOLIO', '2026'],
-          key: '// vasari shelf',
-          text: '\u2014 a director\u2019s archive told as a shelf of tapes: pull one out and its story plays.'
+          title: '03 \u2014 PROJECTS',
+          rows: ['MIDUN D // CSE', 'SAAS + AI SYSTEMS', '2025 \u2013 2026'],
+          key: '// 03 \u2014 projects',
+          text: '\u2014 practical SaaS and AI applications built for hospitality teams, campus visitors, and alumni networks.',
+          html: `
+            <div class="slide-top">
+              <div class="slide-top-l">
+                <span class="slide-badge">03 \u2014 PROJECTS</span>
+                <div>
+                  <h3 class="slide-h">Featured Builds</h3>
+                  <div class="slide-sub">Full-Stack MVP &amp; Applied AI Systems</div>
+                </div>
+              </div>
+              <div class="slide-meta">
+                github.com/Midun-28<br>
+                Coimbatore, Tamil Nadu
+              </div>
+            </div>
+            <div class="proj-stack">
+              <div class="proj-card">
+                <div class="proj-head">
+                  <span class="proj-title">VAANGA BRO (SaaS Platform)</span>
+                  <span class="proj-tag">Own Project \u2022 Hospitality MVP</span>
+                </div>
+                <p class="proj-desc">Developed an MVP of a hospitality workforce platform connecting hotels, bakeries, and catering businesses with nearby workers. Supports temporary, full-time, and event-based job opportunities. Currently testing the MVP, collecting user feedback, and improving platform functionality.</p>
+              </div>
+              <div class="proj-card">
+                <div class="proj-head">
+                  <span class="proj-title">Ai-Campus Assist</span>
+                  <span class="proj-tag">Own Project \u2022 Generative AI</span>
+                </div>
+                <p class="proj-desc">Developed an AI-powered Campus Guidance System to assist parents, visitors, and newcomers in navigating campus locations efficiently using multilingual chatbot interaction and database-based guidance.</p>
+              </div>
+              <div class="proj-card">
+                <div class="proj-head">
+                  <span class="proj-title">ALUMNI MANAGEMENT SYSTEM (AMS)</span>
+                  <span class="proj-tag">Mini Project I \u2022 Web App</span>
+                </div>
+                <p class="proj-desc">Developed an Alumni Management System (AMS) to connect alumni, students, and institutions. Implemented profile management, event updates, and communication features that improved networking and information sharing.</p>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Live Stream Technologies Trainee</span>
+              <span>Next Page: Skills &amp; Credentials \u2192</span>
+            </div>
+          `
         },
         {
-          video: R2 + 'living-portrait-hero.mp4',
-          title: 'MINA PORTRAIT',
-          rows: ['MINA 3D', 'PERSONAL SITE', '2025'],
-          key: '// mina portrait',
-          text: '\u2014 a 3D creator\u2019s homepage where the portrait follows your cursor and pulls faces.'
+          title: '04 \u2014 SKILLS',
+          rows: ['PYTHON / JAVA / GEN AI', 'NPTEL \u2022 IIT BOMBAY', 'COIMBATORE'],
+          key: '// 04 \u2014 skills & certs',
+          text: '\u2014 programming foundations, cloud & full-stack credentials, languages, and campus leadership.',
+          html: `
+            <div class="slide-top">
+              <div class="slide-top-l">
+                <span class="slide-badge">04 \u2014 SKILLS &amp; CERTS</span>
+                <div>
+                  <h3 class="slide-h">Technical Toolkit &amp; Credentials</h3>
+                  <div class="slide-sub">Core Stack, Certifications &amp; Activities</div>
+                </div>
+              </div>
+              <div class="slide-meta">
+                English (Fluent)<br>
+                Tamil (Native / Fluent)
+              </div>
+            </div>
+            <div class="slide-grid">
+              <div class="slide-col">
+                <div class="scard">
+                  <div class="scard-k">Technical Skills</div>
+                  <div class="chip-grid">
+                    <div class="chip light">C Programming</div>
+                    <div class="chip light">Python</div>
+                    <div class="chip light">Java with Data Structure</div>
+                    <div class="chip light">Generative AI</div>
+                    <div class="chip light">Git &amp; GitHub</div>
+                    <div class="chip light">Python &amp; Django</div>
+                  </div>
+                </div>
+                <div class="scard" style="flex:1">
+                  <div class="scard-k">Personal Strengths</div>
+                  <div class="s-item">
+                    <div class="s-item-row"><span class="s-item-title">Leadership</span><span class="s-item-pill">Team FLOREX</span></div>
+                    <div class="s-item-sub">Guided collaborative execution during hackathons and national-level ideathons.</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row"><span class="s-item-title">Problem-Solving &amp; Critical Thinking</span></div>
+                    <div class="s-item-sub">Structured debugging and practical product iteration with real user feedback.</div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row"><span class="s-item-title">Teamwork &amp; Adaptability</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-col">
+                <div class="scard">
+                  <div class="scard-k">Certifications</div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">NPTEL Cloud Computing</span>
+                      <span class="s-item-pill">Elite Silver</span>
+                    </div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">Full Stack with Python &amp; Django</span>
+                      <span class="s-item-pill">Value Added</span>
+                    </div>
+                  </div>
+                  <div class="s-item">
+                    <div class="s-item-row">
+                      <span class="s-item-title">HTML Training Completion</span>
+                      <span class="s-item-pill">IIT Bombay</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="scard dark" style="flex:1">
+                  <div class="scard-k">Extra-Curricular Activities</div>
+                  <div class="chip-grid" style="grid-template-columns:1fr;gap:7px">
+                    <div class="chip">Active Football Player</div>
+                    <div class="chip">Active Volunteer \u2014 National Service Scheme (NSS)</div>
+                    <div class="chip">Active Member \u2014 Road Safety Awareness Campaigns</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Dr. N.G.P Institute of Technology</span>
+              <span>Midun D \u2022 Software Developer Resume</span>
+            </div>
+          `
         }
       ];
 
@@ -1111,26 +1554,14 @@
       mBadgeClone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
       mBadgeBox.appendChild(mBadgeClone);
 
-      // Build screen case videos
-      const videos = CASES.map((c, idx) => {
-        const v = document.createElement('video');
-        v.crossOrigin = 'anonymous';
-        v.muted = true;
-        v.loop = true;
-        v.playsInline = true;
-        v.preload = idx === 0 ? 'auto' : 'metadata';
-        v.src = c.video;
-        screen.insertBefore(v, flash);
-        return v;
+      // Build screen portfolio slides
+      const slides = CASES.map((c) => {
+        const el = document.createElement('section');
+        el.className = 'slide';
+        el.innerHTML = c.html;
+        screen.insertBefore(el, flash);
+        return el;
       });
-
-      const preloaded = new Set([0]);
-      function preloadCase(idx) {
-        if (preloaded.has(idx) || !videos[idx]) return;
-        preloaded.add(idx);
-        videos[idx].preload = 'auto';
-        videos[idx].load();
-      }
 
       function pose(m) {
         const W = window.innerWidth;
@@ -1265,17 +1696,6 @@
         if (window.innerWidth <= 820) {
           root.style.setProperty('--th', (ticket.offsetHeight || 150) + 'px');
         }
-      }
-
-      function playOnly(idx) {
-        videos.forEach((v, i) => {
-          if (i === idx) {
-            v.currentTime = 0;
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        });
       }
 
       function clearPre() {
@@ -1554,16 +1974,17 @@
           { duration: dur(600), easing: 'ease-out', fill: 'forwards' }
         );
 
-        const vid = videos[idx];
-        vid.getAnimations().forEach((a) => a.cancel());
-        vid.animate(
-          [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'scale(1)' }],
+        slides.forEach((s, i) => {
+          s.getAnimations().forEach((a) => a.cancel());
+          if (i !== idx) s.style.opacity = '0';
+        });
+        const slide = slides[idx];
+        slide.animate(
+          [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
           { duration: dur(700), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
         );
 
-        playOnly(idx);
         caseIn(idx, true);
-        preloadCase((idx + 1) % CASES.length);
 
         await wait(dur(700));
         busy = false;
@@ -1577,18 +1998,17 @@
         document.body.classList.add('busy');
 
         const oldIdx = curCase;
-        const oldVid = videos[oldIdx];
-        const newVid = videos[nextIdx];
+        const oldSlide = slides[oldIdx];
+        const newSlide = slides[nextIdx];
 
         caseOut();
-        oldVid.animate([{ opacity: 1 }, { opacity: 0 }], {
+        oldSlide.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: dur(350),
           easing: 'cubic-bezier(.5,0,.75,0)',
           fill: 'forwards'
         });
 
         await wait(dur(380));
-        oldVid.pause();
 
         curCase = nextIdx;
         fillCase(nextIdx);
@@ -1598,15 +2018,13 @@
           { duration: dur(420), easing: 'ease-out', fill: 'forwards' }
         );
 
-        newVid.getAnimations().forEach((a) => a.cancel());
-        newVid.animate(
+        newSlide.getAnimations().forEach((a) => a.cancel());
+        newSlide.animate(
           [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }],
           { duration: dur(500), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
         );
 
-        playOnly(nextIdx);
         caseIn(nextIdx, false);
-        preloadCase((nextIdx + 1) % CASES.length);
 
         await wait(dur(520));
         busy = false;
@@ -1619,7 +2037,6 @@
         document.body.classList.add('busy');
 
         caseOut();
-        videos.forEach((v) => v.pause());
         screen.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: dur(300),
           easing: 'cubic-bezier(.5,0,.75,0)',
