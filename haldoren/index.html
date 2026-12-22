@@ -1020,7 +1020,7 @@
       display: grid;
       grid-template-columns: 1.501fr 1.778fr 1.411fr;
       gap: calc(14 * var(--n));
-      align-items: stretch;
+      align-items: start;
     }
 
     .nt-photo {
@@ -1074,6 +1074,28 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .nt-cap.nt-cap-col {
+      flex-direction: column;
+      align-items: stretch;
+      gap: calc(5 * var(--n));
+      padding: calc(8 * var(--n)) calc(11 * var(--n)) calc(9 * var(--n));
+    }
+
+    .nt-cap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(6 * var(--n));
+    }
+
+    .nt-cap-desc {
+      margin: 0;
+      font-size: calc(10.6 * var(--n));
+      line-height: 1.38;
+      font-weight: 500;
+      color: #293e34;
     }
 
     .nt-story-grid {
@@ -1728,6 +1750,8 @@
       .nt-cap { padding: 8px 12px; }
       .nt-cap strong { font-size: 12.5px; }
       .nt-cap span { font-size: 10px; padding: 2px 8px; }
+      .nt-cap.nt-cap-col { padding: 10px 12px; gap: 6px; }
+      .nt-cap-desc { font-size: 12px; line-height: 1.44; }
       .nt-story-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 12px; flex: none; }
       .nt-story-grid .scard { padding: 14px 16px; border-radius: 10px; gap: 8px; }
       .nt-card-head .scard-k { font-size: 10.5px; }
@@ -2334,9 +2358,12 @@
               <div class="nt-frame" style="aspect-ratio:1024/576">
                 <img src="${NATIVE_URLS.jallikattu}" alt="Traditional Jallikattu festival gathering in Tamil Nadu" />
               </div>
-              <figcaption class="nt-cap">
-                <strong>Jallikattu Tradition</strong>
-                <span>Festival</span>
+              <figcaption class="nt-cap nt-cap-col">
+                <div class="nt-cap-row">
+                  <strong>Jallikattu Tradition</strong>
+                  <span>Festival</span>
+                </div>
+                <p class="nt-cap-desc">Celebrated across Tamil Nadu during the Pongal harvest festival, Jallikattu honors native cattle, heritage pride, and spirited community bonds\u2014preserving a living symbol of Tamil cultural identity.</p>
               </figcaption>
             </figure>
             <figure class="nt-photo" style="margin:0">
