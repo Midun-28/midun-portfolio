@@ -579,6 +579,28 @@
       display: block;
     }
 
+    .proj-thumb.empty {
+      background: linear-gradient(145deg, #ebf3ef 0%, #dcebe3 100%);
+      border: 1.5px dashed #8eb6a2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #2f5745;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .proj-thumb.empty span {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #557867;
+      letter-spacing: 0.04em;
+    }
+
     .proj-body {
       display: flex;
       flex-direction: column;
@@ -834,6 +856,10 @@
       color: var(--ink);
     }
 
+    .ticket.long-title h2 {
+      font-size: calc(36 * var(--n));
+    }
+
     .ticket .rows {
       margin-top: calc(8 * var(--n));
     }
@@ -1083,6 +1109,10 @@
         font-size: 38px;
       }
 
+      .ticket.long-title h2 {
+        font-size: 28px;
+      }
+
       .ticket .rows {
         margin-top: 8px;
       }
@@ -1260,7 +1290,7 @@
       <div class="desc" id="desc">
         <div class="k" id="descKey">// 02 — about me</div>
         <p id="descText">— computer science student focused on generative AI, full-stack systems, and software craft.</p>
-        <div class="num" id="descNum">01 / 03</div>
+        <div class="num" id="descNum">01 / 04</div>
       </div>
 
       <!-- Prev / Next Case Buttons -->
@@ -1416,19 +1446,85 @@
             </div>
             <div class="slide-foot">
               <span>Live Stream Technologies Trainee</span>
+              <span>Next Page: Client Spotlights \u2192</span>
+            </div>
+          `
+        },
+        {
+          title: '04 \u2014 CLIENT SPOTLIGHTS',
+          rows: ['CLIENT STORIES', 'COLLABORATIONS', '2025 \u2013 2026'],
+          key: '// 04 \u2014 client spotlights',
+          text: '\u2014 showcase layout for client feedback, featured collaborations, and delivery highlights.',
+          html: `
+            <div class="slide-top">
+              <div class="slide-top-l">
+                <span class="slide-badge">04 \u2014 CLIENT SPOTLIGHTS</span>
+                <div>
+                  <h3 class="slide-h">Client Spotlights</h3>
+                  <div class="slide-sub">Featured Collaborations &amp; Testimonials</div>
+                </div>
+              </div>
+              <div class="slide-meta">
+                Ready for Content<br>
+                3 Spotlight Slots
+              </div>
+            </div>
+            <div class="proj-stack">
+              <div class="proj-card">
+                <div class="proj-thumb empty">
+                  Client 01
+                  <span>Image Placeholder</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-head">
+                    <span class="proj-title">Client Spotlight 01</span>
+                    <span class="proj-tag">Ready to Add</span>
+                  </div>
+                  <p class="proj-desc">Two-line summary covering the client engagement, product built, and outcome delivered will appear here.</p>
+                </div>
+              </div>
+              <div class="proj-card">
+                <div class="proj-thumb empty">
+                  Client 02
+                  <span>Image Placeholder</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-head">
+                    <span class="proj-title">Client Spotlight 02</span>
+                    <span class="proj-tag">Ready to Add</span>
+                  </div>
+                  <p class="proj-desc">Two-line summary covering the client engagement, product built, and outcome delivered will appear here.</p>
+                </div>
+              </div>
+              <div class="proj-card">
+                <div class="proj-thumb empty">
+                  Client 03
+                  <span>Image Placeholder</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-head">
+                    <span class="proj-title">Client Spotlight 03</span>
+                    <span class="proj-tag">Ready to Add</span>
+                  </div>
+                  <p class="proj-desc">Two-line summary covering the client engagement, product built, and outcome delivered will appear here.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Midun D \u2022 Client Showcase</span>
               <span>Next Page: Skills &amp; Credentials \u2192</span>
             </div>
           `
         },
         {
-          title: '04 \u2014 SKILLS',
+          title: '05 \u2014 SKILLS',
           rows: ['PYTHON / JAVA / GEN AI', 'NPTEL \u2022 IIT BOMBAY', 'COIMBATORE'],
-          key: '// 04 \u2014 skills & certs',
+          key: '// 05 \u2014 skills & certs',
           text: '\u2014 programming foundations, cloud & full-stack credentials, languages, and campus leadership.',
           html: `
             <div class="slide-top">
               <div class="slide-top-l">
-                <span class="slide-badge">04 \u2014 SKILLS &amp; CERTS</span>
+                <span class="slide-badge">05 \u2014 SKILLS &amp; CERTS</span>
                 <div>
                   <h3 class="slide-h">Technical Toolkit &amp; Credentials</h3>
                   <div class="slide-sub">Core Stack, Certifications &amp; Activities</div>
@@ -1701,6 +1797,7 @@
       function fillCase(idx) {
         const c = CASES[idx];
         ticketTitle.textContent = c.title;
+        ticket.classList.toggle('long-title', c.title.length > 16);
         ticketRows.innerHTML = c.rows.map((r) => `<div>${r}</div>`).join('');
         descKey.textContent = c.key;
         descText.textContent = c.text;
